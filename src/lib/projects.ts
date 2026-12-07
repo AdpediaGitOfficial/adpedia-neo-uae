@@ -190,6 +190,60 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "byoncare-health-ai",
+    name: "ByonCare",
+    type: "Healthcare AI Platform",
+    category: "ai-data-solutions",
+    tags: ["AI & Data Science", "Healthcare", "Mobile App", "+more"],
+    summary:
+      "An AI health companion for ByonCare — blood sugar, lipid, and hemoglobin readings come back auto-classified, with an in-app AI coach to ask about what they mean.",
+    thumb: {
+      src: "/images/projects/byoncare-health-ai-hero.jpg",
+      alt: "A hand holding a phone showing the ByonCare app with blood sugar readings auto-classified by risk level",
+    },
+    featured: true,
+    narrative: [
+      {
+        title: "Overview",
+        body: [
+          "ByonCare asked us to build the mobile companion for their healthcare platform — a way for patients to track blood sugar, lipid, and hemoglobin readings over time and understand what the numbers mean, instead of reading a lab report written for a clinician.",
+          "The result pairs a periodic health-tracking dashboard with Zoi, an in-app AI health coach patients can ask to evaluate a result, get a diet or exercise suggestion, or flag what needs a doctor's attention next.",
+        ],
+      },
+      {
+        title: "The Challenge",
+        body: [
+          "A lab report is built to be filed, not read. A number like an HBA1C of 7.0 means little to most patients without a clinician to translate it, and a health app that just plots the same numbers on a chart doesn't close that gap — it makes the same report scrollable. The brief was to make a reading legible the moment it lands, and give patients somewhere to ask about it, without pretending an app replaces a doctor.",
+        ],
+      },
+      {
+        title: "Our Approach",
+        body: [
+          "Every reading is classified the moment it's logged — Normal, Low Risk, Pre-diabetic, Diabetic, High Risk — so a number carries its own context instead of waiting on an appointment to find out what it means. Fasting, random, and HBA1C readings sit side by side with their own colour-coded status, and a periodic chart tracks them by date so a trend is visible, not just a single result in isolation.",
+          "Zoi, the in-app health coach, turns that dashboard into a conversation — evaluate a specific result, consult a doctor, get a diet or exercise suggestion, or read up on a condition, all from the same chat instead of a separate app or a web search.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/byoncare-health-ai-hero.jpg",
+        alt: "A hand holding a phone showing the ByonCare app with Blood Sugar, Lipid Level, and Hemoglobin tabs, and test results classified as Normal, Pre-diabetic, or Diabetic",
+        caption: "Every reading is classified the moment it's logged — Normal, Pre-diabetic, Diabetic — not left as a bare number.",
+        span: "full",
+      },
+      {
+        src: "/images/projects/byoncare-health-ai-fasting.jpg",
+        alt: "A hand holding a phone showing a fasting blood sugar chart over December, with readings listed by date",
+        caption: "A periodic chart tracks each reading by date, so a trend is visible, not just a single result.",
+      },
+      {
+        src: "/images/projects/byoncare-health-ai-intro.jpg",
+        alt: "The ByonCare app intro screen, with the tagline \"Your Health, One Tap Away\"",
+        caption: "\"Your Health, One Tap Away\" — the same promise the dashboard and Zoi are built to keep.",
+      },
+    ],
+  },
+  {
     slug: "bedia-prive",
     name: "Bedia Privé",
     type: "Website Design",
