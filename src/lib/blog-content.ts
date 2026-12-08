@@ -356,6 +356,132 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "accessibility-beyond-the-checklist",
+    title: "Accessibility in Web Design: Why Checklists Aren't Enough",
+    seoTitle: "Accessibility in Web Design: Beyond Checklists",
+    excerpt:
+      "Passing an automated accessibility scan isn't the same as being usable. Where WCAG compliance falls short, and what actually makes an interface accessible.",
+    category: "design",
+    date: "2026-09-10",
+    cover: {
+      src: "/images/blog/accessibility-design.png",
+      alt: "A grid of dark UI tiles connected by a path, three highlighted in accent purple to represent a keyboard focus order",
+    },
+    author: { name: "Priya Nair", role: "Lead UI/UX Designer" },
+    lead: "A site can pass an automated accessibility scan at 100% and still be unusable with a screen reader. That gap is the whole problem with treating accessibility as a compliance checkbox — the checker verifies what's easy to measure, not what's actually true for the person using the keyboard instead of a mouse, or the screen reader instead of their eyes.",
+    body: [
+      { type: "heading", level: 2, text: "What an Automated Scanner Actually Checks" },
+      {
+        type: "paragraph",
+        text: "Tools like axe or Lighthouse are genuinely useful, and we run them on everything — but they can only catch what's structurally detectable: missing alt text, insufficient color contrast, a form input with no associated label, heading levels that skip a step. That's real value, and it catches the mistakes that are easiest to make by accident. It's also a minority of what WCAG actually requires, because most of the standard depends on judgment a script can't make: whether the alt text that exists describes the image usefully, whether the tab order follows the visual flow a sighted user assumes, whether an error message tells someone what to do next or just that something went wrong.",
+      },
+      { type: "heading", level: 2, text: "Where the Real Barriers Hide" },
+      {
+        type: "paragraph",
+        text: "The failures that actually stop someone from completing a task are almost always behavioral, not structural — a modal that opens but doesn't trap focus, so a keyboard user tabs straight through it into the page behind; a custom dropdown built from styled divs that a screen reader announces as nothing at all; a focus outline removed for looking \"cleaner\" with no visible replacement, so a sighted keyboard user loses track of where they are entirely. None of that trips an automated scanner, because none of it is a missing attribute — it's an interaction that was never tested with anything other than a mouse and a pair of eyes.",
+      },
+      {
+        type: "list",
+        items: [
+          "Focus traps — a modal, dropdown, or date picker that keyboard focus can enter but not logically exit",
+          "Screen reader mismatches — a button that reads as \"clickable element\" instead of what it actually does",
+          "Motion that can't be turned off — autoplaying carousels and parallax with no respect for reduced-motion settings",
+          "Color as the only signal — an error state or a required field marked by red alone, invisible to colorblind users",
+          "Reflow that breaks at 200% zoom — content overlapping or cut off instead of reflowing, which low-vision users rely on daily",
+        ],
+      },
+      { type: "heading", level: 2, text: "Accessibility Is a Design Decision, Not a QA Pass" },
+      {
+        type: "paragraph",
+        text: "The cost of accessibility goes up the later it enters the process, and most of that cost comes from retrofitting a visual design that was never built with it in mind — a focus state added after launch because the first version removed the default outline, a keyboard flow reconstructed because the component library used div soup instead of semantic elements. Caught at the design stage, the same decisions cost almost nothing: using a real button element instead of a styled span is free until something has already shipped without it.",
+      },
+      { type: "heading", level: 2, text: "What We Actually Test" },
+      {
+        type: "paragraph",
+        text: "Automated scanning runs first because it's fast and catches the obvious cases, but it's the starting point, not the result. After that, we unplug the mouse and complete the core flows using only a keyboard — if something can't be reached, activated, and exited without one, it fails, regardless of what the scanner said. We run the same flows with a screen reader (VoiceOver or NVDA) listening for what actually gets announced, not what the markup implies it should announce. And we check the interface at 200% zoom and with reduced-motion enabled, because both are real settings real users have turned on, not edge cases.",
+      },
+      { type: "heading", level: 2, text: "What We Check Before Calling Something Accessible" },
+      {
+        type: "list",
+        items: [
+          "Can every interactive element be reached, operated, and exited using only a keyboard?",
+          "Does a screen reader announce what an element does, not just that it exists?",
+          "Is every state — error, required, selected — signaled by more than color alone?",
+          "Does the layout still work, unbroken, at 200% browser zoom?",
+          "Does anything move, flash, or autoplay without a way to turn it off?",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Short Version" },
+      {
+        type: "paragraph",
+        text: "An automated scan tells you whether the markup is technically correct. It can't tell you whether a real person using a keyboard or a screen reader can actually get through the flow you built. Treat the checklist as the floor, test with the tools your users actually rely on, and accessibility stops being a compliance exercise and starts being what it was supposed to be — a product that works for the person actually using it.",
+      },
+    ],
+  },
+  {
+    slug: "what-a-reliable-release-pipeline-actually-looks-like",
+    title: "What a Reliable Release Pipeline Actually Looks Like",
+    seoTitle: "Building a Reliable Release Pipeline",
+    excerpt:
+      "CI/CD that runs green is not the same as a pipeline you can trust. What actually has to be true before \"deploy on merge\" is safe, not just fast.",
+    category: "development",
+    date: "2026-10-05",
+    cover: {
+      src: "/images/blog/devops-release-pipeline.png",
+      alt: "A vertical release pipeline of connected stages, two highlighted in accent purple as automated gates, with a rollback loop back to the first stage",
+    },
+    author: { name: "Nikhil Varma", role: "DevOps Engineer" },
+    lead: "Most teams that tell us they \"have CI/CD\" mean they have a pipeline that builds, tests, and deploys when the tests pass. That's real automation, and it's also only the forward path. A pipeline is reliable when the parts nobody wants to think about — rollback, observability, a bad deploy at 2am — have been built and tested with the same care as the happy path, not bolted on after the first outage proves they were missing.",
+    body: [
+      { type: "heading", level: 2, text: "\"CI/CD\" Is the Easy 80%" },
+      {
+        type: "paragraph",
+        text: "Wiring a pipeline that builds on push, runs a test suite, and deploys on green is a well-solved problem — every major CI provider gets you there in an afternoon. That's genuinely valuable, and it's also the part that was never the hard part. The hard part is everything that only matters when something goes wrong: can this deploy be undone in minutes instead of hours, will anyone notice before a customer does, and does the person on call at 2am have anything better to work from than raw logs and a guess.",
+      },
+      { type: "heading", level: 2, text: "What \"Reliable\" Actually Requires" },
+      {
+        type: "paragraph",
+        text: "A pipeline earns the word \"reliable\" when a bad deploy is a known, rehearsed procedure instead of an incident. That means a rollback path that's been exercised recently, not just written down; deploys that ship to a small slice of traffic before everyone, so a bad release affects a fraction of users instead of all of them; and metrics wired into the deploy itself, so a spike in errors right after a release is flagged automatically instead of discovered from a support ticket an hour later. None of that is exotic tooling — it's deciding, before the first production incident forces the decision, what \"something went wrong\" actually triggers.",
+      },
+      {
+        type: "list",
+        items: [
+          "No tested rollback — the pipeline can deploy forward in minutes and backward only by manually reverting and redeploying from scratch",
+          "No gradual rollout — every deploy goes to 100% of traffic at once, so a bad release is a full outage, not a contained one",
+          "No deploy-linked monitoring — error rates and latency aren't checked against the moment of release, so a regression gets found by a user, not a dashboard",
+          "No migration safety — a database migration ships in the same step as the code that depends on it, with no path to roll back one without the other",
+          "Tests that only cover the happy path — the suite goes green on every PR but has never once simulated the failure it will eventually need to catch",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Rollback Test Most Teams Fail" },
+      {
+        type: "paragraph",
+        text: "Ask a team when they last rolled back a production deploy on purpose, outside of a real incident, and most go quiet — which means the first real test of their rollback procedure happens during an outage, under pressure, with customers already affected. A rollback path that's never been exercised isn't a safety net, it's an assumption. We run it as a drill on a regular cadence specifically so the first time it matters isn't also the first time anyone's tried it.",
+      },
+      { type: "heading", level: 2, text: "Monitoring Is Part of the Pipeline, Not a Separate Tool" },
+      {
+        type: "paragraph",
+        text: "Treating observability as a dashboard someone checks occasionally misses the point — the moment that actually matters is the few minutes right after a deploy ships, when a regression is cheapest to catch and easiest to attribute to a specific change. A pipeline that's actually reliable watches its own deploys: error rate, latency, and the one or two business metrics that matter most, compared against the pre-deploy baseline automatically, with a rollback triggered or at minimum flagged the moment they move the wrong way.",
+      },
+      { type: "heading", level: 2, text: "What We Check Before Calling a Pipeline \"Done\"" },
+      {
+        type: "list",
+        items: [
+          "Has the rollback path been exercised recently, not just written in a runbook?",
+          "Does a deploy ship to a limited slice of traffic before reaching everyone?",
+          "Are error rate and latency checked against a pre-deploy baseline automatically?",
+          "Can a database migration be rolled back independently of the code that depends on it?",
+          "Does the on-call engineer have more to work from at 2am than raw logs and a guess?",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Short Version" },
+      {
+        type: "paragraph",
+        text: "A green pipeline proves the forward path works. It says nothing about what happens when a deploy goes wrong, which is the only time a release pipeline actually earns its keep. Build and rehearse the rollback with the same effort as the deploy itself, and \"ship on merge\" stops being a risk the team is quietly carrying and starts being what it was supposed to be — genuinely safe to do without thinking twice.",
+      },
+    ],
+  },
   // "the-rise-of-edge-computing" — title, excerpt, and date came from the index
   // comp, but the article itself was never written (body: []). Publishing an
   // indexed, sitemap-listed page with no body is a thin-content SEO risk, so
