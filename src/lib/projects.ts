@@ -244,6 +244,60 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "music-catalogue-ai",
+    name: "Catalogue AI",
+    type: "AI Catalogue Management Platform",
+    category: "ai-data-solutions",
+    tags: ["AI & Data Science", "Music Tech", "Admin Platform", "+more"],
+    summary:
+      "An AI-assisted catalogue backend behind some of India's leading music brands — matching artist profiles and albums automatically, so a growing catalogue stays deduplicated and fully credited instead of fragmenting across near-duplicate entries.",
+    thumb: {
+      src: "/images/projects/music-catalogue-dashboard.jpg",
+      alt: "A laptop showing a music catalogue admin dashboard with plays, revenue, and artist profile checks across the full roster",
+    },
+    featured: true,
+    narrative: [
+      {
+        title: "Overview",
+        body: [
+          "Several of India's leading music brands run their catalogue through this backend — songs, albums, and artist credits managed from one admin console instead of spreadsheets split across teams. The brief didn't name a client, so neither do we, but the scale is real: thousands of tracks and hundreds of artists, all needing to stay consistent as the catalogue keeps growing.",
+          "We built AI matching into the catalogue layer itself, reconciling artist names and album credits automatically so the same artist doesn't end up scattered across several partial profiles.",
+        ],
+      },
+      {
+        title: "The Challenge",
+        body: [
+          "The same artist gets credited slightly differently across thousands of uploads — a spelling variant, a missing initial, a different transliteration — and without something actively reconciling that, a catalogue ends up with several partial profiles for one artist instead of one complete record, each missing plays, credits, or a bio. That's not just untidy data: an artist's plays split across duplicate profiles look smaller than they actually are, which costs the catalogue real visibility.",
+        ],
+      },
+      {
+        title: "Our Approach",
+        body: [
+          "Matching happens where the catalogue is edited, not as a separate clean-up pass — a new song or album is checked against existing artist and album records, so a near-duplicate gets reconciled to the record that already exists instead of creating a new one. The dashboard surfaces what still needs a human decision: artist profile checks across the full roster (missing photo, missing bio, songs without a credit) and album checks (empty albums, missing covers, missing release dates), so the team works from a prioritized list instead of hunting for problems.",
+          "The result is a catalogue the brand can actually trust — one artist, one profile, every song they're credited on linked to it, which is what makes an artist's full back-catalogue visible and streamable in the first place.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/music-catalogue-dashboard.jpg",
+        alt: "A music catalogue admin dashboard showing plays, unique listeners, revenue, songs needing attention, and artist profile checks across 618 artists",
+        caption: "Catalogue health at a glance — plays, revenue, and artist profile checks across the full roster, in one dashboard.",
+        span: "full",
+      },
+      {
+        src: "/images/projects/music-catalogue-songs.jpg",
+        alt: "A songs catalogue table showing 1,745 tracks with singer, composer, and lyricist credits, language, and album for each",
+        caption: "Every song carries its singer, composer, and lyricist credits, matched to one consistent artist profile instead of several partial ones.",
+      },
+      {
+        src: "/images/projects/music-catalogue-albums.jpg",
+        alt: "An albums dashboard showing 285 albums, album checks for missing covers and release dates, and top albums by plays",
+        caption: "Albums are checked the same way — missing covers, missing release dates, and tracks sitting outside any album, surfaced and fixed.",
+      },
+    ],
+  },
+  {
     slug: "bedia-prive",
     name: "Bedia Privé",
     type: "Website Design",
