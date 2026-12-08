@@ -243,6 +243,7 @@ export const storiesSection = {
 };
 
 export type ProjectStory = {
+  slug: string;
   brand: string;
   title: string;
   body: string;
@@ -255,6 +256,7 @@ export type ProjectStory = {
  * there, not here. Shape is preserved for the Stories rail.
  */
 export const projectStories: ProjectStory[] = projects.map((project) => ({
+  slug: project.slug,
   brand: project.name,
   title: project.type,
   body: project.summary,

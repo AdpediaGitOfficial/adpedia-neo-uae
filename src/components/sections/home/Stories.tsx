@@ -2,15 +2,18 @@
 
 import { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
 import { IconButton } from "@/components/ui/IconButton";
 import { Tag } from "@/components/ui/Tag";
 import { Eyebrow, Heading, Subtitle, Label, Title, Text } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/Reveal";
 import { storiesSection, projectStories } from "@/lib/home-content";
+import { projectHref } from "@/lib/projects";
 
 export function Stories() {
   const trackRef = useRef<HTMLUListElement>(null);
@@ -47,8 +50,14 @@ export function Stories() {
             className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {projectStories.map((project) => (
-              <li key={project.brand + project.title} data-card className="w-[min(90vw,880px)] shrink-0 snap-start">
-                <article className="grid gap-6 border border-white/10 bg-ink-800 p-4 sm:grid-cols-[0.85fr_1.15fr] sm:p-5">
+              <li key={project.slug} data-card className="w-[min(90vw,880px)] shrink-0 snap-start">
+                <Card
+                  as={Link}
+                  href={projectHref(project.slug)}
+                  tone="dark"
+                  padding="none"
+                  className="group grid gap-6 p-4 transition-colors hover:border-white/25 sm:grid-cols-[0.85fr_1.15fr] sm:p-5"
+                >
                   <div className="flex flex-col justify-center p-3 sm:p-5">
                     <Label className="text-white/45">{project.brand}</Label>
                     <Title as="h3" size="md" weight="normal" className="mt-4">
@@ -69,10 +78,10 @@ export function Stories() {
                       alt={project.image.alt}
                       fill
                       sizes="(max-width: 640px) 90vw, 500px"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
                     />
                   </div>
-                </article>
+                </Card>
               </li>
             ))}
           </ul>
