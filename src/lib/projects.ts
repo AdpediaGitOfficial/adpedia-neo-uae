@@ -250,7 +250,7 @@ export const projects: Project[] = [
     category: "ai-data-solutions",
     tags: ["AI & Data Science", "Music Tech", "Admin Platform", "+more"],
     summary:
-      "An AI-assisted catalogue backend behind some of India's leading music brands — matching artist profiles and albums automatically, so a growing catalogue stays deduplicated and fully credited instead of fragmenting across near-duplicate entries.",
+      "An AI-assisted catalogue backend used by some of India's leading music brands — matching artist profiles and albums automatically to keep a growing catalogue deduplicated and fully credited.",
     thumb: {
       src: "/images/projects/music-catalogue-dashboard.jpg",
       alt: "A laptop showing a music catalogue admin dashboard with plays, revenue, and artist profile checks across the full roster",
