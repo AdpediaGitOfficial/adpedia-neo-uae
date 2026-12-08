@@ -237,9 +237,9 @@ export const projects: Project[] = [
         caption: "A periodic chart tracks each reading by date, so a trend is visible, not just a single result.",
       },
       {
-        src: "/images/projects/byoncare-health-ai-intro.jpg",
-        alt: "The ByonCare app intro screen, with the tagline \"Your Health, One Tap Away\"",
-        caption: "\"Your Health, One Tap Away\" — the same promise the dashboard and Zoi are built to keep.",
+        src: "/images/projects/byoncare-health-ai-zoi.jpg",
+        alt: "A phone showing the Zoi AI health coach chat, with options to evaluate blood test results, consult a doctor, or get a diet or exercise suggestion",
+        caption: "Zoi, the in-app health coach — the same report, now something a patient can ask about.",
       },
     ],
   },
