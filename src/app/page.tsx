@@ -2,6 +2,7 @@ import { Hero } from "@/components/sections/home/Hero";
 import { TrustedLogos } from "@/components/sections/home/TrustedLogos";
 import { Stats } from "@/components/sections/home/Stats";
 import { AiSection } from "@/components/sections/home/AiSection";
+import { AiAgentsSection } from "@/components/sections/home/AiAgentsSection";
 import { Clarity } from "@/components/sections/home/Clarity";
 import { ServicesAccordion } from "@/components/sections/home/ServicesAccordion";
 import { Stories } from "@/components/sections/home/Stories";
@@ -16,6 +17,7 @@ export default function HomePage() {
       <TrustedLogos />
       <Stats />
       <AiSection />
+      <AiAgentsSection />
       <Clarity />
       <ServicesAccordion />
       <Stories />

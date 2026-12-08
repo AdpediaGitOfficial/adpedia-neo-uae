@@ -72,6 +72,88 @@ export const aiContent = {
   cta: { label: "View AI capabilities", href: "/services/ai-data-science" },
 };
 
+export type AiAgentPillar = { icon: string; title: string; body: string };
+
+/**
+ * Six broad automation categories we train agents for. Only two
+ * (Voice & Chat, via Aibo; healthcare monitoring, via ByonCare) have a
+ * shipped proof point today — `aiAgentsProofs` below carries those, and
+ * `AiAgentsSection`'s proof copy deliberately frames them as "the same
+ * process applies" rather than implying six finished case studies.
+ */
+export const aiAgentsContent = {
+  eyebrow: "AI Agents",
+  title: ["Agents trained for your workflow —", "and ready to plug in."],
+  subtitle:
+    "We build and train AI agents around the systems you already run on, not a generic chatbot bolted on top — from customer-facing voice and chat to the automation behind the scenes.",
+  cta: { label: "Talk to our AI team" },
+};
+
+export const aiAgentsPillars: AiAgentPillar[] = [
+  {
+    icon: "Mic",
+    title: "Voice & Chat Support",
+    body: "Phone and chat agents that resolve a request directly — a balance check, a booking, a support ticket — instead of routing through a menu.",
+  },
+  {
+    icon: "Users",
+    title: "CRM Automation",
+    body: "Agents that work inside your CRM — qualifying leads, logging activity, triggering follow-ups — so reps spend time on the conversation, not the data entry.",
+  },
+  {
+    icon: "ShoppingCart",
+    title: "E-commerce Agents",
+    body: "Order status, inventory checks, and product questions handled automatically, plugged into the storefront and catalogue you already run.",
+  },
+  {
+    icon: "LineChart",
+    title: "Data & Analytics",
+    body: "Agents that sit on top of your dashboards and answer questions in plain language instead of someone building a new report.",
+  },
+  {
+    icon: "Workflow",
+    title: "DevOps Automation",
+    body: "Agents that watch deployments and infrastructure, flag what needs attention, and handle the routine response themselves.",
+  },
+  {
+    icon: "Code2",
+    title: "Development Agents",
+    body: "Agents trained on your codebase and conventions to assist with the repetitive parts of a build, under your team's review.",
+  },
+];
+
+export type AiAgentProof = {
+  /** Resolved to a real href via `projectHref` — keeps `projects.ts` the one source for the URL. */
+  slug: string;
+  tag: string;
+  title: string;
+  body: string;
+  image: { src: string; alt: string };
+};
+
+export const aiAgentsProofs: AiAgentProof[] = [
+  {
+    slug: "aibo-voice-ai-banking",
+    tag: "Case study",
+    title: "Aibo — a voice-first banking agent, built and shipped",
+    body: "Checking a balance, reviewing a transaction summary, or confirming a deposit — handled through a natural spoken request instead of a multi-screen menu. Built on NLP, speech recognition, and conversational AI for a real financial institution, with Face ID gating every session before any account detail is spoken aloud. The same process — discovery, a working prototype, then production — applies whichever of the above we're building.",
+    image: {
+      src: "/images/projects/aibo-voice-banking-greeting.jpg",
+      alt: "A phone showing a personalized \"Hello Harshika!\" greeting with a voice-input microphone button",
+    },
+  },
+  {
+    slug: "byoncare-health-ai",
+    tag: "Case study",
+    title: "ByonCare — an AI that reads the numbers so patients don't have to",
+    body: "Blood sugar, lipid, and hemoglobin readings come back auto-classified — normal, pre-diabetic, high risk — instead of a raw number with no context. Zoi, the in-app health coach, turns that report into a conversation: evaluate a result, flag what needs a doctor's attention, or suggest a next step, the same periodic-monitoring-and-alert pattern behind any health or wellness agent we build.",
+    image: {
+      src: "/images/projects/byoncare-health-ai-hero.jpg",
+      alt: "A hand holding a phone showing the ByonCare app with blood sugar readings auto-classified by risk level",
+    },
+  },
+];
+
 export const clarityContent = {
   eyebrow: "Digital growth starts with clarity, not noise.",
   lead: "Progress doesn't come from chasing the newest tool or trend. It comes from being specific about what's actually holding a brand back, then bringing strategy, design, and engineering to bear on that one problem instead of a generic checklist.",
