@@ -80,7 +80,7 @@ export const products: Product[] = [
   },
   {
     slug: "musica",
-    name: "Musica",
+    name: "Music Streaming App",
     category: "Music & Entertainment",
     status: "mvp-ready",
     summary:
@@ -88,16 +88,16 @@ export const products: Product[] = [
     tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
     thumb: {
       src: "/images/products/musica-card.jpg",
-      alt: "A collage of Musica screens — the full-screen player, explore by mood, and library",
+      alt: "A collage of Music Streaming App screens — the full-screen player, explore by mood, and library",
     },
     screenAspect: "804/1660",
     screens: [
-      { src: "/images/products/musica-welcome.jpg", alt: "Musica welcome / sign-in screen", label: "Welcome" },
-      { src: "/images/products/musica-player.jpg", alt: "Musica full-screen player", label: "Player" },
-      { src: "/images/products/musica-library.jpg", alt: "Musica library and downloads screen", label: "Library" },
-      { src: "/images/products/musica-explore.jpg", alt: "Musica explore by mood screen", label: "Explore" },
-      { src: "/images/products/musica-premium.jpg", alt: "Musica premium plans screen", label: "Premium plans" },
-      { src: "/images/products/musica-artist.jpg", alt: "Musica artist profile screen", label: "Artist profile" },
+      { src: "/images/products/musica-welcome.jpg", alt: "Music Streaming App welcome / sign-in screen", label: "Welcome" },
+      { src: "/images/products/musica-player.jpg", alt: "Music Streaming App full-screen player", label: "Player" },
+      { src: "/images/products/musica-library.jpg", alt: "Music Streaming App library and downloads screen", label: "Library" },
+      { src: "/images/products/musica-explore.jpg", alt: "Music Streaming App explore by mood screen", label: "Explore" },
+      { src: "/images/products/musica-premium.jpg", alt: "Music Streaming App premium plans screen", label: "Premium plans" },
+      { src: "/images/products/musica-artist.jpg", alt: "Music Streaming App artist profile screen", label: "Artist profile" },
     ],
     journey: [
       { title: "Concept", body: "Problem, listeners and music experience defined." },
@@ -107,9 +107,9 @@ export const products: Product[] = [
       { title: "Go to market", body: "Store launch, ads and onboarding." },
     ],
     rebrandScreens: [
-      { src: "/images/products/musica-playlist.jpg", alt: "Musica playlist detail screen", label: "" },
-      { src: "/images/products/musica-explore.jpg", alt: "Musica explore screen", label: "" },
-      { src: "/images/products/musica-artist.jpg", alt: "Musica artist profile screen", label: "" },
+      { src: "/images/products/musica-playlist.jpg", alt: "Music Streaming App playlist detail screen", label: "" },
+      { src: "/images/products/musica-explore.jpg", alt: "Music Streaming App explore screen", label: "" },
+      { src: "/images/products/musica-artist.jpg", alt: "Music Streaming App artist profile screen", label: "" },
     ],
     features: [
       { title: "Smart Player", body: "Full-screen player with queue, sleep timer and smooth controls." },
