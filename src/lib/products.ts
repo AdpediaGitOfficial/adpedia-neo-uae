@@ -87,13 +87,12 @@ export const products: Product[] = [
       "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans.",
     tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
     thumb: {
-      src: "/images/products/musica-home.jpg",
-      alt: "The Musica home screen, showing personalized picks and recently played playlists",
+      src: "/images/products/musica-player.jpg",
+      alt: "The Musica full-screen player, showing album art, playback controls and lyrics",
     },
     screenAspect: "804/1660",
     screens: [
       { src: "/images/products/musica-welcome.jpg", alt: "Musica welcome / sign-in screen", label: "Welcome" },
-      { src: "/images/products/musica-home.jpg", alt: "Musica home screen", label: "Home" },
       { src: "/images/products/musica-player.jpg", alt: "Musica full-screen player", label: "Player" },
       { src: "/images/products/musica-library.jpg", alt: "Musica library and downloads screen", label: "Library" },
       { src: "/images/products/musica-explore.jpg", alt: "Musica explore by mood screen", label: "Explore" },
