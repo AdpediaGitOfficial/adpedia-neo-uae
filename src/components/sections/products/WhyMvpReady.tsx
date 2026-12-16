@@ -3,8 +3,8 @@ import { Heading, Text, Title } from "@/components/ui/typography";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 
 const points = [
-  { title: "Weeks, not months", body: "Screens, flows and logic are already designed and tested." },
-  { title: "Built around you", body: "We re-brand and re-scope the concept to your requirements." },
+  { title: "Weeks, not months", body: "The product is already built and proven in production — not a prototype." },
+  { title: "Built around you", body: "We customise the product to your brand, features and requirements." },
   { title: "Launch-ready", body: "Backend, store listing and go-to-market support included." },
 ];
 

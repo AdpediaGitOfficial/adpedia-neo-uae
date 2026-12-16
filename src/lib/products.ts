@@ -1,9 +1,10 @@
 /**
- * MVP-Ready products — concepts Adpedia has already designed and can rebuild
- * around a client's brand and requirements, distinct from `lib/projects.ts`
- * (real, shipped client work in the Portfolio). A product only ever has one
- * status today — "mvp-ready" — but the field exists so Live/In-development
- * products have somewhere to land without a reshape later.
+ * MVP-Ready products — real products Adpedia has already built and launched
+ * for clients, and can customise around a new client's brand and
+ * requirements, distinct from `lib/projects.ts` (the Portfolio's own case
+ * studies). A product only ever has one status today — "mvp-ready" — but the
+ * field exists so Live/In-development products have somewhere to land
+ * without a reshape later.
  */
 
 export type ProductStatus = "mvp-ready";
@@ -41,7 +42,7 @@ export const products: Product[] = [
     category: "Food & Lifestyle",
     status: "mvp-ready",
     summary:
-      "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. 17 core screens and 20+ supporting screens are already designed and ready to be re-branded for your launch.",
+      "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. Already built and launched for clients, with 37 screens live in production — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Customer app", "Home chef flow", "Payments", "Order tracking"],
     thumb: {
       src: "/images/products/food-pappa-home.jpg",
@@ -58,9 +59,9 @@ export const products: Product[] = [
     ],
     journey: [
       { title: "Concept", body: "Problem, users and home-chef model defined." },
-      { title: "Screens", body: "37 screens designed in Figma." },
+      { title: "Built & proven", body: "37 screens already built and running in production." },
       { title: "Your requirements", body: "Branding, features and flows adapted." },
-      { title: "Build", body: "Mobile apps and admin portal developed." },
+      { title: "Build", body: "Mobile apps and admin portal customised to your brand." },
       { title: "Go to market", body: "Store launch, ads and onboarding." },
     ],
     rebrandScreens: [
@@ -100,9 +101,9 @@ export const products: Product[] = [
     ],
     journey: [
       { title: "Concept", body: "Problem, listeners and music experience defined." },
-      { title: "Screens", body: "20 screens designed in Figma." },
+      { title: "Built & proven", body: "20 screens already built and running in production." },
       { title: "Your requirements", body: "Branding, features and flows adapted." },
-      { title: "Build", body: "Mobile apps, streaming backend and admin panel developed." },
+      { title: "Build", body: "Mobile apps, streaming backend and admin panel customised to your brand." },
       { title: "Go to market", body: "Store launch, ads and onboarding." },
     ],
     rebrandScreens: [
@@ -128,12 +129,12 @@ export const mvpFaq: { question: string; answer: string }[] = [
   {
     question: "How fast can we launch from an MVP-Ready concept?",
     answer:
-      "Because screens, flows and logic are already designed, most launches move from kick-off to store submission in weeks rather than months. Exact timing depends on how much you change.",
+      "Because the product is already built and proven in production, most launches move from kick-off to store submission in weeks rather than months. Exact timing depends on how much you customise.",
   },
   {
     question: "Can the concept be re-branded and customised?",
     answer:
-      "Yes — your logo, colours, content and feature set are adapted to your brand before anything is built. The underlying flows stay proven; everything you see and touch becomes yours.",
+      "Yes — your logo, colours, content and feature set are customised to your brand. The underlying product stays the same proven, live codebase; everything you see and touch becomes yours.",
   },
   {
     question: "Which platforms are supported?",
@@ -148,7 +149,7 @@ export const mvpFaq: { question: string; answer: string }[] = [
   {
     question: "Do you help with go-to-market?",
     answer:
-      "Yes — app store listings, launch assets and onboarding support are included, the same as with any product we build from scratch.",
+      "Yes — app store listings, launch assets and onboarding support are included, the same as with any product we launch for you.",
   },
   {
     question: "Who owns the final product?",

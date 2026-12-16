@@ -40,7 +40,7 @@ export default async function ProductPage({ params }: Params) {
       <ProductsHero
         eyebrow="Our Products"
         heading="MVP-Ready."
-        description="Concepts we have already designed, ready to be rebuilt around your requirements and taken to market."
+        description="Products we've already built and launched for clients — ready to be customised to your requirements and launched for you, fast."
         active="mvp-ready"
       />
       <WhyMvpReady />
