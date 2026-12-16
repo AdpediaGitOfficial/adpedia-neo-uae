@@ -45,8 +45,8 @@ export const products: Product[] = [
       "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. Already built and launched for clients, with 37 screens live in production — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Customer app", "Home chef flow", "Payments", "Order tracking"],
     thumb: {
-      src: "/images/products/food-pappa-home.jpg",
-      alt: "The Food Pappa home screen, showing home chefs cooking nearby and today's available dishes",
+      src: "/images/products/food-pappa-card.jpg",
+      alt: "A collage of Food Pappa screens — dish details, Pappa Plus membership, and order tracking",
     },
     screenAspect: "804/1714",
     screens: [
@@ -87,8 +87,8 @@ export const products: Product[] = [
       "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans.",
     tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
     thumb: {
-      src: "/images/products/musica-artist.jpg",
-      alt: "The Musica artist profile for Kira Vale, showing her popular tracks and play/follow actions",
+      src: "/images/products/musica-card.jpg",
+      alt: "A collage of Musica screens — the full-screen player, explore by mood, and library",
     },
     screenAspect: "804/1660",
     screens: [
@@ -131,8 +131,8 @@ export const products: Product[] = [
       "A modern social app: a stories-and-feed home, search & explore, posting flows for photos, Reels and stories, direct messages and a full profile system. Already built and launched for clients, with 34 screens live in production — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Social feed", "Reels & Stories", "Messaging", "Profiles"],
     thumb: {
-      src: "/images/products/kinly-home.jpg",
-      alt: "The Kinly home feed, showing a stories rail and a photo and Reels grid",
+      src: "/images/products/kinly-card.jpg",
+      alt: "A collage of Kinly screens — profile, explore, home feed, and direct messages",
     },
     screenAspect: "393/852",
     screens: [
