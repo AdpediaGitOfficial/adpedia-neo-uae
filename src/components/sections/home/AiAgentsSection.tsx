@@ -61,14 +61,20 @@ export function AiAgentsSection() {
       <div className="mt-6 flex flex-col gap-6">
         {aiAgentsProofs.map((proof) => (
           <Reveal key={proof.slug}>
-            <Card tone="dark" padding="none" className="grid overflow-hidden text-left lg:grid-cols-2">
-              <div className="relative min-h-[18rem]">
+            <Card
+              as={Link}
+              href={projectHref(proof.slug)}
+              tone="dark"
+              padding="none"
+              className="group grid overflow-hidden text-left transition-colors hover:border-white/25 lg:grid-cols-2"
+            >
+              <div className="relative min-h-[18rem] overflow-hidden">
                 <Image
                   src={proof.image.src}
                   alt={proof.image.alt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
                 />
               </div>
               <div className="flex flex-col justify-center p-8 sm:p-11">
@@ -79,12 +85,9 @@ export function AiAgentsSection() {
                 <Text size="body-sm" className="mt-4">
                   {proof.body}
                 </Text>
-                <Link
-                  href={projectHref(proof.slug)}
-                  className="mono-label mt-6 inline-flex w-fit items-center gap-2 border-b border-white/45 pb-1 text-white transition-colors duration-200 hover:border-white hover:text-accent-300"
-                >
+                <span className="mono-label mt-6 inline-flex w-fit items-center gap-2 border-b border-white/45 pb-1 text-white transition-colors duration-200 group-hover:border-white group-hover:text-accent-300">
                   View the full case study ↗
-                </Link>
+                </span>
               </div>
             </Card>
           </Reveal>
