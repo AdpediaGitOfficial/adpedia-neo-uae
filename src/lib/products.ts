@@ -122,6 +122,48 @@ export const products: Product[] = [
       { title: "Secure Payments", body: "Quick, secure payment flow with a clear confirmation." },
     ],
   },
+  {
+    slug: "kinly",
+    name: "Kinly",
+    category: "Social Media",
+    status: "mvp-ready",
+    summary:
+      "A modern social app: a stories-and-feed home, search & explore, posting flows for photos, Reels and stories, direct messages and a full profile system. Already built and launched for clients, with 34 screens live in production — ready to be customised to your brand and requirements.",
+    tags: ["iOS & Android", "Social feed", "Reels & Stories", "Messaging", "Profiles"],
+    thumb: {
+      src: "/images/products/kinly-home.jpg",
+      alt: "The Kinly home feed, showing a stories rail and a photo and Reels grid",
+    },
+    screenAspect: "393/852",
+    screens: [
+      { src: "/images/products/kinly-onboarding.jpg", alt: "Kinly onboarding screen", label: "Onboarding" },
+      { src: "/images/products/kinly-home.jpg", alt: "Kinly home feed screen", label: "Home" },
+      { src: "/images/products/kinly-explore.jpg", alt: "Kinly search and explore screen", label: "Explore" },
+      { src: "/images/products/kinly-newpost.jpg", alt: "Kinly new post privacy settings screen", label: "New post" },
+      { src: "/images/products/kinly-chat.jpg", alt: "Kinly direct message chat thread", label: "Messages" },
+      { src: "/images/products/kinly-profile.jpg", alt: "Kinly profile screen", label: "Profile" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, audience and content model defined." },
+      { title: "Built & proven", body: "34 screens already built and running in production." },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps and moderation tools customised to your brand." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/kinly-home.jpg", alt: "Kinly home feed screen", label: "" },
+      { src: "/images/products/kinly-explore.jpg", alt: "Kinly search and explore screen", label: "" },
+      { src: "/images/products/kinly-profile.jpg", alt: "Kinly profile screen", label: "" },
+    ],
+    features: [
+      { title: "Cross-platform mobile app", body: "One codebase for iOS and Android with a native-quality feel." },
+      { title: "Stories & feed", body: "A home feed with a stories rail, photo, Reels and trending tabs." },
+      { title: "Search & Explore", body: "A masonry explore grid with trending tags and people suggestions." },
+      { title: "Posting & Reels", body: "Photo, Reels and story creation with per-post privacy controls." },
+      { title: "Direct messages", body: "Real-time chat, notes and a full notifications centre." },
+      { title: "Profiles & social", body: "Profiles, followers, following and follow requests." },
+    ],
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
