@@ -1,0 +1,170 @@
+/**
+ * MVP-Ready products — concepts Adpedia has already designed and can rebuild
+ * around a client's brand and requirements, distinct from `lib/projects.ts`
+ * (real, shipped client work in the Portfolio). A product only ever has one
+ * status today — "mvp-ready" — but the field exists so Live/In-development
+ * products have somewhere to land without a reshape later.
+ */
+
+export type ProductStatus = "mvp-ready";
+
+export type ProductScreen = { src: string; alt: string; label: string };
+
+export type ProductJourneyStep = { title: string; body: string };
+
+export type ProductFeature = { title: string; body: string };
+
+export type Product = {
+  slug: string;
+  /** The concept name shown everywhere — card, nav, detail page. */
+  name: string;
+  /** Category shown next to the status pill, e.g. "Food & Lifestyle". */
+  category: string;
+  status: ProductStatus;
+  /** One-line pitch, used as the card/meta description. */
+  summary: string;
+  tags: string[];
+  thumb: { src: string; alt: string };
+  /** CSS aspect-ratio value for every screen image in this product (e.g. "804/1714"). */
+  screenAspect: string;
+  screens: ProductScreen[];
+  journey: ProductJourneyStep[];
+  /** Three screens reused in the "see it as your product" rebrand strip. */
+  rebrandScreens: ProductScreen[];
+  features: ProductFeature[];
+};
+
+export const products: Product[] = [
+  {
+    slug: "food-pappa",
+    name: "Food Pappa",
+    category: "Food & Lifestyle",
+    status: "mvp-ready",
+    summary:
+      "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. 17 core screens and 20+ supporting screens are already designed and ready to be re-branded for your launch.",
+    tags: ["iOS & Android", "Customer app", "Home chef flow", "Payments", "Order tracking"],
+    thumb: {
+      src: "/images/products/food-pappa-home.jpg",
+      alt: "The Food Pappa home screen, showing home chefs cooking nearby and today's available dishes",
+    },
+    screenAspect: "804/1714",
+    screens: [
+      { src: "/images/products/food-pappa-onboarding.jpg", alt: "Food Pappa onboarding screen", label: "Onboarding" },
+      { src: "/images/products/food-pappa-home.jpg", alt: "Food Pappa home screen", label: "Home" },
+      { src: "/images/products/food-pappa-dish.jpg", alt: "Food Pappa dish detail screen", label: "Dish details" },
+      { src: "/images/products/food-pappa-tracking.jpg", alt: "Food Pappa order tracking screen", label: "Order tracking" },
+      { src: "/images/products/food-pappa-orders.jpg", alt: "Food Pappa my orders screen", label: "My orders" },
+      { src: "/images/products/food-pappa-plus.jpg", alt: "Food Pappa Plus membership screen", label: "Pappa Plus" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, users and home-chef model defined." },
+      { title: "Screens", body: "37 screens designed in Figma." },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps and admin portal developed." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/food-pappa-mealplan.jpg", alt: "Food Pappa weekly meal plan teaser screen", label: "" },
+      { src: "/images/products/food-pappa-home.jpg", alt: "Food Pappa home screen", label: "" },
+      { src: "/images/products/food-pappa-placed.jpg", alt: "Food Pappa order placed confirmation screen", label: "" },
+    ],
+    features: [
+      { title: "Cross-platform mobile app", body: "One codebase for iOS and Android with a native-quality feel." },
+      { title: "Secure payments", body: "Card and wallet payments with encrypted checkout." },
+      { title: "Maps & live tracking", body: "Delivery location and ETA shown in real time." },
+      { title: "Push notifications", body: "Order updates and offers delivered instantly." },
+      { title: "Admin portal", body: "Manage chefs, dishes, orders and payouts in one place." },
+      { title: "Analytics-ready", body: "Track orders, retention and growth from launch." },
+    ],
+  },
+  {
+    slug: "musica",
+    name: "Musica",
+    category: "Music & Entertainment",
+    status: "mvp-ready",
+    summary:
+      "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans.",
+    tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
+    thumb: {
+      src: "/images/products/musica-home.jpg",
+      alt: "The Musica home screen, showing personalized picks and recently played playlists",
+    },
+    screenAspect: "804/1660",
+    screens: [
+      { src: "/images/products/musica-welcome.jpg", alt: "Musica welcome / sign-in screen", label: "Welcome" },
+      { src: "/images/products/musica-home.jpg", alt: "Musica home screen", label: "Home" },
+      { src: "/images/products/musica-player.jpg", alt: "Musica full-screen player", label: "Player" },
+      { src: "/images/products/musica-library.jpg", alt: "Musica library and downloads screen", label: "Library" },
+      { src: "/images/products/musica-explore.jpg", alt: "Musica explore by mood screen", label: "Explore" },
+      { src: "/images/products/musica-premium.jpg", alt: "Musica premium plans screen", label: "Premium plans" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, listeners and music experience defined." },
+      { title: "Screens", body: "20 screens designed in Figma." },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps, streaming backend and admin panel developed." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/musica-playlist.jpg", alt: "Musica playlist detail screen", label: "" },
+      { src: "/images/products/musica-explore.jpg", alt: "Musica explore screen", label: "" },
+      { src: "/images/products/musica-artist.jpg", alt: "Musica artist profile screen", label: "" },
+    ],
+    features: [
+      { title: "Smart Player", body: "Full-screen player with queue, sleep timer and smooth controls." },
+      { title: "Artist & Album Pages", body: "Rich artist and album pages with popular tracks and follow." },
+      { title: "Playlists & Library", body: "Create playlists and keep saved music in one tidy library." },
+      { title: "Offline Downloads", body: "Download songs and albums to listen without a connection." },
+      { title: "Search & Browse", body: "Fast search across songs, artists and albums with filters." },
+      { title: "Discover & Explore", body: "Curated picks, moods and genres made for each listener." },
+      { title: "Premium Plans", body: "Free, monthly and yearly plans with simple upgrades." },
+      { title: "Secure Payments", body: "Quick, secure payment flow with a clear confirmation." },
+    ],
+  },
+];
+
+/** Shared FAQ for every MVP-Ready product page. */
+export const mvpFaq: { question: string; answer: string }[] = [
+  {
+    question: "How fast can we launch from an MVP-Ready concept?",
+    answer:
+      "Because screens, flows and logic are already designed, most launches move from kick-off to store submission in weeks rather than months. Exact timing depends on how much you change.",
+  },
+  {
+    question: "Can the concept be re-branded and customised?",
+    answer:
+      "Yes — your logo, colours, content and feature set are adapted to your brand before anything is built. The underlying flows stay proven; everything you see and touch becomes yours.",
+  },
+  {
+    question: "Which platforms are supported?",
+    answer:
+      "Every concept ships as a single cross-platform codebase for iOS and Android. A web app or admin portal can be added where the concept already includes one.",
+  },
+  {
+    question: "What do you need from us to start?",
+    answer:
+      "Your brand assets — logo, colours and any existing content — plus a short call to confirm which features to keep, change or drop. We handle the rest.",
+  },
+  {
+    question: "Do you help with go-to-market?",
+    answer:
+      "Yes — app store listings, launch assets and onboarding support are included, the same as with any product we build from scratch.",
+  },
+  {
+    question: "Who owns the final product?",
+    answer: "You do. Once it's built and launched, the app, its source code and everything in it belong to you outright.",
+  },
+];
+
+export function productHref(slug: string): string {
+  return `/products/${slug}`;
+}
+
+export function productBySlug(slug: string): Product | undefined {
+  return products.find((p) => p.slug === slug);
+}
+
+/** Other MVP-Ready concepts to cross-link from a product's own page, excluding itself. */
+export function otherProducts(slug: string): Product[] {
+  return products.filter((p) => p.slug !== slug);
+}

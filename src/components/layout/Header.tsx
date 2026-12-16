@@ -11,6 +11,7 @@ import { MobileMenu } from "@/components/layout/MobileMenu";
 import {
   ServiceMegaPanel,
   PortfolioMegaPanel,
+  ProductsMegaPanel,
   BlogMegaPanel,
 } from "@/components/layout/MegaMenuPanels";
 import { mainNav, type MegaKey } from "@/lib/site";
@@ -194,7 +195,7 @@ export function Header() {
         onMouseEnter={cancelClose}
         onMouseLeave={scheduleClose}
       >
-        {(["service", "portfolio", "blog"] as const).map((key) => {
+        {(["service", "portfolio", "products", "blog"] as const).map((key) => {
           const isOpen = active === key;
           return (
             <div
@@ -212,6 +213,8 @@ export function Header() {
                   <ServiceMegaPanel onNavigate={closeNow} showMedia={menuPrimed} />
                 ) : key === "portfolio" ? (
                   <PortfolioMegaPanel onNavigate={closeNow} showMedia={menuPrimed} />
+                ) : key === "products" ? (
+                  <ProductsMegaPanel onNavigate={closeNow} showMedia={menuPrimed} />
                 ) : (
                   <BlogMegaPanel onNavigate={closeNow} showMedia={menuPrimed} />
                 )}

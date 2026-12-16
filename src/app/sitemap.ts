@@ -4,6 +4,7 @@ import { projectHref, projects } from "@/lib/projects";
 import { postHref, posts } from "@/lib/blog-content";
 import { serviceDetailSlugs } from "@/lib/service-detail-content";
 import { serviceHref } from "@/lib/services";
+import { productHref, products } from "@/lib/products";
 
 /**
  * Only routes that actually exist. Deriving this from `mainNav` advertised
@@ -13,7 +14,7 @@ import { serviceHref } from "@/lib/services";
  * Case studies are enumerated from the project list, so new work appears in the
  * sitemap automatically.
  */
-const builtRoutes = ["/", "/about", "/services", "/portfolio", "/blog", "/careers", "/contact"];
+const builtRoutes = ["/", "/about", "/services", "/portfolio", "/products", "/blog", "/careers", "/contact"];
 
 /**
  * Real per-content update dates, keyed by path — only blog posts carry a
@@ -33,6 +34,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     new Set([
       ...builtRoutes,
       ...projects.map((p) => projectHref(p.slug)),
+      ...products.map((p) => productHref(p.slug)),
       ...posts.map((p) => postHref(p.slug)),
       // Only services whose detail page is written — the rest 404.
       ...serviceDetailSlugs().map(serviceHref),

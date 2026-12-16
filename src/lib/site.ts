@@ -4,6 +4,7 @@ import { categories, categoryLabel } from "@/lib/taxonomy";
 import { featuredProjects, projectCategories, projectHref, projects } from "@/lib/projects";
 import { serviceFooterColumns, serviceHref, services } from "@/lib/services";
 import { formatPostDate, postCategories, postHref, posts } from "@/lib/blog-content";
+import { productHref, products } from "@/lib/products";
 
 export const siteConfig = {
   name: "Adpedia Neo",
@@ -22,7 +23,7 @@ export const siteConfig = {
   },
 } as const;
 
-export type MegaKey = "service" | "portfolio" | "blog";
+export type MegaKey = "service" | "portfolio" | "products" | "blog";
 
 export type NavLink = {
   label: string;
@@ -66,6 +67,16 @@ export const mainNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Portfolio", href: "/portfolio", mega: "portfolio", children: portfolioLinks },
   { label: "Service", href: "/services", mega: "service", children: serviceLinks },
+  {
+    label: "Our Products",
+    href: "/products",
+    mega: "products",
+    children: [
+      { label: "All Products", href: "/products" },
+      { label: "MVP-Ready", href: "/products?filter=mvp-ready" },
+      { label: "Live Products", href: "/products?filter=live" },
+    ],
+  },
   { label: "Career", href: "/careers" },
   { label: "Blog", href: "/blog", mega: "blog", children: blogLinks },
   { label: "Contact", href: "/contact" },
@@ -107,6 +118,45 @@ export const portfolioMenu = {
     title: project.name,
     href: projectHref(project.slug),
     image: project.thumb.src,
+  })),
+} as const;
+
+/**
+ * Rich content for the Our Products mega menu. Tile counts are computed from
+ * `lib/products.ts` rather than hard-coded, so a new product changes these
+ * numbers without anyone having to remember to update copy here too.
+ */
+export const productsMenu = {
+  eyebrow: "Our Products",
+  title: "Real Products. Ready to Launch.",
+  description: "Explore every product Adpedia has built, from live apps to MVPs ready for your brand.",
+  viewAll: { label: "View all products", href: "/products" },
+  tiles: [
+    {
+      label: "All Products",
+      description: `${products.length} product${products.length === 1 ? "" : "s"} in one place.`,
+      href: "/products",
+      icon: "LayoutGrid",
+    },
+    {
+      label: "MVP-Ready",
+      description: `${products.filter((p) => p.status === "mvp-ready").length} MVPs ready to launch.`,
+      href: "/products?filter=mvp-ready",
+      icon: "BarChart3",
+    },
+    {
+      label: "Live Products",
+      description: "Apps already in the market.",
+      href: "/products?filter=live",
+      icon: "Target",
+    },
+  ],
+  /** Every product is featured today — `slice` keeps the panel capped if the list grows. */
+  featured: products.slice(0, 3).map((product) => ({
+    category: product.category,
+    title: product.name,
+    href: productHref(product.slug),
+    image: product.thumb.src,
   })),
 } as const;
 
