@@ -41,6 +41,7 @@ export function ProductsBrowser() {
         description="Explore every product Adpedia has built, from live apps to MVPs ready for your brand."
         active={filter}
         onFilterChange={chooseFilter}
+        headingLevel="h1"
       />
 
       <Section padded={false} innerClassName="pb-section" aria-labelledby="products-grid-heading">

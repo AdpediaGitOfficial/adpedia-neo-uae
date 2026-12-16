@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "About us",
   description,
   alternates: { canonical: "/about" },
-  openGraph: { type: "website", title: "About us", description },
+  openGraph: { type: "website", title: "About us", description, images: ["/opengraph-image.png"] },
 };
 
 export default function AboutPage() {

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description,
   alternates: { canonical: "/contact" },
-  openGraph: { type: "website", title: "Contact", description },
+  openGraph: { type: "website", title: "Contact", description, images: ["/opengraph-image.png"] },
 };
 
 export default function ContactPage() {

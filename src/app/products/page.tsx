@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   title: "Our Products",
   description,
   alternates: { canonical: "/products" },
-  openGraph: { type: "website", title: "Our Products", description },
+  openGraph: { type: "website", title: "Our Products", description, images: ["/opengraph-image.png"] },
 };
 
 export default function ProductsPage() {

@@ -29,6 +29,13 @@ type ProductsHeroProps = {
    * the query live would opt the grid out of prerendering.
    */
   onFilterChange?: (next: ProductFilter) => void;
+  /**
+   * The /products index has no other page-level heading, so this is its h1.
+   * On /products/[slug] this same band repeats above `ProductDeepDive`,
+   * whose heading (the product's own name) is the real h1 there — so it
+   * stays h2 by default to keep exactly one h1 per page.
+   */
+  headingLevel?: "h1" | "h2";
 };
 
 /**
@@ -36,13 +43,20 @@ type ProductsHeroProps = {
  * same big heading + filter-pill row, so moving between "all products" and a
  * single concept's page feels like one section of the site rather than two.
  */
-export function ProductsHero({ eyebrow, heading, description, active, onFilterChange }: ProductsHeroProps) {
+export function ProductsHero({
+  eyebrow,
+  heading,
+  description,
+  active,
+  onFilterChange,
+  headingLevel = "h2",
+}: ProductsHeroProps) {
   return (
     <Section padded={false} innerClassName="pt-16 pb-10 lg:pt-20" aria-labelledby="products-hero-heading">
       <div className="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
         <div>
           <Eyebrow>{eyebrow}</Eyebrow>
-          <Heading id="products-hero-heading" as="h2" size="xl" weight="semibold" className="mt-2">
+          <Heading id="products-hero-heading" as={headingLevel} size="xl" weight="semibold" className="mt-2">
             {heading}
           </Heading>
         </div>

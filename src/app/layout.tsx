@@ -35,10 +35,11 @@ export const metadata: Metadata = {
     title: "Adpedia | Custom Software, AI & DevOps Development",
     description: siteConfig.description,
   },
+  // No static title/description here on purpose: Next.js auto-fills both
+  // from each page's own openGraph title/description when absent, so every
+  // page's Twitter card matches its real title instead of the homepage's.
   twitter: {
     card: "summary_large_image",
-    title: "Adpedia | Custom Software, AI & DevOps Development",
-    description: siteConfig.description,
   },
   robots: {
     index: true,

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Portfolio",
   description,
   alternates: { canonical: "/portfolio" },
-  openGraph: { type: "website", title: "Portfolio", description },
+  openGraph: { type: "website", title: "Portfolio", description, images: ["/opengraph-image.png"] },
 };
 
 export default function PortfolioPage() {

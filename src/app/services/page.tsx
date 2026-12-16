@@ -10,7 +10,12 @@ export const metadata: Metadata = {
   title: "Services",
   description: servicesHero.intro,
   alternates: { canonical: "/services" },
-  openGraph: { type: "website", title: "Services", description: servicesHero.intro },
+  openGraph: {
+    type: "website",
+    title: "Services",
+    description: servicesHero.intro,
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function ServicesPage() {

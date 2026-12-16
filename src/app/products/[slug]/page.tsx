@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ProductsHero } from "@/components/sections/products/ProductsHero";
 import { WhyMvpReady } from "@/components/sections/products/WhyMvpReady";
@@ -9,6 +10,7 @@ import { ProductFeatures } from "@/components/sections/products/ProductFeatures"
 import { ProductFaq } from "@/components/sections/products/ProductFaq";
 import { MoreConcepts } from "@/components/sections/products/MoreConcepts";
 import { productBySlug, products } from "@/lib/products";
+import { siteConfig } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -35,8 +37,41 @@ export default async function ProductPage({ params }: Params) {
   const product = productBySlug(slug);
   if (!product) notFound();
 
+  const url = `${siteConfig.domain}/products/${product.slug}`;
+  const productJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    name: product.name,
+    description: product.summary,
+    url,
+    image: `${siteConfig.domain}${product.thumb.src}`,
+    applicationCategory: product.category,
+    operatingSystem: "iOS, Android",
+    offers: { "@type": "Offer", availability: "https://schema.org/InStock" },
+    provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.domain },
+  };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: siteConfig.domain },
+      { "@type": "ListItem", position: 2, name: "Our Products", item: `${siteConfig.domain}/products` },
+      { "@type": "ListItem", position: 3, name: product.name, item: url },
+    ],
+  };
+
   return (
     <>
+      <Script
+        id="product-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <Script
+        id="product-breadcrumb-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
       <ProductsHero
         eyebrow="Our Products"
         heading="MVP-Ready."

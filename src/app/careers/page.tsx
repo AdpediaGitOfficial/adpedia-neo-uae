@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Careers",
   description,
   alternates: { canonical: "/careers" },
-  openGraph: { type: "website", title: "Careers", description },
+  openGraph: { type: "website", title: "Careers", description, images: ["/opengraph-image.png"] },
 };
 
 export default function CareersPage() {
