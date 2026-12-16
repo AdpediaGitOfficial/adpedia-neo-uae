@@ -42,7 +42,7 @@ export const products: Product[] = [
     category: "Food & Lifestyle",
     status: "mvp-ready",
     summary:
-      "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. Already built and launched for clients, with 37 screens live in production — ready to be customised to your brand and requirements.",
+      "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. Already built and launched for clients, covering the full journey from onboarding to checkout and live delivery tracking — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Customer app", "Home chef flow", "Payments", "Order tracking"],
     thumb: {
       src: "/images/products/food-pappa-card.jpg",
@@ -59,7 +59,7 @@ export const products: Product[] = [
     ],
     journey: [
       { title: "Concept", body: "Problem, users and home-chef model defined." },
-      { title: "Built & proven", body: "37 screens already built and running in production." },
+      { title: "Built & proven", body: "Every flow, from onboarding to checkout and delivery tracking, already built and running in production." },
       { title: "Your requirements", body: "Branding, features and flows adapted." },
       { title: "Build", body: "Mobile apps and admin portal customised to your brand." },
       { title: "Go to market", body: "Store launch, ads and onboarding." },
@@ -84,7 +84,7 @@ export const products: Product[] = [
     category: "Music & Entertainment",
     status: "mvp-ready",
     summary:
-      "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans.",
+      "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans. Already built and launched for clients, covering the full journey from onboarding to playback, downloads and subscriptions — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
     thumb: {
       src: "/images/products/musica-card.jpg",
@@ -101,7 +101,7 @@ export const products: Product[] = [
     ],
     journey: [
       { title: "Concept", body: "Problem, listeners and music experience defined." },
-      { title: "Built & proven", body: "20 screens already built and running in production." },
+      { title: "Built & proven", body: "Every flow, from onboarding to playback, downloads and subscriptions, already built and running in production." },
       { title: "Your requirements", body: "Branding, features and flows adapted." },
       { title: "Build", body: "Mobile apps, streaming backend and admin panel customised to your brand." },
       { title: "Go to market", body: "Store launch, ads and onboarding." },
@@ -128,7 +128,7 @@ export const products: Product[] = [
     category: "Social Media",
     status: "mvp-ready",
     summary:
-      "A modern social app: a stories-and-feed home, search & explore, posting flows for photos, Reels and stories, direct messages and a full profile system. Already built and launched for clients, with 34 screens live in production — ready to be customised to your brand and requirements.",
+      "A modern social app: a stories-and-feed home, search & explore, posting flows for photos, Reels and stories, direct messages and a full profile system. Already built and launched for clients, covering the full journey from onboarding to posting, messaging and profiles — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "Social feed", "Reels & Stories", "Messaging", "Profiles"],
     thumb: {
       src: "/images/products/kinly-card.jpg",
@@ -145,7 +145,7 @@ export const products: Product[] = [
     ],
     journey: [
       { title: "Concept", body: "Problem, audience and content model defined." },
-      { title: "Built & proven", body: "34 screens already built and running in production." },
+      { title: "Built & proven", body: "Every flow, from onboarding to posting, messaging and profiles, already built and running in production." },
       { title: "Your requirements", body: "Branding, features and flows adapted." },
       { title: "Build", body: "Mobile apps and moderation tools customised to your brand." },
       { title: "Go to market", body: "Store launch, ads and onboarding." },
