@@ -87,8 +87,8 @@ export const products: Product[] = [
       "A premium music streaming app: discover fresh picks, play in a full-screen player, download for offline and upgrade with simple plans.",
     tags: ["iOS & Android", "Music streaming", "Offline downloads", "Subscriptions", "Playlists"],
     thumb: {
-      src: "/images/products/musica-player.jpg",
-      alt: "The Musica full-screen player, showing album art, playback controls and lyrics",
+      src: "/images/products/musica-artist.jpg",
+      alt: "The Musica artist profile for Kira Vale, showing her popular tracks and play/follow actions",
     },
     screenAspect: "804/1660",
     screens: [
@@ -97,6 +97,7 @@ export const products: Product[] = [
       { src: "/images/products/musica-library.jpg", alt: "Musica library and downloads screen", label: "Library" },
       { src: "/images/products/musica-explore.jpg", alt: "Musica explore by mood screen", label: "Explore" },
       { src: "/images/products/musica-premium.jpg", alt: "Musica premium plans screen", label: "Premium plans" },
+      { src: "/images/products/musica-artist.jpg", alt: "Musica artist profile screen", label: "Artist profile" },
     ],
     journey: [
       { title: "Concept", body: "Problem, listeners and music experience defined." },
