@@ -293,6 +293,51 @@ export const products: Product[] = [
       { title: "Profile & saved addresses", body: "Manage contact details and saved pickup and drop-off addresses." },
     ],
   },
+  {
+    slug: "ecommerce-app",
+    name: "Ecommerce App",
+    category: "E-commerce",
+    status: "mvp-ready",
+    summary:
+      "A premium quick-commerce app: browse by category, catch lightning deals, check out in a tap and track the rider live to the door. Already built and launched for clients, covering the full journey from browsing to checkout, payment and live delivery tracking — ready to be customised to your brand and requirements.",
+    tags: ["iOS & Android", "10-minute delivery", "Live rider tracking", "Wallet & cashback"],
+    thumb: {
+      src: "/images/products/ecommerce-app-card.jpg",
+      alt: "A collage of Ecommerce App screens — home, product detail, cart, payment and live rider tracking",
+    },
+    screenAspect: "390/960",
+    screens: [
+      { src: "/images/products/ecommerce-app-home.jpg", alt: "Ecommerce App home screen", label: "Home" },
+      { src: "/images/products/ecommerce-app-category.jpg", alt: "Ecommerce App category listing screen", label: "Category listing" },
+      { src: "/images/products/ecommerce-app-product-detail.jpg", alt: "Ecommerce App product detail screen", label: "Product detail" },
+      { src: "/images/products/ecommerce-app-cart.jpg", alt: "Ecommerce App cart screen", label: "Cart" },
+      { src: "/images/products/ecommerce-app-payment.jpg", alt: "Ecommerce App payment screen", label: "Payment" },
+      { src: "/images/products/ecommerce-app-live-tracking.jpg", alt: "Ecommerce App live rider tracking screen", label: "Live tracking" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, shoppers and the quick-delivery model defined." },
+      {
+        title: "Built & proven",
+        body: "Every flow, from browsing to checkout, payment and live delivery tracking, already built and running in production.",
+      },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps and rider/admin tooling customised to your brand." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/ecommerce-app-home.jpg", alt: "Ecommerce App home screen", label: "" },
+      { src: "/images/products/ecommerce-app-product-detail.jpg", alt: "Ecommerce App product detail screen", label: "" },
+      { src: "/images/products/ecommerce-app-live-tracking.jpg", alt: "Ecommerce App live rider tracking screen", label: "" },
+    ],
+    features: [
+      { title: "10-minute delivery", body: "Orders picked, packed and on the way inside minutes." },
+      { title: "Lightning deals", body: "Time-boxed discounts with a live countdown to drive urgency." },
+      { title: "Live rider tracking", body: "Watch the rider's route and ETA live on the map, door to door." },
+      { title: "Wallet & cashback", body: "In-app wallet with cashback on every order, alongside card and cash on delivery." },
+      { title: "Smart categories & search", body: "Browse by category or search by product, with instant suggestions." },
+      { title: "Coupons & bill breakdown", body: "Apply coupons and see a clear, itemised bill before checkout." },
+    ],
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
