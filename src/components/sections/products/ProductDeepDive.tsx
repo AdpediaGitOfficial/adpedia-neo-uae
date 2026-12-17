@@ -50,6 +50,7 @@ export function ProductDeepDive({ product }: { product: Product }) {
             <Button
               onClick={() =>
                 openContactModal({
+                  concept: product.name,
                   service: "Product Development",
                   message: `I'm interested in the ${product.name} concept — please tell me more about customising and launching it.`,
                 })

@@ -46,7 +46,12 @@ export function ContactModal({
   useEffect(() => {
     if (!open) return;
     const next = prefillRef.current;
-    setValues({ ...empty, message: next?.message ?? "", service: next?.service ?? "" });
+    setValues({
+      ...empty,
+      message: next?.message ?? "",
+      service: next?.service ?? "",
+      concept: next?.concept ?? "",
+    });
     setErrors({});
     setStatus("idle");
   }, [open]);
@@ -148,6 +153,14 @@ export function ContactModal({
             <Text size="body-sm" className="mt-3">
               {quickContactModal.intro}
             </Text>
+
+            {values.concept ? (
+              <div className="mt-4 inline-flex items-center gap-2 border border-accent-400/40 bg-accent-600/10 px-3 py-1.5">
+                <Text size="caption" className="text-accent-300">
+                  Enquiring about: {values.concept}
+                </Text>
+              </div>
+            ) : null}
 
             <form noValidate onSubmit={handleSubmit} className="mt-8 flex flex-col gap-4">
               <Field label={fields.name.label} htmlFor="modal-name" hideLabel error={errors.name}>

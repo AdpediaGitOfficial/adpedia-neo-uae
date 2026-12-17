@@ -63,6 +63,11 @@ export type QuickContactValues = {
   phone: string;
   service: string;
   message: string;
+  /** Which MVP-Ready concept this enquiry is about, if opened from a product
+   * page — set by the page, never typed by the visitor, so it survives even
+   * if they rewrite or clear the message. Omitted from the generic "Book a
+   * call" flow. */
+  concept?: string;
 };
 
 export type QuickContactErrors = Partial<Record<keyof QuickContactValues, string>>;
@@ -73,6 +78,7 @@ export const emptyQuickContact: QuickContactValues = {
   phone: "",
   service: "",
   message: "",
+  concept: "",
 };
 
 const PHONE_RE = /^[0-9+()\-\s]{7,20}$/;

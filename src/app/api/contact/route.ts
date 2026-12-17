@@ -91,6 +91,7 @@ export async function POST(request: Request) {
   const phone = body.phone?.trim() ?? "";
   const service = (body.service ?? "").trim() || "Not specified";
   const message = body.message!.trim();
+  const concept = body.concept?.trim() ?? "";
   const identifier = company || phone;
 
   try {
@@ -99,12 +100,13 @@ export async function POST(request: Request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `New enquiry — ${name}${identifier ? ` (${identifier})` : ""}`,
+      subject: `New enquiry — ${name}${concept ? ` (${concept})` : identifier ? ` (${identifier})` : ""}`,
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
         company ? `Company: ${company}` : `Phone: ${phone}`,
         `Service: ${service}`,
+        ...(concept ? [`Concept: ${concept}`] : []),
         "",
         message,
       ].join("\n"),
@@ -112,7 +114,9 @@ export async function POST(request: Request) {
         <h2>New enquiry from ${escapeHtml(name)}</h2>
         <p><strong>Email:</strong> ${escapeHtml(email)}<br/>
            <strong>${company ? "Company" : "Phone"}:</strong> ${escapeHtml(company || phone)}<br/>
-           <strong>Service:</strong> ${escapeHtml(service)}</p>
+           <strong>Service:</strong> ${escapeHtml(service)}${
+             concept ? `<br/><strong>Concept:</strong> ${escapeHtml(concept)}` : ""
+           }</p>
         <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
       `,
     });
