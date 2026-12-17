@@ -9,7 +9,15 @@
 
 export type ProductStatus = "mvp-ready";
 
-export type ProductScreen = { src: string; alt: string; label: string };
+export type ProductScreen = {
+  src: string;
+  alt: string;
+  label: string;
+  /** Overrides `screenAspect` for this one screen — for a product whose real
+   * screens aren't all one shape (e.g. Etern Learning mixes landscape app
+   * screens with portrait onboarding screens). */
+  aspect?: string;
+};
 
 export type ProductJourneyStep = { title: string; body: string };
 
@@ -162,6 +170,73 @@ export const products: Product[] = [
       { title: "Posting & Reels", body: "Photo, Reels and story creation with per-post privacy controls." },
       { title: "Direct messages", body: "Real-time chat, notes and a full notifications centre." },
       { title: "Profiles & social", body: "Profiles, followers, following and follow requests." },
+    ],
+  },
+  {
+    slug: "etern-learning",
+    name: "Etern Learning",
+    category: "Education",
+    status: "mvp-ready",
+    summary:
+      "A playful e-learning app for kids: pick a learning buddy, explore story-based lessons, complete daily tasks and games, and track progress by child profile. Already built and launched for clients, covering the full journey from onboarding to stories, tasks and performance tracking — ready to be customised to your brand and requirements.",
+    tags: ["iOS, Android & Tablet", "Learning buddy", "Stories & games", "Multiple child profiles", "Progress tracking"],
+    thumb: {
+      src: "/images/products/etern-card.jpg",
+      alt: "A collage of Etern Learning screens — choosing a learning buddy, onboarding, child profiles and login",
+    },
+    // The real app's main screens are landscape (900/402); the onboarding
+    // screens reused in the rebrand strip are portrait, set per-screen below.
+    screenAspect: "900/402",
+    screens: [
+      { src: "/images/products/etern-home.jpg", alt: "Etern Learning home screen with activity choices", label: "Home" },
+      {
+        src: "/images/products/etern-continue-learning.jpg",
+        alt: "Etern Learning dashboard with streak and continue-learning progress",
+        label: "Continue learning",
+      },
+      { src: "/images/products/etern-stories.jpg", alt: "Etern Learning stories library screen", label: "Stories" },
+      {
+        src: "/images/products/etern-story-reader.jpg",
+        alt: "Etern Learning story reader screen",
+        label: "Story reader",
+      },
+      { src: "/images/products/etern-tasks.jpg", alt: "Etern Learning daily tasks screen", label: "Tasks" },
+      { src: "/images/products/etern-games.jpg", alt: "Etern Learning games screen", label: "Games" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, learners and the buddy-led model defined." },
+      {
+        title: "Built & proven",
+        body: "Every flow, from onboarding to stories, tasks and games, already built and running in production.",
+      },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile and tablet apps customised to your brand." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/etern-home.jpg", alt: "Etern Learning home screen with activity choices", label: "" },
+      { src: "/images/products/etern-stories.jpg", alt: "Etern Learning stories library screen", label: "" },
+      { src: "/images/products/etern-tasks.jpg", alt: "Etern Learning daily tasks screen", label: "" },
+      {
+        src: "/images/products/etern-onboarding.jpg",
+        alt: "Etern Learning onboarding welcome screen",
+        label: "",
+        aspect: "402/900",
+      },
+      {
+        src: "/images/products/etern-buddy.jpg",
+        alt: "Etern Learning choose-your-learning-buddy screen",
+        label: "",
+        aspect: "402/900",
+      },
+    ],
+    features: [
+      { title: "Cross-platform app", body: "One codebase for iOS, Android and tablet with a native-quality feel." },
+      { title: "Learning buddy companion", body: "Kids pick a character who guides them through every lesson." },
+      { title: "Multiple child profiles", body: "Separate profiles per child, each with its own level and progress." },
+      { title: "Stories & story reader", body: "A story library with a guided, page-by-page reading experience." },
+      { title: "Daily tasks & games", body: "Short tasks and games that turn a learning streak into a habit." },
+      { title: "Progress & subscriptions", body: "Performance tracking for parents, with simple subscription plans." },
     ],
   },
 ];

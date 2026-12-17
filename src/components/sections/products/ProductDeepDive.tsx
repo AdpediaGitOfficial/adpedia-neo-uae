@@ -47,7 +47,7 @@ export function ProductDeepDive({ product }: { product: Product }) {
               <figure key={screen.label} className="w-[150px] shrink-0 sm:w-[170px]">
                 <div
                   className="relative w-full overflow-hidden border border-white/10 bg-ink"
-                  style={{ aspectRatio: product.screenAspect }}
+                  style={{ aspectRatio: screen.aspect ?? product.screenAspect }}
                 >
                   <Image src={screen.src} alt={screen.alt} fill sizes="170px" className="object-cover" />
                 </div>

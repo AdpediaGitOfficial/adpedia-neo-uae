@@ -25,7 +25,7 @@ export function ProductRebrandStrip({ product }: { product: Product }) {
               <div
                 key={screen.src}
                 className="relative w-[120px] shrink-0 overflow-hidden border border-white/10 bg-ink sm:w-[140px]"
-                style={{ aspectRatio: product.screenAspect }}
+                style={{ aspectRatio: screen.aspect ?? product.screenAspect }}
               >
                 <Image src={screen.src} alt={screen.alt} fill sizes="140px" className="object-cover" />
               </div>
