@@ -5,7 +5,7 @@ import { Tag } from "@/components/ui/Tag";
 import { Heading, Text, Title, Label } from "@/components/ui/typography";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
-import { productStatusLabel, type Product } from "@/lib/products";
+import { isLandscapeAspect, productStatusLabel, type Product } from "@/lib/products";
 
 /** The product's own tags, screens gallery, and build-journey stepper. */
 export function ProductDeepDive({ product }: { product: Product }) {
@@ -43,13 +43,25 @@ export function ProductDeepDive({ product }: { product: Product }) {
             Screens
           </Label>
           <div className="-mx-8 mt-5 flex gap-5 overflow-x-auto px-8 pb-2 lg:-mx-14 lg:px-14">
-            {product.screens.map((screen) => (
-              <figure key={screen.label} className="w-[150px] shrink-0 sm:w-[170px]">
+            {product.screens.map((screen) => {
+              const aspect = screen.aspect ?? product.screenAspect;
+              const landscape = isLandscapeAspect(aspect);
+              return (
+              <figure
+                key={screen.label}
+                className={cn("shrink-0", landscape ? "w-[320px] sm:w-[380px]" : "w-[150px] sm:w-[170px]")}
+              >
                 <div
                   className="relative w-full overflow-hidden border border-white/10 bg-ink"
-                  style={{ aspectRatio: screen.aspect ?? product.screenAspect }}
+                  style={{ aspectRatio: aspect }}
                 >
-                  <Image src={screen.src} alt={screen.alt} fill sizes="170px" className="object-cover" />
+                  <Image
+                    src={screen.src}
+                    alt={screen.alt}
+                    fill
+                    sizes={landscape ? "380px" : "170px"}
+                    className="object-cover"
+                  />
                 </div>
                 <figcaption className="mt-2.5 text-center">
                   <Text size="caption" tone="muted">
@@ -57,7 +69,8 @@ export function ProductDeepDive({ product }: { product: Product }) {
                   </Text>
                 </figcaption>
               </figure>
-            ))}
+              );
+            })}
           </div>
 
           <Label className="mt-14 block text-white/45">Project journey</Label>

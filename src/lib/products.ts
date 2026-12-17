@@ -19,6 +19,12 @@ export type ProductScreen = {
   aspect?: string;
 };
 
+/** True for a "W/H" aspect string wider than it is tall (e.g. Etern Learning's landscape app screens). */
+export function isLandscapeAspect(aspect: string): boolean {
+  const [w, h] = aspect.split("/").map(Number);
+  return w > h;
+}
+
 export type ProductJourneyStep = { title: string; body: string };
 
 export type ProductFeature = { title: string; body: string };

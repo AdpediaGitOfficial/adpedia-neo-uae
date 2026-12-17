@@ -3,7 +3,8 @@ import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Heading, Text } from "@/components/ui/typography";
 import { Reveal } from "@/components/ui/Reveal";
-import type { Product } from "@/lib/products";
+import { isLandscapeAspect, type Product } from "@/lib/products";
+import { cn } from "@/lib/utils";
 
 export function ProductRebrandStrip({ product }: { product: Product }) {
   return (
@@ -20,16 +21,33 @@ export function ProductRebrandStrip({ product }: { product: Product }) {
         </div>
 
         <Reveal direction="scale">
-          <Card tone="dark" padding="lg" className="flex justify-center gap-5 overflow-x-auto">
-            {product.rebrandScreens.map((screen) => (
-              <div
-                key={screen.src}
-                className="relative w-[120px] shrink-0 overflow-hidden border border-white/10 bg-ink sm:w-[140px]"
-                style={{ aspectRatio: screen.aspect ?? product.screenAspect }}
-              >
-                <Image src={screen.src} alt={screen.alt} fill sizes="140px" className="object-cover" />
-              </div>
-            ))}
+          <Card
+            tone="dark"
+            padding="lg"
+            className="flex flex-wrap items-start justify-center gap-5 overflow-x-auto"
+          >
+            {product.rebrandScreens.map((screen) => {
+              const aspect = screen.aspect ?? product.screenAspect;
+              const landscape = isLandscapeAspect(aspect);
+              return (
+                <div
+                  key={screen.src}
+                  className={cn(
+                    "relative shrink-0 overflow-hidden border border-white/10 bg-ink",
+                    landscape ? "w-[260px] sm:w-[300px]" : "w-[120px] sm:w-[140px]"
+                  )}
+                  style={{ aspectRatio: aspect }}
+                >
+                  <Image
+                    src={screen.src}
+                    alt={screen.alt}
+                    fill
+                    sizes={landscape ? "300px" : "140px"}
+                    className="object-cover"
+                  />
+                </div>
+              );
+            })}
           </Card>
         </Reveal>
       </div>
