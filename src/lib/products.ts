@@ -33,7 +33,7 @@ export type Product = {
   slug: string;
   /** The concept name shown everywhere — card, nav, detail page. */
   name: string;
-  /** Category shown next to the status pill, e.g. "Food & Lifestyle". */
+  /** Category shown next to the status pill, e.g. "Food Delivery App". */
   category: string;
   status: ProductStatus;
   /** Extra filter tabs this product should also surface under, beyond `status` — e.g. an MVP-Ready product that's also already live for a client. */
@@ -55,7 +55,7 @@ export const products: Product[] = [
   {
     slug: "food-pappa",
     name: "Food Pappa",
-    category: "Food & Lifestyle",
+    category: "Food Delivery App",
     status: "mvp-ready",
     summary:
       "A home-chef marketplace: neighbours cook small batches, customers order by delivery date. Already built and launched for clients, covering the full journey from onboarding to checkout and live delivery tracking — ready to be customised to your brand and requirements.",
@@ -141,7 +141,7 @@ export const products: Product[] = [
   {
     slug: "kinly",
     name: "Kinly",
-    category: "Social Media",
+    category: "Social Media App",
     status: "mvp-ready",
     summary:
       "A modern social app: a stories-and-feed home, search & explore, posting flows for photos, Reels and stories, direct messages and a full profile system. Already built and launched for clients, covering the full journey from onboarding to posting, messaging and profiles — ready to be customised to your brand and requirements.",
@@ -183,7 +183,7 @@ export const products: Product[] = [
   {
     slug: "etern-learning",
     name: "Etern Learning",
-    category: "Education",
+    category: "E-Learning App",
     status: "mvp-ready",
     additionalStatuses: ["live"],
     summary:
