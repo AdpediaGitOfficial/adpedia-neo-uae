@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Card } from "@/components/ui/Card";
 import { Title, Text, Label } from "@/components/ui/typography";
-import { productHref, type Product } from "@/lib/products";
+import { productHref, productStatusLabel, type Product } from "@/lib/products";
 
 /** Grid card used on /products and in each product's "more concepts" row. */
 export function ProductCard({ product }: { product: Product }) {
@@ -34,7 +34,7 @@ export function ProductCard({ product }: { product: Product }) {
           </Text>
         </div>
         <div className="shrink-0 text-right">
-          <Label className="text-white/45">MVP-Ready</Label>
+          <Label className="text-white/45">{productStatusLabel(product)}</Label>
           <Label as="p" className="mt-1 flex items-center justify-end gap-1.5">
             View product
             <ArrowRight className="h-3.5 w-3.5" aria-hidden />

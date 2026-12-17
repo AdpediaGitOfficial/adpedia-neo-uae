@@ -5,7 +5,7 @@ import { Tag } from "@/components/ui/Tag";
 import { Heading, Text, Title, Label } from "@/components/ui/typography";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { cn } from "@/lib/utils";
-import type { Product } from "@/lib/products";
+import { productStatusLabel, type Product } from "@/lib/products";
 
 /** The product's own tags, screens gallery, and build-journey stepper. */
 export function ProductDeepDive({ product }: { product: Product }) {
@@ -20,7 +20,7 @@ export function ProductDeepDive({ product }: { product: Product }) {
                 <span aria-hidden className="text-white/25">
                   ·
                 </span>
-                <Label className="text-white/45">MVP-Ready</Label>
+                <Label className="text-white/45">{productStatusLabel(product)}</Label>
               </div>
               <Heading id="product-deep-dive-heading" as="h1" size="lg" weight="semibold" className="mt-3">
                 {product.name}.

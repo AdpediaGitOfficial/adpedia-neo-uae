@@ -4,7 +4,7 @@ import { categories, categoryLabel } from "@/lib/taxonomy";
 import { featuredProjects, projectCategories, projectHref, projects } from "@/lib/projects";
 import { serviceFooterColumns, serviceHref, services } from "@/lib/services";
 import { formatPostDate, postCategories, postHref, posts } from "@/lib/blog-content";
-import { productHref, products } from "@/lib/products";
+import { productHref, productStatuses, products } from "@/lib/products";
 
 export const siteConfig = {
   name: "Adpedia Neo",
@@ -140,13 +140,18 @@ export const productsMenu = {
     },
     {
       label: "MVP-Ready",
-      description: `${products.filter((p) => p.status === "mvp-ready").length} MVPs ready to launch.`,
+      description: `${products.filter((p) => productStatuses(p).includes("mvp-ready")).length} MVPs ready to launch.`,
       href: "/products?filter=mvp-ready",
       icon: "BarChart3",
     },
     {
       label: "Live Products",
-      description: "Apps already in the market.",
+      description: (() => {
+        const count = products.filter((p) => productStatuses(p).includes("live")).length;
+        return count > 0
+          ? `${count} app${count === 1 ? "" : "s"} already in the market.`
+          : "Apps already in the market.";
+      })(),
       href: "/products?filter=live",
       icon: "Target",
     },

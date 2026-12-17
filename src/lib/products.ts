@@ -2,12 +2,12 @@
  * MVP-Ready products — real products Adpedia has already built and launched
  * for clients, and can customise around a new client's brand and
  * requirements, distinct from `lib/projects.ts` (the Portfolio's own case
- * studies). A product only ever has one status today — "mvp-ready" — but the
- * field exists so Live/In-development products have somewhere to land
- * without a reshape later.
+ * studies). Most products only ever have one status — "mvp-ready" — but a
+ * product can also already be live for its original client, in which case it
+ * should surface under both filter tabs; see `additionalStatuses` below.
  */
 
-export type ProductStatus = "mvp-ready";
+export type ProductStatus = "mvp-ready" | "live";
 
 export type ProductScreen = {
   src: string;
@@ -30,6 +30,8 @@ export type Product = {
   /** Category shown next to the status pill, e.g. "Food & Lifestyle". */
   category: string;
   status: ProductStatus;
+  /** Extra filter tabs this product should also surface under, beyond `status` — e.g. an MVP-Ready product that's also already live for a client. */
+  additionalStatuses?: ProductStatus[];
   /** One-line pitch, used as the card/meta description. */
   summary: string;
   tags: string[];
@@ -177,6 +179,7 @@ export const products: Product[] = [
     name: "Etern Learning",
     category: "Education",
     status: "mvp-ready",
+    additionalStatuses: ["live"],
     summary:
       "A playful e-learning app for kids: pick a learning buddy, explore story-based lessons, complete daily tasks and games, and track progress by child profile. Already built and launched for clients, covering the full journey from onboarding to stories, tasks and performance tracking — ready to be customised to your brand and requirements.",
     tags: ["iOS, Android & Tablet", "Learning buddy", "Stories & games", "Multiple child profiles", "Progress tracking"],
@@ -276,6 +279,20 @@ export const mvpFaq: { question: string; answer: string }[] = [
 
 export function productHref(slug: string): string {
   return `/products/${slug}`;
+}
+
+/** All filter tabs a product should surface under — `status` plus any `additionalStatuses`. */
+export function productStatuses(product: Product): ProductStatus[] {
+  return [product.status, ...(product.additionalStatuses ?? [])];
+}
+
+const statusLabels: Record<ProductStatus, string> = { "mvp-ready": "MVP-Ready", live: "Live" };
+
+/** Badge text for a product's card/detail page, e.g. "MVP-Ready" or "MVP-Ready · Live". */
+export function productStatusLabel(product: Product): string {
+  return productStatuses(product)
+    .map((status) => statusLabels[status])
+    .join(" · ");
 }
 
 export function productBySlug(slug: string): Product | undefined {

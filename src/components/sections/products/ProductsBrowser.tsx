@@ -6,7 +6,7 @@ import { Text } from "@/components/ui/typography";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { ProductsHero, type ProductFilter } from "./ProductsHero";
 import { ProductCard } from "./ProductCard";
-import { products } from "@/lib/products";
+import { products, productStatuses } from "@/lib/products";
 
 /**
  * Same local-state + `replaceState` pattern as `PortfolioBrowser`: the
@@ -28,10 +28,8 @@ export function ProductsBrowser() {
     window.history.replaceState(null, "", `/products${query}`);
   };
 
-  // Every product today is MVP-Ready — "live" has no matches yet, which
-  // surfaces the real empty state rather than a fabricated count.
   const visible =
-    filter === "all" ? products : products.filter((p) => (filter === "mvp-ready" ? p.status === "mvp-ready" : false));
+    filter === "all" ? products : products.filter((p) => productStatuses(p).includes(filter));
 
   return (
     <>
