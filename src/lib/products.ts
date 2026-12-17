@@ -248,6 +248,51 @@ export const products: Product[] = [
       { title: "Progress & subscriptions", body: "Performance tracking for parents, with simple subscription plans." },
     ],
   },
+  {
+    slug: "rider-app",
+    name: "Rider App",
+    category: "Mobility",
+    status: "mvp-ready",
+    summary:
+      "A premium ride-booking app: book a ride in seconds, track it live on the map, manage upcoming and past rides, and rate every trip. Already built and launched for clients, covering the full journey from booking to live tracking, ride history and ratings — ready to be customised to your brand and requirements.",
+    tags: ["iOS & Android", "Live ride tracking", "Ride history", "In-app ratings"],
+    thumb: {
+      src: "/images/products/rider-app-card.jpg",
+      alt: "A collage of Rider App screens — onboarding, active ride tracking, upcoming and past rides",
+    },
+    screenAspect: "402/898",
+    screens: [
+      { src: "/images/products/rider-app-onboarding.jpg", alt: "Rider App onboarding screen", label: "Onboarding" },
+      { src: "/images/products/rider-app-active-ride.jpg", alt: "Rider App active ride live tracking screen", label: "Active ride" },
+      { src: "/images/products/rider-app-upcoming-ride.jpg", alt: "Rider App upcoming ride screen", label: "Upcoming ride" },
+      { src: "/images/products/rider-app-past-rides.jpg", alt: "Rider App past rides screen", label: "Past rides" },
+      { src: "/images/products/rider-app-rate-trip.jpg", alt: "Rider App rate your trip screen", label: "Rate trip" },
+      { src: "/images/products/rider-app-profile.jpg", alt: "Rider App profile screen", label: "Profile" },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, riders and the booking model defined." },
+      {
+        title: "Built & proven",
+        body: "Every flow, from booking to live tracking, ride history and ratings, already built and running in production.",
+      },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps and driver tooling customised to your brand." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/rider-app-onboarding.jpg", alt: "Rider App onboarding screen", label: "" },
+      { src: "/images/products/rider-app-active-ride.jpg", alt: "Rider App active ride live tracking screen", label: "" },
+      { src: "/images/products/rider-app-profile.jpg", alt: "Rider App profile screen", label: "" },
+    ],
+    features: [
+      { title: "Instant booking", body: "Book a ride in seconds with verified drivers and secure payments." },
+      { title: "Live ride tracking", body: "Track pickup and route live on the map, with an ETA to the minute." },
+      { title: "Upcoming ride management", body: "Edit or cancel a scheduled ride right up until pickup." },
+      { title: "Past rides & rebooking", body: "Rebook a past trip or pull up the full ride history in one tap." },
+      { title: "In-app ratings", body: "Rate the driver and the ride, with quick tags and a comment." },
+      { title: "Profile & saved addresses", body: "Manage contact details and saved pickup and drop-off addresses." },
+    ],
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
