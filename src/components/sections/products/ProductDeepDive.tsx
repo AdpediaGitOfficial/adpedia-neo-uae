@@ -1,14 +1,21 @@
+"use client";
+
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import { Section } from "@/components/ui/Section";
 import { Card } from "@/components/ui/Card";
 import { Tag } from "@/components/ui/Tag";
+import { Button } from "@/components/ui/Button";
 import { Heading, Text, Title, Label } from "@/components/ui/typography";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
+import { useContactModal } from "@/components/providers/ContactModalProvider";
 import { cn } from "@/lib/utils";
 import { isLandscapeAspect, productStatusLabel, type Product } from "@/lib/products";
 
 /** The product's own tags, screens gallery, and build-journey stepper. */
 export function ProductDeepDive({ product }: { product: Product }) {
+  const { openContactModal } = useContactModal();
+
   return (
     <Section padded={false} innerClassName="pb-16 lg:pb-20" aria-labelledby="product-deep-dive-heading">
       <Reveal>
@@ -38,6 +45,23 @@ export function ProductDeepDive({ product }: { product: Product }) {
               </li>
             ))}
           </ul>
+
+          <div className="mt-7 flex flex-wrap items-center gap-4">
+            <Button
+              onClick={() =>
+                openContactModal({
+                  service: "Product Development",
+                  message: `I'm interested in the ${product.name} concept — please tell me more about customising and launching it.`,
+                })
+              }
+            >
+              Enquire about this concept
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+            </Button>
+            <Text size="body-sm" tone="muted">
+              Tell us a bit about your brand — we&rsquo;ll reply within a day.
+            </Text>
+          </div>
 
           <Label as="h3" className="mt-12 block text-white/45">
             Screens

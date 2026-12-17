@@ -3,8 +3,11 @@
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { ContactModal } from "@/components/ui/ContactModal";
 
+/** Optional starting values for the modal — e.g. a product page scoping the enquiry to that concept. */
+export type ContactModalPrefill = { message?: string; service?: string };
+
 type ContactModalContextValue = {
-  openContactModal: () => void;
+  openContactModal: (prefill?: ContactModalPrefill) => void;
 };
 
 const ContactModalContext = createContext<ContactModalContextValue | null>(null);
@@ -17,8 +20,12 @@ const ContactModalContext = createContext<ContactModalContextValue | null>(null)
  */
 export function ContactModalProvider({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
+  const [prefill, setPrefill] = useState<ContactModalPrefill | undefined>(undefined);
 
-  const openContactModal = useCallback(() => setOpen(true), []);
+  const openContactModal = useCallback((next?: ContactModalPrefill) => {
+    setPrefill(next);
+    setOpen(true);
+  }, []);
   const closeContactModal = useCallback(() => setOpen(false), []);
 
   const value = useMemo(() => ({ openContactModal }), [openContactModal]);
@@ -26,7 +33,7 @@ export function ContactModalProvider({ children }: { children: React.ReactNode }
   return (
     <ContactModalContext.Provider value={value}>
       {children}
-      <ContactModal open={open} onClose={closeContactModal} />
+      <ContactModal open={open} onClose={closeContactModal} prefill={prefill} />
     </ContactModalContext.Provider>
   );
 }

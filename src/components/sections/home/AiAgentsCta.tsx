@@ -7,7 +7,7 @@ import { useContactModal } from "@/components/providers/ContactModalProvider";
 export function AiAgentsCta({ label }: { label: string }) {
   const { openContactModal } = useContactModal();
   return (
-    <Button size="lg" onClick={openContactModal}>
+    <Button size="lg" onClick={() => openContactModal()}>
       {label}
     </Button>
   );

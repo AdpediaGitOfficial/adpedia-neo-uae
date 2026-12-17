@@ -15,23 +15,38 @@ import {
   type QuickContactValues as Values,
   type QuickContactErrors as Errors,
 } from "@/lib/contact-schema";
+import type { ContactModalPrefill } from "@/components/providers/ContactModalProvider";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
 const { fields } = quickContactModal;
 
-export function ContactModal({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function ContactModal({
+  open,
+  onClose,
+  prefill,
+}: {
+  open: boolean;
+  onClose: () => void;
+  prefill?: ContactModalPrefill;
+}) {
   const [values, setValues] = useState<Values>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<Status>("idle");
   const [serverError, setServerError] = useState(quickContactModal.error);
   const closeRef = useRef<HTMLButtonElement>(null);
+  // Read inside the reset effect without making it fire on every prefill
+  // change — only a fresh `open` should reset the form.
+  const prefillRef = useRef(prefill);
+  prefillRef.current = prefill;
 
   // Reset to a blank form each time the modal is reopened, so a prior
-  // success/error state never lingers into the next enquiry.
+  // success/error state never lingers into the next enquiry — except for
+  // the fields a caller (e.g. a product page) asked to start pre-filled.
   useEffect(() => {
     if (!open) return;
-    setValues(empty);
+    const next = prefillRef.current;
+    setValues({ ...empty, message: next?.message ?? "", service: next?.service ?? "" });
     setErrors({});
     setStatus("idle");
   }, [open]);
