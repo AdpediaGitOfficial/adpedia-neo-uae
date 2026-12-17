@@ -510,6 +510,66 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "ma-auction",
+    name: "MA Auction",
+    type: "Mobile App Design & Development",
+    category: "app-development",
+    filterCategories: ["ui-ux-design"],
+    tags: ["UI/UX Design", "Mobile App", "KYC & Verification", "Bidding Flow"],
+    summary:
+      "A gold-auction bidder app: registered bidders verify their identity, browse scheduled auctions, and bid on gold lots by weight — all from one phone screen.",
+    thumb: {
+      src: "/images/projects/ma-auction-hero.jpg",
+      alt: "Two phones showing the MA Auction home screen with the current gold rate and an announcements feed",
+    },
+    narrative: [
+      {
+        title: "Overview",
+        body: [
+          "MA Auction asked us to design and build the bidder-facing app for their gold auction platform — registered bidders complete identity verification once, then browse scheduled auctions and place bids on gold lots by weight, each auction tied to a fixed date, time window and location.",
+          "The real-time gold rate, the bidder's own ID, and their upcoming and in-progress auctions sit on the home screen the moment the app opens, so a bidder never has to hunt for the number that actually decides whether a lot is worth bidding on.",
+        ],
+      },
+      {
+        title: "The Challenge",
+        body: [
+          "A gold auction can't skip verification — Aadhaar, PAN, a bank account and a personal profile all have to be confirmed before anyone can bid, for the same reason any high-value, cash-settled auction needs real KYC. The brief was to get a bidder through five separate verification steps without the process reading like a stack of government forms, since that's exactly what causes people to abandon sign-up halfway through.",
+        ],
+      },
+      {
+        title: "Our Approach",
+        body: [
+          "Verification is broken into five clearly ordered steps — email, Aadhaar, PAN, photo, account and personal details — each shown with its own status (verified, in progress, pending, locked) so a bidder always knows exactly where they stand and what's next, instead of facing one long form with no sense of progress.",
+          "Once verified, the experience simplifies deliberately: a dashboard built around the one number that matters (today's gold rate), a clean auction list with date, time and location up front, and an auction-detail screen that states its outcome plainly the moment bidding closes.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/ma-auction-hero.jpg",
+        alt: "Two phones showing the MA Auction home screen with the current gold rate and an announcements feed",
+        caption: "Today's gold rate, bidder ID and upcoming auctions on Home, announcements kept in their own feed.",
+        span: "full",
+      },
+      {
+        src: "/images/projects/ma-auction-help-center.jpg",
+        alt: "A hand holding a phone showing the MA Auction help centre screen with call and email support options",
+        caption: "A help centre with a direct line to support — no ticket form standing between a bidder and a real answer.",
+      },
+      {
+        src: "/images/projects/ma-auction-onboarding-auctions.jpg",
+        alt: "Two phones showing the MA Auction onboarding verified-and-secure screen and the upcoming auctions list",
+        caption: "Onboarding sets expectations before verification; the auctions list puts date, time and location up front.",
+      },
+      {
+        src: "/images/projects/ma-auction-signup-verification.jpg",
+        alt: "Two phones showing the MA Auction sign-up screen with bidder type selection and the five-step document verification list",
+        caption: "Sign-up asks once whether you're bidding as an auctioneer, bidder or proxy; verification tracks all five steps at a glance, including the ones still locked.",
+        span: "full",
+      },
+    ],
+  },
   // "etern-learning-app" — temporarily hidden from the portfolio at the
   // client's request. All copy and imagery are unchanged and still in the
   // repo (public/images/projects/etern-*.jpg); re-add the entry here (see
