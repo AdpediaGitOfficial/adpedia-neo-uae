@@ -329,7 +329,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We design interfaces people don't have to think about — where the right action is always the obvious one, and nothing stands between your users and what they came to do.",
     hero: {
-      src: "/images/services/uiux/hero.png",
+      src: "/images/services/uiux/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Iridescent glass ribbon spiraling through darkness, rendered in three dimensions",
     },
@@ -348,7 +348,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
         "Every screen starts with a real user problem, not a blank canvas. Strategy shapes the structure, usability keeps it honest, and the visual layer comes last.",
       variant: "cards",
       image: {
-        src: "/images/services/uiux/process.png",
+        src: "/images/services/uiux/process.jpg",
         alt: "Brand identity system laid out across screens, print, and environmental mockups",
       },
       steps: [
@@ -377,7 +377,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We build websites and web applications that hold up under real use — fast to load, straightforward to maintain, and built on technology choices we can defend.",
     hero: {
-      src: "/images/services/web-development/hero.png",
+      src: "/images/services/web-development/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Softly lit purple glass sphere rendered in three dimensions",
     },
@@ -394,7 +394,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           body: "Marketing sites and content-driven builds, tuned for load speed and built to convert.",
           variant: "overlay",
           image: {
-            src: "/images/services/web-development/capability-website.png",
+            src: "/images/services/web-development/capability-website.jpg",
             alt: "Laptop displaying a website against a purple glow",
           },
         },
@@ -412,7 +412,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           body: "Online stores that handle real transaction volume, with payment and inventory integrations wired in from day one.",
           variant: "banner",
           image: {
-            src: "/images/services/web-development/capability-ecommerce.png",
+            src: "/images/services/web-development/capability-ecommerce.jpg",
             alt: "Rocket launching from a laptop screen",
           },
         },
@@ -421,7 +421,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           body: "Custom APIs and third-party integrations that keep your systems talking to each other reliably.",
           variant: "overlay",
           image: {
-            src: "/images/services/web-development/capability-api.png",
+            src: "/images/services/web-development/capability-api.jpg",
             alt: "Abstract network of connected nodes",
           },
         },
@@ -430,7 +430,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           body: "Faster load times, healthier Core Web Vitals, and caching strategies that hold up in production.",
           variant: "banner",
           image: {
-            src: "/images/services/web-development/capability-performance.png",
+            src: "/images/services/web-development/capability-performance.jpg",
             alt: "Dashboard visualising performance metrics",
           },
         },
@@ -494,7 +494,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We build mobile apps that feel native to the platform they're on — fast, familiar to use, and built to handle real-world conditions like patchy connectivity and battery constraints.",
     hero: {
-      src: "/images/services/mobile-app-development/hero.png",
+      src: "/images/services/mobile-app-development/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Cluster of glossy purple spheres rendered in three dimensions",
     },
@@ -526,7 +526,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "App Development",
           body: "Native Android apps built in Kotlin, shaped around what your product specifically needs rather than a generic template.",
           image: {
-            src: "/images/services/mobile-app-development/bento-app-development.png",
+            src: "/images/services/mobile-app-development/bento-app-development.jpg",
             alt: "Mobile app home screen on a phone against a purple backdrop",
           },
         },
@@ -543,7 +543,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "UX/UI Design",
           body: "Interfaces designed around how people actually hold and use a phone, not a desktop layout squeezed onto a smaller screen.",
           image: {
-            src: "/images/services/mobile-app-development/bento-ux-ui-design.png",
+            src: "/images/services/mobile-app-development/bento-ux-ui-design.jpg",
             alt: "Mobile interface design mockups",
           },
         },
@@ -551,7 +551,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "Maintenance and Support",
           body: "Ongoing support after launch, so the app stays stable through OS updates and device changes it wasn't originally tested against.",
           image: {
-            src: "/images/services/mobile-app-development/bento-maintenance.png",
+            src: "/images/services/mobile-app-development/bento-maintenance.jpg",
             alt: "Hand holding a phone showing app maintenance",
           },
         },
@@ -590,7 +590,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We build the models and pipelines that turn data your business already has into decisions it can actually act on — not a dashboard nobody opens after the first week.",
     hero: {
-      src: "/images/services/ai-data-science/hero.png",
+      src: "/images/services/ai-data-science/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Ribbon of blue and green light trailing across darkness",
     },
@@ -691,7 +691,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We build the smallest version of your product that can actually prove or disprove the idea — fast enough to matter, solid enough to build on if it works.",
     hero: {
-      src: "/images/services/product-development/hero.png",
+      src: "/images/services/product-development/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Iridescent glass sphere rendered in three dimensions",
     },
@@ -743,7 +743,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "MVP Design",
           body: "We design only what the test requires — the core flow, not a full product — so the MVP validates the idea without the cost of building everything around it.",
           image: {
-            src: "/images/services/product-development/mvp-design.png",
+            src: "/images/services/product-development/mvp-design.jpg",
             alt: "Neon rocket launching from a rising bar chart",
             width: 596,
             height: 591,
@@ -753,7 +753,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "MVP Web Application",
           body: "A working web build of the MVP, engineered to collect real usage data from day one rather than simulate it in a prototype.",
           image: {
-            src: "/images/services/product-development/mvp-web.png",
+            src: "/images/services/product-development/mvp-web.jpg",
             alt: "Web application dashboard screens arranged at an angle",
             width: 596,
             height: 379,
@@ -763,7 +763,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "MVP Mobile Application",
           body: "The same MVP scoped for a native or cross-platform mobile build, when the test needs to happen on a phone rather than in a browser.",
           image: {
-            src: "/images/services/product-development/mvp-mobile.png",
+            src: "/images/services/product-development/mvp-mobile.jpg",
             alt: "Hand holding a phone showing a mobile app home screen",
             width: 596,
             height: 312,
@@ -773,7 +773,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
           title: "MVP Consulting",
           body: "For teams that already have the idea and the team — we review the plan and flag what's likely to go wrong before you build it.",
           image: {
-            src: "/images/services/product-development/mvp-consulting.png",
+            src: "/images/services/product-development/mvp-consulting.jpg",
             alt: "Metallic puzzle pieces fitting together above a purple disc",
             width: 461,
             height: 475,
@@ -806,7 +806,7 @@ export const serviceDetails: Record<string, ServiceDetail> = {
     intro:
       "We build and run the delivery pipelines behind reliable software — automating the path from commit to production, hardening infrastructure as code, and keeping releases fast without making them risky.",
     hero: {
-      src: "/images/services/devops-services/hero.png",
+      src: "/images/services/devops-services/hero.jpg",
       video: "/videos/services/ui-ux-design.mp4",
       alt: "Iridescent glass knot looping through darkness, rendered in three dimensions",
     },

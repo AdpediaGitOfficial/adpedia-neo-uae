@@ -4,7 +4,7 @@ export const servicesHero = {
   title: "Services.",
   intro:
     "Branding, UI/UX, web and app development, AI, and DevOps — the services we've built a genuine track record in, not a menu assembled to look complete.",
-  photo: { src: "/images/services/hero.png", alt: "Adpedia work in progress" },
+  photo: { src: "/images/services/hero.jpg", alt: "Adpedia work in progress" },
 };
 
 export const servicesStatement = {
@@ -23,7 +23,7 @@ export const buildBrands = {
       id: "designing",
       label: "Designing",
       image: {
-        src: "/images/services/step-designing.png",
+        src: "/images/services/step-designing.jpg",
         alt: "Tablet showing a dark fintech website interface with trading and liquidity dashboards",
       },
       body: "We start with what your brand actually stands for, then design the visual identity and interfaces that carry it — not a template with your colours swapped in.",
@@ -32,7 +32,7 @@ export const buildBrands = {
       id: "develop",
       label: "Develop",
       image: {
-        src: "/images/services/step-develop.png",
+        src: "/images/services/step-develop.jpg",
         alt: "Magnifying glass zoomed in on colorful lines of code on a screen",
       },
       body: "The design becomes a working product — web, mobile, e-commerce, or an internal tool — built by developers who stay on the project through launch, not handed off partway.",
@@ -41,7 +41,7 @@ export const buildBrands = {
       id: "digitalise",
       label: "Digitalise",
       image: {
-        src: "/images/services/step-digitalise.png",
+        src: "/images/services/step-digitalise.jpg",
         alt: "Glowing abstract app interface panel with navigation icons on a dark background",
       },
       body: "Once it's built, we help it go live properly — integrated with the systems and channels your customers already use, not launched in isolation.",

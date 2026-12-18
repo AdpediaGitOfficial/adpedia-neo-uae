@@ -64,7 +64,7 @@ export const posts: Post[] = [
     category: "development",
     date: "2026-01-22",
     cover: {
-      src: "/images/blog/ai-web-development.png",
+      src: "/images/blog/ai-web-development.jpg",
       alt: "Abstract visual representing AI-assisted web development",
     },
     author: { name: "Rohan Dev", role: "Client Success Manager" },
@@ -250,7 +250,7 @@ export const posts: Post[] = [
     category: "strategy",
     date: "2026-08-17",
     cover: {
-      src: "/images/blog/ai-agents-healthcare.png",
+      src: "/images/blog/ai-agents-healthcare.jpg",
       alt: "A network of connected nodes on black, five highlighted in accent purple, representing coordinated AI agents",
     },
     author: { name: "Anand Menon", role: "AI & Data Science Lead" },

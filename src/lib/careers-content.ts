@@ -6,7 +6,7 @@ export const careersHero = {
   title: "Careers.",
   intro: "A great career is just around the corner, and you're closer than you think!",
   photo: {
-    src: "/images/careers/team.png",
+    src: "/images/careers/team.jpg",
     alt: "A member of the Adpedia team working at a desk",
   },
 };

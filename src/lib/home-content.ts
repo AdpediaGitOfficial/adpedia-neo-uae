@@ -166,17 +166,17 @@ export const clarityContent = {
     {
       title: "Conversion",
       body: "Results are intentional. Through thoughtful design and smart user journeys, we turn attention into action and experiences into measurable outcomes.",
-      image: "/images/clarity/conversion.png",
+      image: "/images/clarity/conversion.jpg",
     },
     {
       title: "Technology",
       body: "Technology should simplify, not complicate. We build scalable, future-ready digital foundations that work seamlessly, adapt quickly, and support long-term growth.",
-      image: "/images/clarity/technology.png",
+      image: "/images/clarity/technology.jpg",
     },
     {
       title: "Creativity",
       body: "Creativity isn't decoration—it's direction. We turn ideas into compelling brand stories that communicate clearly, connect emotionally, and shape every experience that follows.",
-      image: "/images/clarity/creativity.png",
+      image: "/images/clarity/creativity.jpg",
     },
   ],
 } as const;
