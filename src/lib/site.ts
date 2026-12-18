@@ -111,9 +111,11 @@ export const portfolioMenu = {
   filters: portfolioLinks,
   /**
    * Derived from the canonical project list. Cards now deep-link to the
-   * individual case study rather than all pointing at the index.
+   * individual case study rather than all pointing at the index. Capped at 3
+   * — matching the Our Products panel — so the grid is a single clean row
+   * instead of a 3-then-2 ragged one.
    */
-  featured: featuredProjects.map((project) => ({
+  featured: featuredProjects.slice(0, 3).map((project) => ({
     category: categoryLabel(project.category),
     title: project.name,
     href: projectHref(project.slug),
