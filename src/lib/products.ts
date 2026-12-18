@@ -338,6 +338,65 @@ export const products: Product[] = [
       { title: "Coupons & bill breakdown", body: "Apply coupons and see a clear, itemised bill before checkout." },
     ],
   },
+  {
+    slug: "dating-app",
+    name: "Dating App",
+    category: "Dating",
+    status: "mvp-ready",
+    summary:
+      "A premium dating app built around calling, not just swiping: match, then break the ice with a blind \"Spark call\" before photos even unlock. Already built and launched for clients, covering the full journey from discovery to matching, voice and video calls, and chat — ready to be customised to your brand and requirements.",
+    tags: ["iOS & Android", "Voice & video calling", "Blind \"Spark\" calls", "Verified profiles"],
+    thumb: {
+      src: "/images/products/dating-app-card.jpg",
+      alt: "A collage of Dating App screens — a video date, discover, it's a match, incoming call and chat thread",
+    },
+    // Profile detail is naturally taller (390/1180) than the other five
+    // (390/844) — it's genuinely longer content (bio, interests, "ideal
+    // Sunday") with real action buttons at the very bottom, so it keeps its
+    // own aspect via the per-screen override rather than being cropped.
+    screenAspect: "390/844",
+    screens: [
+      { src: "/images/products/dating-app-discover.jpg", alt: "Dating App discover screen", label: "Discover" },
+      { src: "/images/products/dating-app-match.jpg", alt: "Dating App it's a match screen", label: "It's a match" },
+      { src: "/images/products/dating-app-incoming-call.jpg", alt: "Dating App incoming call screen", label: "Incoming call" },
+      { src: "/images/products/dating-app-video-date.jpg", alt: "Dating App video date screen", label: "Video date" },
+      { src: "/images/products/dating-app-chat-thread.jpg", alt: "Dating App chat thread screen", label: "Chat thread" },
+      {
+        src: "/images/products/dating-app-profile-detail.jpg",
+        alt: "Dating App profile detail screen",
+        label: "Profile detail",
+        aspect: "390/1180",
+      },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, daters and the calling-first model defined." },
+      {
+        title: "Built & proven",
+        body: "Every flow, from discovery to matching, calling and chat, already built and running in production.",
+      },
+      { title: "Your requirements", body: "Branding, features and flows adapted." },
+      { title: "Build", body: "Mobile apps and moderation/safety tooling customised to your brand." },
+      { title: "Go to market", body: "Store launch, ads and onboarding." },
+    ],
+    rebrandScreens: [
+      { src: "/images/products/dating-app-discover.jpg", alt: "Dating App discover screen", label: "" },
+      { src: "/images/products/dating-app-video-date.jpg", alt: "Dating App video date screen", label: "" },
+      {
+        src: "/images/products/dating-app-profile-detail.jpg",
+        alt: "Dating App profile detail screen",
+        label: "",
+        aspect: "390/1180",
+      },
+    ],
+    features: [
+      { title: "Spark calls", body: "A timed, blind voice call on every match — photos only unlock if you both keep the vibe." },
+      { title: "Voice & video dates", body: "Move from a voice call to video, in one tap, once you're both ready." },
+      { title: "Verified profiles", body: "Voice-intro and ID-style verification badges build trust before the first call." },
+      { title: "Smart discovery", body: "Filter by interests and availability, with an online-now and nearby feed." },
+      { title: "Chat & shared sparks", body: "Chat threads, shared interests, and games to break the ice before a call." },
+      { title: "Safety-first design", body: "Hidden photos by default, consent-based unlocks, and an easy end-anytime call." },
+    ],
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
