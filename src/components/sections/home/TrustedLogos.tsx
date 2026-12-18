@@ -28,7 +28,7 @@ export function TrustedLogos() {
         <ul
           data-marquee
           className="animate-marquee flex w-max items-stretch gap-3 [animation-direction:reverse]"
-          style={{ ["--marquee-duration" as string]: "19s" }}
+          style={{ ["--marquee-duration" as string]: "40s" }}
         >
           {items.map((logo, i) => (
             <li
