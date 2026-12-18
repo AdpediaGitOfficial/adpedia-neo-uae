@@ -120,7 +120,7 @@ export function MobileMenu() {
                       className="mt-8 w-full"
                       onClick={() => {
                         setOpen(false);
-                        openContactModal();
+                        openContactModal({ source: "mobile_menu" });
                       }}
                     >
                       Book a call

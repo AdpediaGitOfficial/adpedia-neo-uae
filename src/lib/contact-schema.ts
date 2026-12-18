@@ -10,6 +10,8 @@ export type ContactValues = {
   company: string;
   service: string;
   message: string;
+  /** Which CTA this came from, for the leads dashboard — set by the page, not the visitor. */
+  source?: string;
 };
 
 export type ContactErrors = Partial<Record<keyof ContactValues, string>>;
@@ -68,6 +70,8 @@ export type QuickContactValues = {
    * if they rewrite or clear the message. Omitted from the generic "Book a
    * call" flow. */
   concept?: string;
+  /** Which CTA opened the modal, for the leads dashboard — set by the trigger, not the visitor. */
+  source?: string;
 };
 
 export type QuickContactErrors = Partial<Record<keyof QuickContactValues, string>>;
@@ -79,6 +83,7 @@ export const emptyQuickContact: QuickContactValues = {
   service: "",
   message: "",
   concept: "",
+  source: "",
 };
 
 const PHONE_RE = /^[0-9+()\-\s]{7,20}$/;

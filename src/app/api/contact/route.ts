@@ -7,6 +7,7 @@ import {
   type ContactValues,
   type QuickContactValues,
 } from "@/lib/contact-schema";
+import { insertLead } from "@/lib/db";
 
 type Body = Partial<ContactValues> & Partial<QuickContactValues>;
 
@@ -60,12 +61,6 @@ export async function POST(request: Request) {
   // Must be a domain verified in Resend, otherwise sending is rejected.
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !from) {
-    // Misconfiguration is ours, not the visitor's — log loudly, stay vague publicly.
-    console.error("[contact] RESEND_API_KEY or CONTACT_FROM_EMAIL is not set");
-    return NextResponse.json({ error: "Contact form is not configured." }, { status: 503 });
-  }
-
   if (rateLimited(clientIp(request))) {
     return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429 });
   }
@@ -92,7 +87,32 @@ export async function POST(request: Request) {
   const service = (body.service ?? "").trim() || "Not specified";
   const message = body.message!.trim();
   const concept = body.concept?.trim() ?? "";
+  const source = body.source?.trim() || (isQuickContact ? "header" : "contact_page");
   const identifier = company || phone;
+
+  // The database is now the real record of the enquiry — save it before
+  // attempting anything else, so a flaky email provider can never lose a lead.
+  try {
+    await insertLead({
+      source,
+      concept: concept || undefined,
+      name,
+      email,
+      phone: phone || undefined,
+      company: company || undefined,
+      service,
+      message,
+    });
+  } catch (cause) {
+    console.error("[contact] Failed to save lead to the database:", cause);
+    return NextResponse.json({ error: "Could not save your message." }, { status: 500 });
+  }
+
+  if (!apiKey || !from) {
+    // Email notification is optional — the lead is already saved above.
+    console.error("[contact] RESEND_API_KEY or CONTACT_FROM_EMAIL is not set; skipping email notification");
+    return NextResponse.json({ ok: true });
+  }
 
   try {
     const resend = new Resend(apiKey);
@@ -121,14 +141,12 @@ export async function POST(request: Request) {
       `,
     });
 
-    if (error) {
-      console.error("[contact] Resend rejected the send:", error);
-      return NextResponse.json({ error: "Could not send your message." }, { status: 502 });
-    }
-
-    return NextResponse.json({ ok: true });
+    if (error) console.error("[contact] Resend rejected the send:", error);
   } catch (cause) {
-    console.error("[contact] Unexpected failure sending enquiry:", cause);
-    return NextResponse.json({ error: "Could not send your message." }, { status: 500 });
+    console.error("[contact] Unexpected failure sending the notification email:", cause);
   }
+
+  // The lead is saved either way — an email hiccup shouldn't make the visitor
+  // think their enquiry was lost, or tempt them into submitting it twice.
+  return NextResponse.json({ ok: true });
 }
