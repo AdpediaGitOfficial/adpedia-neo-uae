@@ -582,6 +582,99 @@ export const projects: Project[] = [
   // (public/images/projects/sifat-lms-*.jpg); re-add the entry here (see git
   // history for the exact block, e.g. the commit before this one) to bring
   // the page, thumbnail, and mega menu listing back.
+  {
+    slug: "relitix-real-estate-intelligence",
+    name: "Relitix",
+    type: "Real-Estate Intelligence Platform",
+    category: "ai-data-solutions",
+    filterCategories: ["web-development"],
+    location: "USA",
+    tags: ["AI & Data Science", "Web Application", "Real Estate", "+more"],
+    summary:
+      "A real-estate intelligence platform for Relitix — brokerage and agent performance, revenue, and retention risk, turned from scattered data into one dashboard a broker can actually read.",
+    thumb: {
+      src: "/images/projects/relitix-dashboard-admin-mockup.jpg",
+      alt: "A laptop showing the Relitix admin dashboard with total active accounts, franchise accounts, and revenue and contracts summary",
+    },
+    featured: true,
+    narrative: [
+      {
+        title: "Overview",
+        body: [
+          "Relitix builds data intelligence for the US real-estate industry, and brought us in to design and build the platform itself — an Angular front end backed by Python data services, running on Azure, that turns a brokerage's raw numbers into something an owner or team lead can actually act on.",
+          "It's not a reporting tool bolted onto a spreadsheet export. Listings, transactions, market trends and agent activity feed one system built to answer a specific question brokerages ask every month: who on this team is winning, who's at risk of leaving, and where is the business actually growing.",
+        ],
+      },
+      {
+        title: "The Challenge",
+        body: [
+          "A brokerage's data lives everywhere — MLS feeds, transaction records, market comps, agent-by-agent activity — and none of it was built to talk to the rest. Spotting a rookie agent who's about to take off, or a top performer who's quietly cooling down, usually means someone manually cross-referencing spreadsheets, which means it usually doesn't happen until the numbers have already moved. The brief was to replace that guesswork with a system that surfaces the pattern before a broker has to go looking for it.",
+        ],
+      },
+      {
+        title: "Our Approach",
+        body: [
+          "We built Relitix around the metrics a broker actually tracks — active accounts, revenue by franchise, rookie potential, retention risk, year-over-year close rates — and gave each one its own read at a glance instead of burying it in a table. Agent-level and office-level views sit side by side, so a brokerage can move from \"how is the whole office doing\" to \"what is this one agent doing\" without leaving the dashboard.",
+          "Python services handle the data modelling underneath — normalising MLS and transaction data into the metrics the UI surfaces — while Angular drives a front end built to stay fast as that dataset grows across thousands of agents and offices. Azure hosts the whole platform, giving Relitix the headroom to onboard new brokerages without re-architecting.",
+        ],
+      },
+    ],
+    gallery: [
+      {
+        src: "/images/projects/relitix-dashboard-admin-mockup.jpg",
+        alt: "A laptop showing the Relitix admin dashboard with total active, inactive, and new accounts, plus danger accounts and top MLS accounts",
+        caption: "The admin view: active accounts, franchise breakdown, and revenue and contracts at a glance.",
+      },
+      {
+        src: "/images/projects/relitix-dashboard-agent-performance-mockup.jpg",
+        alt: "A laptop showing the Relitix agent-performance dashboard with switch risk, rookie potential, and year-over-year change by agent",
+        caption: "Agent performance: switch risk, rookie potential, and retention risk surfaced per agent, not buried in a table.",
+      },
+      {
+        src: "/images/projects/relitix-agent-report-mockup.jpg",
+        alt: "A laptop showing a single agent's Relitix report with closed volume, year-over-year change, and monthly active transactions",
+        caption: "Drilling into one agent still shows the same metrics the brokerage view leads with — closed volume, YoY change, and activity over time.",
+        span: "full",
+      },
+    ],
+  },
+  {
+    slug: "tyco-india-website",
+    name: "Tyco India",
+    type: "Corporate Website Development",
+    category: "web-development",
+    location: "India",
+    tags: ["Web Development", "Enterprise", "ExpressionEngine", "+more"],
+    summary:
+      "Tyco India's corporate and security-products websites, built on ExpressionEngine — the exact CMS backbone running Tyco's global sites, because that's what their team required.",
+    thumb: {
+      src: "/images/projects/tyco-india-website-mockup.jpg",
+      alt: "A laptop showing the Tyco India homepage, with its fire-protection hero banner and partner-brand logo row",
+    },
+    featured: true,
+    narrative: [
+      {
+        title: "Overview",
+        body: [
+          "Tyco runs its worldwide web presence on ExpressionEngine, and when it came time to build the India business unit's two public sites — the Tyco India corporate site and the Tyco Security Products site — the brief wasn't just \"build a website.\" It was \"build it on exactly the CMS our global team already standardizes on,\" so India's properties could be maintained, updated, and governed the same way as every other Tyco market.",
+          "That ruled out the stack most agencies would reach for by default. Adpedia brought the ExpressionEngine expertise the brief actually required and delivered both properties to spec.",
+        ],
+      },
+      {
+        title: "The Challenge",
+        body: [
+          "A global company the size of Tyco — tens of thousands of people, operating across dozens of countries — doesn't let a regional team pick its own CMS. Every market's site has to fit the same platform their central web team already knows how to maintain, secure, and govern. For India, that meant finding a partner who could deliver real ExpressionEngine work, not a WordPress or custom build dressed up to look compliant.",
+        ],
+      },
+      {
+        title: "Our Approach",
+        body: [
+          "We built both the Tyco India corporate site and the Tyco Security Products site natively on ExpressionEngine, structured the way Tyco's global web team expects: solutions organized by product line (Fire Detection, Fire Suppression, Access Control, Video Surveillance, Monitoring), content organized by industry vertical (Commercial, Government, Healthcare, Marine, Oil & Gas, and more), and the full partner-brand roster (ADT, Simplex, Sensormatic, and others) represented the way a global security brand expects to see itself presented.",
+          "The result is a site Tyco's own team can run exactly like every other market they operate — same CMS, same conventions, same governance — while still speaking directly to the India market it was built for.",
+        ],
+      },
+    ],
+  },
 ];
 
 /** Cards per page on /portfolio — the Figma grid is 2 columns x 4 rows. */
