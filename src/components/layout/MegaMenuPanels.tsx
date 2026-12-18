@@ -2,17 +2,20 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
+  BarChart3,
   Code2,
+  LayoutGrid,
   Layers,
   PenTool,
   Rocket,
   Server,
   Smartphone,
   Sparkles,
+  Target,
   type LucideIcon,
 } from "lucide-react";
 import { TagLink } from "@/components/ui/Tag";
-import { serviceMenu, portfolioMenu, blogMenu } from "@/lib/site";
+import { serviceMenu, portfolioMenu, productsMenu, blogMenu } from "@/lib/site";
 
 const iconMap: Record<string, LucideIcon> = {
   PenTool,
@@ -22,6 +25,9 @@ const iconMap: Record<string, LucideIcon> = {
   Rocket,
   Sparkles,
   Server,
+  LayoutGrid,
+  BarChart3,
+  Target,
 };
 
 function MegaIntro({
@@ -186,6 +192,92 @@ export function PortfolioMegaPanel({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/**
+ * The Our Products panel: a row of category tiles (icon-tile pattern, like
+ * `ServiceMegaPanel`) followed by a row of featured product cards (image-card
+ * pattern, like `PortfolioMegaPanel`) — so a visitor can jump straight into a
+ * specific product without leaving the menu.
+ *
+ * @param showMedia Same thumbnail deferral as the other panels.
+ */
+export function ProductsMegaPanel({
+  onNavigate,
+  showMedia = true,
+}: {
+  onNavigate: () => void;
+  showMedia?: boolean;
+}) {
+  return (
+    <div className="grid gap-10 lg:grid-cols-[0.75fr_2.25fr]">
+      <MegaIntro
+        eyebrow={productsMenu.eyebrow}
+        title={productsMenu.title}
+        description={productsMenu.description}
+        viewAll={productsMenu.viewAll}
+        onNavigate={onNavigate}
+      />
+
+      <div>
+        <ul className="grid gap-2 sm:grid-cols-3">
+          {productsMenu.tiles.map((tile) => {
+            const Icon = iconMap[tile.icon] ?? Sparkles;
+            return (
+              <li key={tile.href}>
+                <Link
+                  href={tile.href}
+                  onClick={onNavigate}
+                  className="group flex h-full gap-3.5 border border-transparent p-4 transition-colors hover:border-white/10 hover:bg-ink-700"
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center bg-accent-600/15 text-accent-300">
+                    <Icon className="h-[18px] w-[18px]" aria-hidden />
+                  </span>
+                  <span className="flex flex-col">
+                    <span className="text-[0.95rem] font-semibold text-white">{tile.label}</span>
+                    <span className="mt-1 text-[0.8rem] leading-snug text-white/50">{tile.description}</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <span className="mono-label mt-6 block text-[0.65rem] text-white/45">Featured products</span>
+        <ul className="mt-3.5 grid gap-4 sm:grid-cols-3">
+          {productsMenu.featured.map((product) => (
+            <li key={product.title}>
+              <Link
+                href={product.href}
+                onClick={onNavigate}
+                className="group flex h-full flex-col overflow-hidden border border-white/10 bg-ink-700 transition-colors hover:border-white/25"
+              >
+                <span className="relative block aspect-[16/10] overflow-hidden bg-ink">
+                  {showMedia ? (
+                    <Image
+                      src={product.image}
+                      alt={product.title}
+                      fill
+                      sizes="(max-width: 1024px) 50vw, 260px"
+                      className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
+                    />
+                  ) : null}
+                </span>
+                <span className="flex flex-col p-4">
+                  <span className="mono-label text-[0.65rem] text-accent-300">{product.category}</span>
+                  <span className="mt-2 text-base font-medium text-white">{product.title}</span>
+                  <span className="mono-label mt-3 inline-flex items-center gap-2 text-[0.62rem] text-white/60">
+                    View product
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
   );
 }

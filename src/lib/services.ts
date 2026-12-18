@@ -23,6 +23,15 @@ export type Service = {
   icon: string;
   description?: string;
   /**
+   * Overrides for the service detail page's <title>/meta description only —
+   * the on-page heading stays `label`. Lets the two services that map
+   * directly to high-intent search phrases ("app development company", "AI
+   * solutions") carry that phrasing in search results without rewording the
+   * visible headline copy everywhere else it's used (nav, mega menu, footer).
+   */
+  seoTitle?: string;
+  seoDescription?: string;
+  /**
    * Square thumbnail for the service mega menu, replacing the icon tile so the
    * panel reads like the portfolio one. Roughly 160px source or larger; it
    * renders at 56px.
@@ -60,6 +69,9 @@ export const services: Service[] = [
     label: "Mobile App Development",
     icon: "Smartphone",
     description: "iOS & Android apps built for growth.",
+    seoTitle: "App Development Company — iOS & Android",
+    seoDescription:
+      "Adpedia is an app development company building custom iOS & Android apps for enterprise and startup teams — from product strategy to launch.",
     thumb: {
       src: "/images/services/thumb-mobile-app-development.png",
       alt: "Mobile App Development",
@@ -77,6 +89,9 @@ export const services: Service[] = [
     label: "AI & Data Science",
     icon: "Sparkles",
     description: "Intelligent systems that unlock insight.",
+    seoTitle: "AI Solutions Company — AI & Data Science",
+    seoDescription:
+      "Adpedia is an AI solutions company building intelligent systems, data pipelines and AI agents that turn enterprise data into decisions.",
     thumb: { src: "/images/services/thumb-ai-data-science.png", alt: "AI & Data Science" },
   },
   {

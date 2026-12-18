@@ -1,9 +1,10 @@
 /** Global site configuration: metadata, navigation, footer, contact. */
 
 import { categories, categoryLabel } from "@/lib/taxonomy";
-import { featuredProjects, projectHref, projects } from "@/lib/projects";
+import { featuredProjects, projectCategories, projectHref, projects } from "@/lib/projects";
 import { serviceFooterColumns, serviceHref, services } from "@/lib/services";
 import { formatPostDate, postCategories, postHref, posts } from "@/lib/blog-content";
+import { productHref, productStatuses, products } from "@/lib/products";
 
 export const siteConfig = {
   name: "Adpedia Neo",
@@ -11,18 +12,20 @@ export const siteConfig = {
   domain: "https://adpedia.in",
   tagline: "We design brands that demand attention",
   description:
-    "Adpedia Neo is a creative digital studio crafting impactful brand experiences through strategy, design, and technology — from branding and UI/UX to web, apps, and AI.",
+    "Adpedia is a custom software development company building web, mobile app & AI solutions for enterprise teams across the USA, UAE, Malaysia & India.",
+  /** Priority order for service-area targeting (schema, not physical offices — see `offices` for those). */
+  targetMarkets: ["United States", "United Arab Emirates", "Malaysia", "India"],
   email: "info@adpedia.in",
   phone: "+91 9447768570",
   phoneHref: "tel:+919447768570",
   social: {
-    facebook: "https://facebook.com/adpedia",
+    facebook: "https://www.facebook.com/adpediaindia",
     instagram: "https://instagram.com/adpedia",
-    linkedin: "https://linkedin.com/company/adpedia",
+    linkedin: "https://www.linkedin.com/company/adpedia-digital/",
   },
 } as const;
 
-export type MegaKey = "service" | "portfolio" | "blog";
+export type MegaKey = "service" | "portfolio" | "products" | "blog";
 
 export type NavLink = {
   label: string;
@@ -58,7 +61,7 @@ export const blogLinks = [
 export const portfolioLinks = [
   { label: "All Projects", href: "/portfolio" },
   ...categories
-    .filter((category) => projects.some((project) => project.category === category.id))
+    .filter((category) => projects.some((project) => projectCategories(project).includes(category.id)))
     .map((category) => ({ label: category.label, href: `/portfolio?filter=${category.id}` })),
 ];
 
@@ -66,6 +69,16 @@ export const mainNav: NavLink[] = [
   { label: "About Us", href: "/about" },
   { label: "Portfolio", href: "/portfolio", mega: "portfolio", children: portfolioLinks },
   { label: "Service", href: "/services", mega: "service", children: serviceLinks },
+  {
+    label: "Our Products",
+    href: "/products",
+    mega: "products",
+    children: [
+      { label: "All Products", href: "/products" },
+      { label: "MVP-Ready", href: "/products?filter=mvp-ready" },
+      { label: "Live Products", href: "/products?filter=live" },
+    ],
+  },
   { label: "Career", href: "/careers" },
   { label: "Blog", href: "/blog", mega: "blog", children: blogLinks },
   { label: "Contact", href: "/contact" },
@@ -100,13 +113,59 @@ export const portfolioMenu = {
   filters: portfolioLinks,
   /**
    * Derived from the canonical project list. Cards now deep-link to the
-   * individual case study rather than all pointing at the index.
+   * individual case study rather than all pointing at the index. Capped at 3
+   * — matching the Our Products panel — so the grid is a single clean row
+   * instead of a 3-then-2 ragged one.
    */
-  featured: featuredProjects.map((project) => ({
+  featured: featuredProjects.slice(0, 3).map((project) => ({
     category: categoryLabel(project.category),
     title: project.name,
     href: projectHref(project.slug),
     image: project.thumb.src,
+  })),
+} as const;
+
+/**
+ * Rich content for the Our Products mega menu. Tile counts are computed from
+ * `lib/products.ts` rather than hard-coded, so a new product changes these
+ * numbers without anyone having to remember to update copy here too.
+ */
+export const productsMenu = {
+  eyebrow: "Our Products",
+  title: "Real Products. Ready to Launch.",
+  description: "Explore every product Adpedia has built, from live apps to MVPs ready for your brand.",
+  viewAll: { label: "View all products", href: "/products" },
+  tiles: [
+    {
+      label: "All Products",
+      description: `${products.length} product${products.length === 1 ? "" : "s"} in one place.`,
+      href: "/products",
+      icon: "LayoutGrid",
+    },
+    {
+      label: "MVP-Ready",
+      description: `${products.filter((p) => productStatuses(p).includes("mvp-ready")).length} MVPs ready to launch.`,
+      href: "/products?filter=mvp-ready",
+      icon: "BarChart3",
+    },
+    {
+      label: "Live Products",
+      description: (() => {
+        const count = products.filter((p) => productStatuses(p).includes("live")).length;
+        return count > 0
+          ? `${count} app${count === 1 ? "" : "s"} already in the market.`
+          : "Apps already in the market.";
+      })(),
+      href: "/products?filter=live",
+      icon: "Target",
+    },
+  ],
+  /** Every product is featured today — `slice` keeps the panel capped if the list grows. */
+  featured: products.slice(0, 3).map((product) => ({
+    category: product.category,
+    title: product.name,
+    href: productHref(product.slug),
+    image: product.thumb.src,
   })),
 } as const;
 
@@ -166,11 +225,11 @@ export const offices = [
     phoneHref: "tel:+919447768570",
   },
   {
-    country: "New Zealand",
-    address: ["G06/430 Queen Street,", "Auckland CBD Auckland 1010-", "New Zealand"],
+    country: "UAE",
+    address: ["Alsuaidi Building", "Al Mararr, Deira,", "Dubai, UAE"],
     email: "info@adpedia.in",
-    phone: "+64 210 285 6948",
-    phoneHref: "tel:+642102856948",
+    phone: "+971 54 407 4982",
+    phoneHref: "tel:+971544074982",
   },
   {
     country: "Singapore",
