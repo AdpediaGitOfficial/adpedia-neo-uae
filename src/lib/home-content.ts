@@ -24,8 +24,14 @@ export const trustedLogos = [
   { name: "Ntigra", src: "/images/logos/ntigra.png" },
   { name: "Medsmart", src: "/images/logos/medsmart.png" },
   { name: "Relitix", src: "/images/logos/relitix.png" },
-  { name: "Aerologic Systems", src: "/images/logos/aerologic.png" },
-  { name: "KreativeSigns", src: "/images/logos/kreativesigns.png" },
+  { name: "Manappuram Finance Limited", src: "/images/logos/manappuram.png" },
+  { name: "Jyothy Labs", src: "/images/logos/jyothylabs.png" },
+  { name: "EduPlan", src: "/images/logos/eduplan.png" },
+  { name: "NADEC", src: "/images/logos/nadec.png" },
+  { name: "Tania", src: "/images/logos/tania.png" },
+  { name: "NADA", src: "/images/logos/nada.png" },
+  { name: "View", src: "/images/logos/view.png" },
+  { name: "GlobeOne", src: "/images/logos/globeone.png" },
 ];
 
 export const statsIntro = {
