@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useMemo, useState } from "react
 import { ContactModal } from "@/components/ui/ContactModal";
 
 /** Optional starting values for the modal — e.g. a product page scoping the enquiry to that concept. */
-export type ContactModalPrefill = { message?: string; service?: string; concept?: string };
+export type ContactModalPrefill = { message?: string; service?: string; concept?: string; source?: string };
 
 type ContactModalContextValue = {
   openContactModal: (prefill?: ContactModalPrefill) => void;

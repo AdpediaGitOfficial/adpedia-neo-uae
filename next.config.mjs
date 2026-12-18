@@ -5,6 +5,9 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  // pg uses dynamic requires for optional native add-ons — let Node
+  // require() it directly instead of webpack trying to bundle it.
+  serverExternalPackages: ["pg"],
   experimental: {
     optimizePackageImports: ["framer-motion", "lucide-react"],
   },

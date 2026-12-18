@@ -179,7 +179,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-3" onMouseEnter={closeNow}>
-          <Button onClick={() => openContactModal()} className="hidden sm:inline-flex">
+          <Button onClick={() => openContactModal({ source: "header" })} className="hidden sm:inline-flex">
             Book a call
           </Button>
           <MobileMenu />
