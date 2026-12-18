@@ -46,15 +46,18 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   if (!detail) return {};
 
   // The nav label, not the display title — the latter carries a trailing period.
-  const label = services.find((s) => s.slug === slug)?.label ?? detail.title;
+  const service = services.find((s) => s.slug === slug);
+  const label = service?.label ?? detail.title;
+  const title = service?.seoTitle ?? label;
+  const description = service?.seoDescription ?? detail.description;
   return {
-    title: label,
-    description: detail.description,
+    title,
+    description,
     alternates: { canonical: `/services/${slug}` },
     openGraph: {
       type: "website",
-      title: label,
-      description: detail.description,
+      title,
+      description,
       images: ["/opengraph-image.png"],
     },
   };

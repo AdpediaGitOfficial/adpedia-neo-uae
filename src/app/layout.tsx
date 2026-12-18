@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { fontVariables } from "@/lib/fonts";
 import { siteConfig, offices } from "@/lib/site";
+import { services } from "@/lib/services";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { SmoothScroll } from "@/components/providers/SmoothScroll";
@@ -11,17 +12,20 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.domain),
   title: {
-    default: "Adpedia | Custom Software, AI & DevOps Development",
+    default: "Adpedia | Software Development & AI Solutions Company",
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   keywords: [
+    "custom software development company",
+    "app development company",
+    "mobile app development",
+    "AI solutions company",
+    "enterprise software development",
     "digital studio",
     "brand design",
     "UI/UX design",
     "web development",
-    "mobile app development",
-    "AI solutions",
     "Adpedia",
   ],
   authors: [{ name: siteConfig.name }],
@@ -32,7 +36,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.domain,
     siteName: siteConfig.name,
-    title: "Adpedia | Custom Software, AI & DevOps Development",
+    title: "Adpedia | Software Development & AI Solutions Company",
     description: siteConfig.description,
   },
   // No static title/description here on purpose: Next.js auto-fills both
@@ -59,9 +63,11 @@ const jsonLd = {
   name: siteConfig.name,
   url: siteConfig.domain,
   logo: `${siteConfig.domain}/images/brand/logo-white.png`,
+  slogan: siteConfig.tagline,
   email: siteConfig.email,
   telephone: siteConfig.phone,
   description: siteConfig.description,
+  knowsAbout: services.map((service) => service.label),
   sameAs: Object.values(siteConfig.social),
   address: offices.map((office) => ({
     "@type": "PostalAddress",
