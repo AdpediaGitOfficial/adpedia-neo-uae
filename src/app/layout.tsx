@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   description: siteConfig.description,
   keywords: [
     "custom software development company",
+    "app development company USA",
     "app development company",
     "mobile app development",
     "AI solutions company",
@@ -68,6 +69,7 @@ const jsonLd = {
   telephone: siteConfig.phone,
   description: siteConfig.description,
   knowsAbout: services.map((service) => service.label),
+  areaServed: siteConfig.targetMarkets.map((country) => ({ "@type": "Country", name: country })),
   sameAs: Object.values(siteConfig.social),
   address: offices.map((office) => ({
     "@type": "PostalAddress",

@@ -12,7 +12,9 @@ export const siteConfig = {
   domain: "https://adpedia.in",
   tagline: "We design brands that demand attention",
   description:
-    "Adpedia engineers custom software that powers modern business — web development, mobile apps, AI solutions, automation & DevOps. Build your digital backbone with us.",
+    "Adpedia is a custom software development company building web, mobile app & AI solutions for enterprise teams across the USA, UAE, Malaysia & India.",
+  /** Priority order for service-area targeting (schema, not physical offices — see `offices` for those). */
+  targetMarkets: ["United States", "United Arab Emirates", "Malaysia", "India"],
   email: "info@adpedia.in",
   phone: "+91 9447768570",
   phoneHref: "tel:+919447768570",
