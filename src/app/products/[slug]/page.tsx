@@ -9,7 +9,7 @@ import { ProductRebrandStrip } from "@/components/sections/products/ProductRebra
 import { ProductFeatures } from "@/components/sections/products/ProductFeatures";
 import { ProductFaq } from "@/components/sections/products/ProductFaq";
 import { MoreConcepts } from "@/components/sections/products/MoreConcepts";
-import { productBySlug, products } from "@/lib/products";
+import { mvpFaq, productBySlug, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = productBySlug(slug);
   if (!product) return {};
 
-  const title = `${product.name} — MVP-Ready Product`;
+  const title = `${product.name} Development — MVP-Ready Product`;
   return {
     title,
     description: product.summary,
@@ -60,6 +60,16 @@ export default async function ProductPage({ params }: Params) {
     ],
   };
 
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: mvpFaq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+
   return (
     <>
       <Script
@@ -71,6 +81,11 @@ export default async function ProductPage({ params }: Params) {
         id="product-breadcrumb-jsonld"
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <Script
+        id="product-faq-jsonld"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <ProductsHero
         eyebrow="Our Products"
