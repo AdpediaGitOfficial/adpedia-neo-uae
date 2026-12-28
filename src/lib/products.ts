@@ -397,6 +397,115 @@ export const products: Product[] = [
       { title: "Safety-first design", body: "Hidden photos by default, consent-based unlocks, and an easy end-anytime call." },
     ],
   },
+  {
+    slug: "buildora",
+    name: "Buildora",
+    category: "Home Services Marketplace",
+    status: "mvp-ready",
+    summary:
+      "A home-services marketplace built around three user roles, not one: homeowners post a job, contractors run crews and quote on leads, and independent workers pick up jobs solo — all matched by real GPS distance, with every pro compared side-by-side before anyone commits. Already built and launched, covering the full journey from \"what do you need done\" to a finished, rated job — ready to be customised to your brand and requirements.",
+    tags: ["iOS & Android", "3 user roles", "GPS-based matching", "Verified pros"],
+    thumb: {
+      src: "/images/products/buildora-customer-home.jpg",
+      alt: "Buildora home screen showing location, a job search bar, and service categories like Painting and Plumbing",
+    },
+    screenAspect: "390/844",
+    screens: [
+      {
+        src: "/images/products/buildora-customer-home.jpg",
+        alt: "Buildora customer home screen with location, search, and service categories",
+        label: "Customer · Home",
+      },
+      {
+        src: "/images/products/buildora-customer-painters.jpg",
+        alt: "Buildora painters listing with Individuals and Contractors tabs, ratings, and distance",
+        label: "Customer · Painters nearby",
+      },
+      {
+        src: "/images/products/buildora-customer-compare3.jpg",
+        alt: "Buildora compare 3 painters screen with price, rating, jobs done, and price reliability",
+        label: "Customer · Compare 3",
+      },
+      {
+        src: "/images/products/buildora-customer-3prices.jpg",
+        alt: "Buildora screen showing 3 prices returned for a job, each with distance and availability",
+        label: "Customer · 3 prices back",
+      },
+      {
+        src: "/images/products/buildora-contractor-requests.jpg",
+        alt: "Buildora contractor requests screen with new leads, quoted jobs, and visits by distance",
+        label: "Contractor · Requests",
+      },
+      {
+        src: "/images/products/buildora-contractor-nearby.jpg",
+        alt: "Buildora contractor nearby screen listing workers and sub-contractors by distance, plus nearby shops",
+        label: "Contractor · Nearby",
+      },
+      {
+        src: "/images/products/buildora-worker-today.jpg",
+        alt: "Buildora worker home screen with an availability toggle and new job offers by distance",
+        label: "Worker · Today",
+      },
+      {
+        src: "/images/products/buildora-worker-nearby.jpg",
+        alt: "Buildora worker nearby screen listing contractors who need people and nearby tool and material shops",
+        label: "Worker · Nearby",
+      },
+    ],
+    journey: [
+      { title: "Concept", body: "Problem, the three user roles, and the GPS-matching model defined." },
+      {
+        title: "Built & proven",
+        body: "Every flow, from posting a job to quoting, comparing, booking and rating, already built and running in production.",
+      },
+      { title: "Your requirements", body: "Branding, service categories and flows adapted." },
+      { title: "Build", body: "Customer, Contractor and Worker apps customised to your brand." },
+      { title: "Go to market", body: "Store launch, local pro onboarding and ads." },
+    ],
+    rebrandScreens: [
+      {
+        src: "/images/products/buildora-customer-home.jpg",
+        alt: "Buildora customer home screen with location, search, and service categories",
+        label: "",
+      },
+      {
+        src: "/images/products/buildora-customer-painters.jpg",
+        alt: "Buildora painters listing with Individuals and Contractors tabs, ratings, and distance",
+        label: "",
+      },
+      {
+        src: "/images/products/buildora-contractor-nearby.jpg",
+        alt: "Buildora contractor nearby screen listing workers and sub-contractors by distance, plus nearby shops",
+        label: "",
+      },
+    ],
+    features: [
+      {
+        title: "Three user roles, one platform",
+        body: "Homeowners post jobs, contractors run crews and quote on leads, and independent workers take jobs solo — each with their own purpose-built app.",
+      },
+      {
+        title: "GPS-based matching",
+        body: "Every pro, job, worker and shop is surfaced by real distance from the user — 1.2 km, 2.4 km, 17 km — not a static directory.",
+      },
+      {
+        title: "Service-provider listing & compare",
+        body: "Browse individuals and contractors side-by-side, then compare a shortlist of 3 on price, rating, jobs done and how often they kept to their quoted price.",
+      },
+      {
+        title: "Fast, real quotes",
+        body: "Homeowners get 3 real prices back on a job; workers and contractors can accept, quote or pass on a lead with one tap.",
+      },
+      {
+        title: "Trust built into every profile",
+        body: "Ratings, verified badges, job history and price-reliability percentages travel with every pro, not just a star rating.",
+      },
+      {
+        title: "Tools, materials & shops",
+        body: "Rent a tool, order materials or book a workshop from local shops, without leaving the app.",
+      },
+    ],
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
