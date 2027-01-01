@@ -619,6 +619,80 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "predictive-maintenance-ai-chemical-plants",
+    title: "Predictive Maintenance AI: Cutting Unplanned Downtime in Chemical Plants",
+    seoTitle: "Predictive Maintenance AI for Chemical Plants",
+    excerpt:
+      "What predictive maintenance AI actually predicts, which sensor signals are worth the retrofit, and how one multi-site chemical producer cut unplanned downtime without chasing every false alarm.",
+    category: "strategy",
+    date: "2027-01-13",
+    cover: {
+      src: "/images/blog/predictive-maintenance-ai-chemical-plants.jpg",
+      alt: "A field of gear and vibration-waveform motifs with a highlighted diagonal path of four nodes in accent purple, representing an AI system tracing an anomaly signal through rotating equipment",
+    },
+    author: { name: "Anand Menon", role: "AI & Data Science Lead" },
+    lead: "Unplanned downtime in a chemical plant is never just the broken pump. It's the batch that has to be dumped, the downstream unit that idles waiting for it, and the overtime crew called in to catch up. We keep getting the same question from plant engineering leads: can a model actually tell us a failure is coming, or is this just vibration monitoring with a new name on it? Here's the honest answer, and where it's actually paid off.",
+    body: [
+      { type: "heading", level: 2, text: "The 3 A.M. Call This Was Supposed to Prevent" },
+      {
+        type: "paragraph",
+        text: "Every plant engineering lead has a version of the same story: a critical pump or compressor fails mid-shift, production stops, and the post-mortem finds a bearing that had been degrading for weeks — visible in the vibration data, if anyone had been watching it closely enough, often enough. Calendar-based preventive maintenance doesn't fix this; it just trades unplanned downtime for unnecessary teardowns on equipment that was running fine, while the asset that was actually about to fail sits untouched until its scheduled turn. Predictive maintenance AI exists to close that specific gap — not to replace maintenance schedules, but to tell you which asset actually needs attention before it tells you itself.",
+      },
+      { type: "heading", level: 2, text: "What \"Predictive\" Actually Means, Versus Preventive" },
+      {
+        type: "paragraph",
+        text: "Preventive maintenance acts on a calendar or a run-hour count — service the compressor every 2,000 hours, regardless of its actual condition. Predictive maintenance acts on condition: a model trained on sensor data learns what \"normal\" looks like for a specific asset, and flags a deviation from that pattern early enough for maintenance to be scheduled on a plant's own terms, during a planned shutdown window, with the right part already on hand. The distinction matters for the business case — you're not buying fewer failures in the abstract, you're buying the ability to choose when a repair happens instead of reacting to when it forces itself on you.",
+      },
+      { type: "heading", level: 2, text: "The Signals That Actually Predict Failure" },
+      {
+        type: "paragraph",
+        text: "Most of the useful signal is mechanical, not exotic. The sensor types that show up in nearly every deployment we've built or reviewed:",
+      },
+      {
+        type: "list",
+        items: [
+          "Vibration analysis — the core signal for rotating equipment; a model trained on frequency-domain data can isolate bearing fault frequencies, shaft misalignment, and impeller imbalance weeks before they're audible to a technician",
+          "Thermal imaging — catches overheating bearings, failing electrical connections, and insulation breakdown on motors and switchgear, often before a vibration signature changes at all",
+          "Oil and lubricant analysis — particle counts and viscosity drift flag internal wear on gearboxes and compressors long before a vibration sensor would notice anything",
+          "Motor current signature analysis — reads electrical current on a motor to detect rotor bar damage and bearing wear without installing a single new sensor on the equipment itself",
+          "Acoustic emission — picks up the high-frequency signature of cavitation in pumps and early-stage cracking in pressure vessels that slower-sampling vibration sensors miss",
+          "Process parameter drift — pressure, flow, and temperature trends on the process side that indicate fouling, seal wear, or a control valve losing its range, independent of any vibration or thermal signal",
+        ],
+      },
+      { type: "heading", level: 2, text: "Retrofitting Sensors Onto Equipment That Was Never Built to Report" },
+      {
+        type: "paragraph",
+        text: "The asset that most needs predictive maintenance is usually the one installed before anyone planned to monitor it this way — a 15-year-old compressor with no onboard telemetry beyond a local gauge. Wireless vibration and temperature sensors that clamp onto the housing, rather than requiring a shutdown to wire in, have made this retrofit far cheaper than it used to be, but it's still a real project: sensor placement has to be validated against where the actual failure modes originate, not just bolted to whatever surface is convenient, or the model ends up trained on noise instead of signal.",
+      },
+      { type: "heading", level: 2, text: "The False-Positive Problem Is Worse Here Than on a QC Line" },
+      {
+        type: "paragraph",
+        text: "A false alarm on an inspection line costs a few seconds of a reviewer's attention. A false alarm on a predictive maintenance system costs a planned shutdown, a crew pulled off other work, and a maintenance team that starts ignoring the next alert because the last three were nothing. This is the failure mode that kills more deployments than any modeling problem — not the model being wrong, but the model crying wolf often enough that the people it's meant to help stop trusting it. The fix isn't a cleverer threshold; it's treating the alert severity levels themselves as a design decision — a low-confidence deviation gets logged and watched, not escalated to a work order, and only a flag that clears a validated confidence bar with a defined time-to-failure window triggers an actual maintenance call.",
+      },
+      { type: "heading", level: 2, text: "Where the ROI Case Actually Closes" },
+      {
+        type: "paragraph",
+        text: "One multi-site specialty chemical producer we supported had a specific, recurring problem: reciprocating compressors failing hard enough to take a production line down for 18 to 36 hours at a time, several times a year, across their plants. The fix wasn't a single dramatic save — it was vibration and motor-current sensors on the dozen compressors with the worst failure history, a model trained on eight months of run-to-failure data from the sites' own maintenance logs, and a rule that only a sustained, high-confidence deviation generated a work order. In the first year, the flagged failures were caught with a median of 11 days of warning — enough to schedule the repair into an existing planned stop rather than forcing an unplanned one. The number that actually got the project funded wasn't \"AI prevents failures\"; it was the reduction in emergency parts freight and overtime labor tied to unplanned stops, which is the line item a plant controller can see move.",
+      },
+      { type: "heading", level: 2, text: "What We Check Before Recommending a Deployment" },
+      {
+        type: "list",
+        items: [
+          "Is there a specific asset class with a documented, recurring failure history — not a general sense that \"predictive maintenance would help\" across the whole plant?",
+          "Is there enough historical run-to-failure or maintenance-log data to train against, or does the project need a data-collection phase before a model is even possible?",
+          "Does the alert design separate a logged, low-confidence deviation from an escalated work order, so the maintenance team isn't flooded with noise in month one?",
+          "Is there a defined time-to-failure window attached to each alert tier, so \"11 days of warning\" is a number the team can actually plan a shutdown around?",
+          "Who owns retraining the model as the asset ages or a component gets replaced, so the baseline of \"normal\" doesn't quietly go stale?",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Short Version" },
+      {
+        type: "paragraph",
+        text: "Predictive maintenance AI earns its keep on equipment with a documented failure history and a genuine cost to unplanned downtime — not because the sensors are new, but because a model trained on the right signal can turn \"it failed at 3 a.m.\" into \"schedule it for the maintenance window in eleven days.\" The deployments that survive past the pilot are the ones designed around alert discipline from the start, so the team that's supposed to act on the warning still trusts it by the time it matters.",
+      },
+    ],
+  },
   // "the-rise-of-edge-computing" — title, excerpt, and date came from the index
   // comp, but the article itself was never written (body: []). Publishing an
   // indexed, sitemap-listed page with no body is a thin-content SEO risk, so
