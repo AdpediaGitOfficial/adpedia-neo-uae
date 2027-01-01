@@ -74,9 +74,9 @@ export const mainNav: NavLink[] = [
     href: "/products",
     mega: "products",
     children: [
+      { label: "Business Software", href: "/products?tab=business" },
+      { label: "MVP-Ready", href: "/products?tab=mvp" },
       { label: "All Products", href: "/products" },
-      { label: "MVP-Ready", href: "/products?filter=mvp-ready" },
-      { label: "Live Products", href: "/products?filter=live" },
     ],
   },
   { label: "Career", href: "/careers" },
@@ -125,10 +125,29 @@ export const portfolioMenu = {
   })),
 } as const;
 
+const enterpriseProducts = products.filter((p) => productGroup(p) === "enterprise");
+const mvpProducts = products.filter((p) => productGroup(p) === "mvp");
+
+function toFeaturedProducts(list: typeof products) {
+  return list.map((product) => ({
+    category: product.category,
+    title: product.name,
+    href: productHref(product.slug),
+    image: product.thumb.src,
+  }));
+}
+
 /**
  * Rich content for the Our Products mega menu. Tile counts are computed from
  * `lib/products.ts` rather than hard-coded, so a new product changes these
  * numbers without anyone having to remember to update copy here too.
+ *
+ * Business Software leads (both here and in `mainNav`'s children) — it's
+ * Adpedia's real, in-production software line, not a sample concept, and with
+ * only one tile of its own it was getting lost behind MVP-Ready's eight. No
+ * "Live Products" tile: that's a sub-filter *inside* the MVP-Ready tab on
+ * `/products`, not a peer category, so giving it a tile here misrepresented
+ * the real hierarchy — it's reachable from the MVP-Ready tab itself.
  */
 export const productsMenu = {
   eyebrow: "Our Products",
@@ -137,45 +156,40 @@ export const productsMenu = {
   viewAll: { label: "View all products", href: "/products" },
   tiles: [
     {
+      id: "business",
+      label: "Business Software",
+      description: `${enterpriseProducts.length} real business software product${enterpriseProducts.length === 1 ? "" : "s"} — ERP, CRM and more.`,
+      href: "/products?tab=business",
+      icon: "Building2",
+    },
+    {
+      id: "mvp",
+      label: "MVP-Ready",
+      description: `${products.filter((p) => productStatuses(p).includes("mvp-ready")).length} MVPs ready to launch.`,
+      href: "/products?tab=mvp",
+      icon: "BarChart3",
+    },
+    {
+      id: "all",
       label: "All Products",
       description: `${products.length} product${products.length === 1 ? "" : "s"} in one place.`,
       href: "/products",
       icon: "LayoutGrid",
     },
-    {
-      label: "MVP-Ready",
-      description: `${products.filter((p) => productStatuses(p).includes("mvp-ready")).length} MVPs ready to launch.`,
-      href: "/products?filter=mvp-ready",
-      icon: "BarChart3",
-    },
-    {
-      label: "Live Products",
-      description: (() => {
-        const count = products.filter((p) => productStatuses(p).includes("live")).length;
-        return count > 0
-          ? `${count} app${count === 1 ? "" : "s"} already in the market.`
-          : "Apps already in the market.";
-      })(),
-      href: "/products?filter=live",
-      icon: "Target",
-    },
-    {
-      label: "Business Software",
-      description: (() => {
-        const count = products.filter((p) => productGroup(p) === "enterprise").length;
-        return `${count} real business software product${count === 1 ? "" : "s"} — ERP, CRM and more.`;
-      })(),
-      href: "/products?tab=business",
-      icon: "Building2",
-    },
-  ],
-  /** Every product is featured today — `slice` keeps the panel capped if the list grows. */
-  featured: products.slice(0, 3).map((product) => ({
-    category: product.category,
-    title: product.name,
-    href: productHref(product.slug),
-    image: product.thumb.src,
-  })),
+  ] as const,
+  /**
+   * Keyed by tile id — hovering or focusing a tile swaps the featured row to
+   * that category's own products, so "Business Software" never shows MVP
+   * screenshots (or vice versa). "all" doubles as the default shown before
+   * any tile has been hovered, and folds in a Business Software product
+   * rather than only ever sampling MVP-Ready, so the category is never
+   * invisible even to someone who never hovers.
+   */
+  featuredByTile: {
+    business: toFeaturedProducts(enterpriseProducts),
+    mvp: toFeaturedProducts(mvpProducts.slice(0, 3)),
+    all: toFeaturedProducts([...enterpriseProducts, ...mvpProducts].slice(0, 3)),
+  } as const,
 } as const;
 
 /**

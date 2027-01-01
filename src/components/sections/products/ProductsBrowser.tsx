@@ -26,22 +26,32 @@ const heroCopy: Record<ProductTab, { heading: string; description: string }> = {
  * grid out of prerendering.
  */
 export function ProductsBrowser() {
-  const [tab, setTab] = useState<ProductTab>("mvp");
+  // Business Software is the default tab — it's Adpedia's real software line,
+  // not a sample concept, and was getting lost behind MVP-Ready's eight
+  // products when it opened second. `?tab=mvp` (or a legacy `?filter=` link)
+  // below opts back into MVP-Ready explicitly.
+  const [tab, setTab] = useState<ProductTab>("business");
   const [filter, setFilter] = useState<ProductFilter>("all");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("tab") === "business") setTab("business");
+    const rawTab = params.get("tab");
     const rawFilter = params.get("filter");
+    // A bare `?filter=mvp-ready`/`?filter=live` link (pre-existing, e.g. from
+    // mainNav) implies the MVP-Ready tab even without an explicit `?tab=`.
+    if (rawTab === "mvp" || rawFilter === "mvp-ready" || rawFilter === "live") setTab("mvp");
+    else if (rawTab === "business") setTab("business");
     if (rawFilter === "mvp-ready" || rawFilter === "live") setFilter(rawFilter);
   }, []);
 
   const writeQuery = (nextTab: ProductTab, nextFilter: ProductFilter) => {
     const params = new URLSearchParams();
-    if (nextTab === "business") params.set("tab", "business");
-    else if (nextFilter !== "all") params.set("filter", nextFilter);
+    // Written explicitly either way now that "business" (not "mvp") is the
+    // default, so a refresh or shared link restores the tab that was chosen.
+    params.set("tab", nextTab);
+    if (nextTab === "mvp" && nextFilter !== "all") params.set("filter", nextFilter);
     const query = params.toString();
-    window.history.replaceState(null, "", `/products${query ? `?${query}` : ""}`);
+    window.history.replaceState(null, "", `/products?${query}`);
   };
 
   const chooseTab = (next: ProductTab) => {

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { useState } from "react";
 import {
   ArrowRight,
   BarChart3,
@@ -17,6 +18,7 @@ import {
 } from "lucide-react";
 import { TagLink } from "@/components/ui/Tag";
 import { serviceMenu, portfolioMenu, productsMenu, blogMenu } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
   PenTool,
@@ -204,6 +206,13 @@ export function PortfolioMegaPanel({
  * pattern, like `PortfolioMegaPanel`) — so a visitor can jump straight into a
  * specific product without leaving the menu.
  *
+ * Hovering or focusing a tile swaps the featured row to that tile's own
+ * products (`productsMenu.featuredByTile`), so "Business Software" reliably
+ * shows its own product rather than whatever the static sample used to be —
+ * the mismatch that made the category easy to miss. It falls back to the
+ * "all" set on mouse-leave/blur rather than freezing on the last hover, and
+ * that same "all" set is what renders before anything has been hovered.
+ *
  * @param showMedia Same thumbnail deferral as the other panels.
  */
 export function ProductsMegaPanel({
@@ -213,6 +222,9 @@ export function ProductsMegaPanel({
   onNavigate: () => void;
   showMedia?: boolean;
 }) {
+  const [hovered, setHovered] = useState<keyof typeof productsMenu.featuredByTile>("all");
+  const featured = productsMenu.featuredByTile[hovered];
+
   return (
     <div className="grid gap-10 lg:grid-cols-[0.75fr_2.25fr]">
       <MegaIntro
@@ -232,6 +244,10 @@ export function ProductsMegaPanel({
                 <Link
                   href={tile.href}
                   onClick={onNavigate}
+                  onMouseEnter={() => setHovered(tile.id)}
+                  onMouseLeave={() => setHovered("all")}
+                  onFocus={() => setHovered(tile.id)}
+                  onBlur={() => setHovered("all")}
                   className="group flex h-full gap-3.5 border border-transparent p-4 transition-colors hover:border-white/10 hover:bg-ink-700"
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center bg-accent-600/15 text-accent-300">
@@ -248,8 +264,13 @@ export function ProductsMegaPanel({
         </ul>
 
         <span className="mono-label mt-6 block text-[0.65rem] text-white/45">Featured products</span>
-        <ul className="mt-3.5 grid gap-4 sm:grid-cols-3">
-          {productsMenu.featured.map((product) => (
+        <ul
+          className={cn(
+            "mt-3.5 grid gap-4",
+            featured.length > 1 ? "sm:grid-cols-3" : "max-w-[260px] grid-cols-1"
+          )}
+        >
+          {featured.map((product) => (
             <li key={product.title}>
               <Link
                 href={product.href}

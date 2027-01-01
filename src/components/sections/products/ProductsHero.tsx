@@ -10,14 +10,17 @@ export type ProductTab = "mvp" | "business";
 export type ProductFilter = "all" | "mvp-ready" | "live";
 
 const tabs: { id: ProductTab; label: string; href: string }[] = [
-  { id: "mvp", label: "MVP-Ready", href: "/products" },
   { id: "business", label: "Business Software", href: "/products?tab=business" },
+  { id: "mvp", label: "MVP-Ready", href: "/products?tab=mvp" },
 ];
 
 const filters: { id: ProductFilter; label: string; href: string }[] = [
-  { id: "all", label: "All", href: "/products" },
-  { id: "mvp-ready", label: "MVP-Ready", href: "/products?filter=mvp-ready" },
-  { id: "live", label: "Live Products", href: "/products?filter=live" },
+  // "?tab=mvp" on every filter, not just the last two: "all" is still the
+  // MVP-Ready tab's own sub-filter, and with "business" now the page's
+  // default tab, a bare "/products" link would otherwise land there instead.
+  { id: "all", label: "All", href: "/products?tab=mvp" },
+  { id: "mvp-ready", label: "MVP-Ready", href: "/products?tab=mvp&filter=mvp-ready" },
+  { id: "live", label: "Live Products", href: "/products?tab=mvp&filter=live" },
 ];
 
 const pillClass = (active: boolean, size: "md" | "sm" = "md") =>
@@ -57,7 +60,10 @@ type ProductsHeroProps = {
  * and a single concept's page feels like one section of the site rather than
  * two. Business Software (currently just NioERP) and MVP-Ready are separate
  * top-level tabs; the MVP-Ready/Live sub-filter only applies inside the
- * MVP-Ready tab, exactly as the single filter row worked before.
+ * MVP-Ready tab, exactly as the single filter row worked before. Business
+ * Software is listed — and defaults to active — first: it's Adpedia's real,
+ * in-production software, not a sample concept, and was easy to miss sitting
+ * second next to MVP-Ready's much longer list.
  */
 export function ProductsHero({
   eyebrow,
