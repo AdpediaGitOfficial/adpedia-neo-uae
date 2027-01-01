@@ -54,7 +54,8 @@ export type Post = {
   featured?: boolean;
 };
 
-export const posts: Post[] = [
+/** Declared in authoring order; `posts` below is the display-ready, date-sorted view. */
+const postsData: Post[] = [
   {
     slug: "web-development-meets-ai",
     title: "Web Development Meets AI: Building Smarter Digital Experiences",
@@ -558,7 +559,7 @@ export const posts: Post[] = [
     excerpt:
       "Why pharma and chemical manufacturers are moving fast on AI quality control, what it actually catches that manual inspection misses, and where GMP reality sets the real limits.",
     category: "strategy",
-    date: "2027-01-06",
+    date: "2027-01-01",
     cover: {
       src: "/images/blog/ai-quality-control-pharma-manufacturing.jpg",
       alt: "A field of molecular diagrams — benzene rings and branching compounds — with a highlighted diagonal path of four nodes in accent purple, representing an AI system tracing a quality signal through a production line",
@@ -626,7 +627,7 @@ export const posts: Post[] = [
     excerpt:
       "What predictive maintenance AI actually predicts, which sensor signals are worth the retrofit, and how one multi-site chemical producer cut unplanned downtime without chasing every false alarm.",
     category: "strategy",
-    date: "2027-01-13",
+    date: "2027-01-01",
     cover: {
       src: "/images/blog/predictive-maintenance-ai-chemical-plants.jpg",
       alt: "A field of gear and vibration-waveform motifs with a highlighted diagonal path of four nodes in accent purple, representing an AI system tracing an anomaly signal through rotating equipment",
@@ -701,6 +702,18 @@ export const posts: Post[] = [
   // (sitemap, blog index, the blog mega menu, related-posts) reads this array
   // directly, so restoring the entry is enough to bring the page back.
 ];
+
+/**
+ * Newest first. Two posts dated the same day (e.g. both published at launch)
+ * break the tie by `postsData` position — the one declared later, i.e. the
+ * more recently written/updated entry, sorts first — rather than by
+ * whichever happened to be typed first in the file.
+ */
+export const posts: Post[] = [...postsData].sort((a, b) => {
+  const byDate = b.date.localeCompare(a.date);
+  if (byDate !== 0) return byDate;
+  return postsData.indexOf(b) - postsData.indexOf(a);
+});
 
 export const POSTS_PER_PAGE = 6;
 
