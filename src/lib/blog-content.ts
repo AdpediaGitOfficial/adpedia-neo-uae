@@ -551,6 +551,74 @@ export const posts: Post[] = [
       },
     ],
   },
+  {
+    slug: "ai-quality-control-pharmaceutical-manufacturing",
+    title: "How AI Is Transforming Quality Control in Pharmaceutical Manufacturing",
+    seoTitle: "AI Quality Control in Pharmaceutical Manufacturing",
+    excerpt:
+      "Why pharma and chemical manufacturers are moving fast on AI quality control, what it actually catches that manual inspection misses, and where GMP reality sets the real limits.",
+    category: "strategy",
+    date: "2027-01-06",
+    cover: {
+      src: "/images/blog/ai-quality-control-pharma-manufacturing.jpg",
+      alt: "A field of molecular diagrams — benzene rings and branching compounds — with a highlighted diagonal path of four nodes in accent purple, representing an AI system tracing a quality signal through a production line",
+    },
+    author: { name: "Anand Menon", role: "AI & Data Science Lead" },
+    lead: "Every pharma and chemical manufacturer we talk to this year is running the same pilot: a vision model on the line, a model on the batch records, or both. Not because AI suddenly got interesting to this industry — because the backlog of manual inspection and paperwork finally got expensive enough that the regulatory caution started losing the argument. Here's what's actually shipping, and what still needs a person in the loop.",
+    body: [
+      { type: "heading", level: 2, text: "Why This Industry Moved Later, and Why That's Changing" },
+      {
+        type: "paragraph",
+        text: "Pharma and chemical manufacturing had good reasons to be the last regulated industries to adopt AI at scale — a wrong call on a production line isn't a bad recommendation, it's a batch that can't ship or a product that shouldn't have. That caution hasn't gone away, but the economics underneath it have shifted. Inspection backlogs, ageing QA headcount, and tighter margins on generics have made the cost of staying manual more visible than the cost of validating a new system. The result is a real wave of deployments, not a pilot program nobody expects to finish.",
+      },
+      { type: "heading", level: 2, text: "What \"AI Quality Control\" Actually Means on a Line" },
+      {
+        type: "paragraph",
+        text: "It's worth being specific, because the phrase covers several unrelated systems that get lumped together. On a physical production line, it's almost always computer vision: a camera and a model trained on what a good unit looks like, flagging the ones that deviate — a tablet with an irregular coating, a vial with a fill-level out of range, a label printed slightly off-register. In a chemical plant, the same idea applies to continuous process data — temperature, pressure, and flow-rate signals feeding a model trained to recognise the signature of a batch drifting out of spec before a human operator would notice the trend on a dashboard.",
+      },
+      { type: "heading", level: 2, text: "Computer Vision Catches What a Human Inspector Misses — and the Reverse Is True Too" },
+      {
+        type: "paragraph",
+        text: "A trained inspector gets faster and less consistent over an eight-hour shift; a model doesn't get tired, but it also doesn't know when something looks wrong in a way it's never been trained to recognise. The deployments that actually work pair the two rather than replacing one with the other: the model runs on every unit at line speed, catching the high-volume, well-defined defects a human would eventually miss from fatigue, and routes anything ambiguous to a person instead of guessing. The defect types that tend to go to a model first:",
+      },
+      {
+        type: "list",
+        items: [
+          "Surface and coating defects — cracks, chips, discoloration, irregular coating thickness on tablets and capsules",
+          "Fill-level and seal integrity — under-fill, over-fill, and incomplete seals on vials, blister packs, and ampoules",
+          "Label and print verification — text, batch codes, and barcodes checked against the approved artwork, not just \"present or absent\"",
+          "Particulate detection in injectables — foreign matter in a liquid that a camera can catch more reliably than an eye, at far higher throughput",
+          "Dimensional and count checks — tablet count per blister, cap torque, fill weight consistency across a run",
+        ],
+      },
+      { type: "heading", level: 2, text: "Batch Record Review Is the Unglamorous Place AI Pays for Itself First" },
+      {
+        type: "paragraph",
+        text: "Line inspection gets the demo, but batch record review is where the ROI case is easiest to make, because the task was never really about expertise — it was about a QA reviewer reading hundreds of pages per batch to confirm every required entry is present, in range, and signed off correctly. A model trained on what a complete, compliant batch record looks like can pre-screen that same document in minutes, flagging missing signatures, out-of-range values, and inconsistencies between linked entries, and handing a reviewer a shortlist instead of a stack. The review still happens — nothing here skips the human sign-off a regulator expects — but the reviewer is checking a flagged list, not reading cover to cover every time.",
+      },
+      { type: "heading", level: 2, text: "Where Regulatory Reality Sets the Real Constraints" },
+      {
+        type: "paragraph",
+        text: "This is the part generic \"AI for manufacturing\" advice usually skips, and it's the part that actually determines whether a deployment survives an audit. A model making a quality decision in a GMP environment needs to be validated the way any other piece of equipment does — documented, tested against known-good and known-bad samples, and re-validated when it's retrained, not treated as a black box that improves itself quietly in production. It also needs to be explainable enough that a QA team can say why a unit was flagged, not just that it was, because \"the model said so\" doesn't hold up in front of an FDA inspector or an internal audit. And a model that makes the final accept/reject call without a human able to override it is a much harder thing to validate than one that flags for review — most deployments that actually ship keep the human decision in the loop for exactly that reason.",
+      },
+      { type: "heading", level: 2, text: "What We Check Before Recommending a Deployment" },
+      {
+        type: "list",
+        items: [
+          "Is there a specific, high-volume inspection or review task that's genuinely a bottleneck today, not a general sense that \"AI would help\"?",
+          "Can the model's flag be explained in terms a QA reviewer and an auditor would both accept?",
+          "Is there a documented validation plan — known-good and known-bad samples, a defined accuracy threshold — before this touches a real batch?",
+          "Does a person still make the final accept, reject, or escalate decision, with the model providing a flag rather than a verdict?",
+          "What happens when the model is retrained — is there a re-validation step, or does accuracy drift silently in production?",
+        ],
+      },
+      { type: "heading", level: 2, text: "The Short Version" },
+      {
+        type: "paragraph",
+        text: "AI quality control in pharma and chemical manufacturing isn't one system — it's computer vision on the line, anomaly detection on process data, and document review on batch records, each solving a genuinely different bottleneck. The deployments that pass an audit and actually stay in production are the ones built around validation and human sign-off from day one, not retrofitted once a regulator asks how the model reached its decision.",
+      },
+    ],
+  },
   // "the-rise-of-edge-computing" — title, excerpt, and date came from the index
   // comp, but the article itself was never written (body: []). Publishing an
   // indexed, sitemap-listed page with no body is a thin-content SEO risk, so
