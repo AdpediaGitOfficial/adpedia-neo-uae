@@ -7,6 +7,8 @@ import { isLandscapeAspect, type Product } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
 export function ProductRebrandStrip({ product }: { product: Product }) {
+  // Only rendered for MVP-app products, which always set this field.
+  const rebrandScreens = product.rebrandScreens ?? [];
   return (
     <Section padded={false} innerClassName="pb-16 lg:pb-20" aria-labelledby="product-rebrand-heading">
       <div className="grid gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-center lg:gap-16">
@@ -26,8 +28,8 @@ export function ProductRebrandStrip({ product }: { product: Product }) {
             padding="lg"
             className="flex flex-wrap items-start justify-center gap-5 overflow-x-auto"
           >
-            {product.rebrandScreens.map((screen) => {
-              const aspect = screen.aspect ?? product.screenAspect;
+            {rebrandScreens.map((screen) => {
+              const aspect = screen.aspect ?? product.screenAspect ?? "1/1";
               const landscape = isLandscapeAspect(aspect);
               return (
                 <div

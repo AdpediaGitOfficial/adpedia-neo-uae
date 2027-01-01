@@ -9,7 +9,8 @@ import { ProductRebrandStrip } from "@/components/sections/products/ProductRebra
 import { ProductFeatures } from "@/components/sections/products/ProductFeatures";
 import { ProductFaq } from "@/components/sections/products/ProductFaq";
 import { MoreConcepts } from "@/components/sections/products/MoreConcepts";
-import { mvpFaq, productBySlug, products } from "@/lib/products";
+import { NioErpPage } from "@/components/sections/products/nioerp/NioErpPage";
+import { mvpFaq, productBySlug, productGroup, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -23,12 +24,15 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = productBySlug(slug);
   if (!product) return {};
 
-  const title = `${product.name} Development — MVP-Ready Product`;
+  const title = product.enterprise
+    ? product.enterprise.seo.title
+    : `${product.name} Development — MVP-Ready Product`;
+  const description = product.enterprise ? product.enterprise.seo.description : product.summary;
   return {
     title,
-    description: product.summary,
+    description,
     alternates: { canonical: `/products/${product.slug}` },
-    openGraph: { title, description: product.summary, images: [{ url: product.thumb.src }] },
+    openGraph: { title, description, images: [{ url: product.thumb.src }] },
   };
 }
 
@@ -37,6 +41,7 @@ export default async function ProductPage({ params }: Params) {
   const product = productBySlug(slug);
   if (!product) notFound();
 
+  const isEnterprise = productGroup(product) === "enterprise";
   const url = `${siteConfig.domain}/products/${product.slug}`;
   const productJsonLd = {
     "@context": "https://schema.org",
@@ -45,8 +50,8 @@ export default async function ProductPage({ params }: Params) {
     description: product.summary,
     url,
     image: `${siteConfig.domain}${product.thumb.src}`,
-    applicationCategory: product.category,
-    operatingSystem: "iOS, Android",
+    applicationCategory: isEnterprise ? "BusinessApplication" : product.category,
+    operatingSystem: isEnterprise ? "Web, Cloud" : "iOS, Android",
     offers: { "@type": "Offer", availability: "https://schema.org/InStock" },
     provider: { "@type": "Organization", name: siteConfig.name, url: siteConfig.domain },
   };
@@ -82,24 +87,33 @@ export default async function ProductPage({ params }: Params) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
-      <Script
-        id="product-faq-jsonld"
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <ProductsHero
-        eyebrow="Our Products"
-        heading="MVP-Ready."
-        description="Products we've already built and launched for clients — ready to be customised to your requirements and launched for you, fast."
-        active="mvp-ready"
-      />
-      <WhyMvpReady />
-      <ProductDeepDive product={product} />
-      <ProductRebrandStrip product={product} />
-      <ProductFeatures product={product} />
-      <ProductFaq />
-      <MoreConcepts slug={product.slug} />
-      <CtaBand />
+      {isEnterprise ? null : (
+        <Script
+          id="product-faq-jsonld"
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+      {isEnterprise ? (
+        <NioErpPage product={product} />
+      ) : (
+        <>
+          <ProductsHero
+            eyebrow="Our Products"
+            heading="MVP-Ready."
+            description="Products we've already built and launched for clients — ready to be customised to your requirements and launched for you, fast."
+            activeTab="mvp"
+            activeFilter="mvp-ready"
+          />
+          <WhyMvpReady />
+          <ProductDeepDive product={product} />
+          <ProductRebrandStrip product={product} />
+          <ProductFeatures product={product} />
+          <ProductFaq />
+          <MoreConcepts slug={product.slug} />
+          <CtaBand />
+        </>
+      )}
     </>
   );
 }

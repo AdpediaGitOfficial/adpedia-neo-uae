@@ -4,7 +4,7 @@ import { categories, categoryLabel } from "@/lib/taxonomy";
 import { featuredProjects, projectCategories, projectHref, projects } from "@/lib/projects";
 import { serviceFooterColumns, serviceHref, services } from "@/lib/services";
 import { formatPostDate, postCategories, postHref, posts } from "@/lib/blog-content";
-import { productHref, productStatuses, products } from "@/lib/products";
+import { productGroup, productHref, productStatuses, products } from "@/lib/products";
 
 export const siteConfig = {
   name: "Adpedia Neo",
@@ -158,6 +158,15 @@ export const productsMenu = {
       })(),
       href: "/products?filter=live",
       icon: "Target",
+    },
+    {
+      label: "Business Software",
+      description: (() => {
+        const count = products.filter((p) => productGroup(p) === "enterprise").length;
+        return `${count} real business software product${count === 1 ? "" : "s"} — ERP, CRM and more.`;
+      })(),
+      href: "/products?tab=business",
+      icon: "Building2",
     },
   ],
   /** Every product is featured today — `slice` keeps the panel capped if the list grows. */

@@ -3,6 +3,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   BarChart3,
+  Building2,
   Code2,
   LayoutGrid,
   Layers,
@@ -28,6 +29,7 @@ const iconMap: Record<string, LucideIcon> = {
   LayoutGrid,
   BarChart3,
   Target,
+  Building2,
 };
 
 function MegaIntro({

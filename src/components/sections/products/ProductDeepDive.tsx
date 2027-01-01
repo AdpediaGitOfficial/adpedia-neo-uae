@@ -15,6 +15,9 @@ import { isLandscapeAspect, productStatusLabel, type Product } from "@/lib/produ
 /** The product's own tags, screens gallery, and build-journey stepper. */
 export function ProductDeepDive({ product }: { product: Product }) {
   const { openContactModal } = useContactModal();
+  // Only rendered for MVP-app products, which always set these fields.
+  const screens = product.screens ?? [];
+  const journey = product.journey ?? [];
 
   return (
     <Section padded={false} innerClassName="pb-16 lg:pb-20" aria-labelledby="product-deep-dive-heading">
@@ -69,8 +72,8 @@ export function ProductDeepDive({ product }: { product: Product }) {
             Screens
           </Label>
           <div className="-mx-8 mt-5 flex gap-5 overflow-x-auto px-8 pb-2 lg:-mx-14 lg:px-14">
-            {product.screens.map((screen) => {
-              const aspect = screen.aspect ?? product.screenAspect;
+            {screens.map((screen) => {
+              const aspect = screen.aspect ?? product.screenAspect ?? "1/1";
               const landscape = isLandscapeAspect(aspect);
               return (
               <figure
@@ -101,7 +104,7 @@ export function ProductDeepDive({ product }: { product: Product }) {
 
           <Label className="mt-14 block text-white/45">Project journey</Label>
           <Stagger className="mt-5 grid gap-8 sm:grid-cols-5 sm:gap-4">
-            {product.journey.map((step, i) => (
+            {journey.map((step, i) => (
               <StaggerItem key={step.title}>
                 <div className="relative">
                   <div
@@ -110,7 +113,7 @@ export function ProductDeepDive({ product }: { product: Product }) {
                       i <= 1 ? "bg-accent-400" : "bg-white/15"
                     )}
                   />
-                  {i < product.journey.length - 1 ? (
+                  {i < journey.length - 1 ? (
                     <div
                       className={cn(
                         "absolute left-3 top-1 hidden h-px sm:block",

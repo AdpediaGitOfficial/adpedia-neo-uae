@@ -7,7 +7,41 @@
  * should surface under both filter tabs; see `additionalStatuses` below.
  */
 
-export type ProductStatus = "mvp-ready" | "live";
+export type ProductStatus = "mvp-ready" | "live" | "available";
+
+/**
+ * Which half of the Products page a product belongs to. Defaults to "mvp"
+ * when unset — see `productGroup()` — so none of the existing MVP-Ready
+ * entries need to be touched. "enterprise" is for real business-software
+ * products (ERP, CRM, and anything else of that kind) rather than a
+ * customisable mobile-app concept.
+ */
+export type ProductGroup = "mvp" | "enterprise";
+
+export type EnterpriseModuleGroup = { title: string; modules: string[] };
+
+export type EnterpriseScreen = {
+  src: string;
+  alt: string;
+  /** Short screen name, e.g. "Dashboard". */
+  label: string;
+  /** What this screen actually shows, using real figures — shown under the label. */
+  caption: string;
+  /** Groups screens into sections in the gallery, e.g. "Run production". */
+  section: string;
+};
+
+/** Extra content a `group: "enterprise"` product renders through its own page template instead of the MVP-app one. */
+export type EnterpriseDetail = {
+  tagline: string;
+  heroImage: { src: string; alt: string };
+  /** Supporting device shots (tablet, desk, TV) shown further down the page. */
+  deviceImages: { src: string; alt: string; label: string }[];
+  moduleGroups: EnterpriseModuleGroup[];
+  screens: EnterpriseScreen[];
+  industries: string[];
+  seo: { title: string; description: string };
+};
 
 export type ProductScreen = {
   src: string;
@@ -38,18 +72,27 @@ export type Product = {
   status: ProductStatus;
   /** Extra filter tabs this product should also surface under, beyond `status` — e.g. an MVP-Ready product that's also already live for a client. */
   additionalStatuses?: ProductStatus[];
+  /** Defaults to "mvp" — see `productGroup()`. */
+  group?: ProductGroup;
   /** One-line pitch, used as the card/meta description. */
   summary: string;
   tags: string[];
   thumb: { src: string; alt: string };
-  /** CSS aspect-ratio value for every screen image in this product (e.g. "804/1714"). */
-  screenAspect: string;
-  screens: ProductScreen[];
-  journey: ProductJourneyStep[];
+  /** CSS aspect-ratio value for every screen image in this product (e.g. "804/1714"). Not used by `group: "enterprise"` products, which bring their own imagery. */
+  screenAspect?: string;
+  screens?: ProductScreen[];
+  journey?: ProductJourneyStep[];
   /** Three screens reused in the "see it as your product" rebrand strip. */
-  rebrandScreens: ProductScreen[];
-  features: ProductFeature[];
+  rebrandScreens?: ProductScreen[];
+  features?: ProductFeature[];
+  /** Set only for `group: "enterprise"` products — read by their own page template. */
+  enterprise?: EnterpriseDetail;
 };
+
+/** Which half of the Products page a product belongs to — see `ProductGroup`. */
+export function productGroup(product: Product): ProductGroup {
+  return product.group ?? "mvp";
+}
 
 export const products: Product[] = [
   {
@@ -506,6 +549,183 @@ export const products: Product[] = [
       },
     ],
   },
+  {
+    slug: "nioerp",
+    name: "NioERP",
+    category: "Enterprise ERP",
+    status: "available",
+    group: "enterprise",
+    summary:
+      "A real ERP for manufacturers and multi-plant businesses — stock, purchase, production, sales and cash in one system, with AI forecasting built in rather than bolted on. Already running in production for a multi-plant manufacturer, ready to be configured to your business.",
+    tags: ["Manufacturing ERP", "Multi-plant", "AI forecasting", "Real-time control tower", "Cloud & mobile"],
+    thumb: {
+      src: "/images/products/nioerp/nioerp-laptop-dashboard-mockup.jpg",
+      alt: "NioERP dashboard on a laptop screen, showing sales, cash position, stock value and top customers for a multi-plant manufacturer",
+    },
+    enterprise: {
+      tagline: "The whole business in one place.",
+      heroImage: {
+        src: "/images/products/nioerp/nioerp-laptop-dashboard-mockup.jpg",
+        alt: "NioERP dashboard on a laptop screen, showing sales, cash position, stock value and top customers for a multi-plant manufacturer",
+      },
+      deviceImages: [
+        {
+          src: "/images/products/nioerp/nioerp-laptop-desk-mockup.jpg",
+          alt: "NioERP production orders list open on a laptop on a desk",
+          label: "Plan the week from a laptop",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-tablet-mockup.jpg",
+          alt: "NioERP production order record open on a tablet",
+          label: "Check a job from a tablet on the floor",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-tv-mockup.jpg",
+          alt: "NioERP production order record shown on a wall-mounted screen",
+          label: "Put the control tower on a shop-floor screen",
+        },
+      ],
+      moduleGroups: [
+        {
+          title: "Inventory & warehouse",
+          modules: ["Inventory management", "Warehouse management", "Stock counts & accuracy tracking"],
+        },
+        {
+          title: "Purchasing & vendors",
+          modules: ["Vendor management", "Purchase management", "Supplier on-time-delivery tracking"],
+        },
+        {
+          title: "Manufacturing & quality",
+          modules: [
+            "Manufacturing management",
+            "Bill of materials (BOM)",
+            "Work orders & job cards",
+            "Quality checking",
+            "Manufacturing outsourcing",
+          ],
+        },
+        {
+          title: "Sales & invoicing",
+          modules: [
+            "Sales order management",
+            "Sales quotation & estimation",
+            "Invoicing & billing",
+            "Delivery management",
+            "Return & replacement",
+          ],
+        },
+        {
+          title: "Projects & teams",
+          modules: ["Project management", "Project overheads", "Employee management"],
+        },
+        {
+          title: "AI forecasting & integrations",
+          modules: [
+            "AI-forecasted delivery dates",
+            "Raw-material usage analysis",
+            "Production effectiveness via analytical AI",
+            "Payment, logistics, ecommerce, mobile & IoT integrations",
+          ],
+        },
+      ],
+      screens: [
+        {
+          src: "/images/products/nioerp/nioerp-dashboard.jpg",
+          alt: "NioERP dashboard showing sales, profit margin, cash in bank, stock value and top customers",
+          label: "Dashboard",
+          caption: "Sales ₹132.4 Cr, cash in bank ₹64.2 Cr, stock value ₹214 Cr and overdue ₹21.4 Cr — the whole business on one screen.",
+          section: "Run the business",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-control-tower.jpg",
+          alt: "NioERP control tower showing output, OEE, on-time delivery and machines running across 4 plants",
+          label: "Control tower",
+          caption: "Output of 11,450 units today, 77.8% OEE across 4 plants, and a live \"needs a decision\" queue ranked by value at risk.",
+          section: "Run the business",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-stock.jpg",
+          alt: "NioERP stock screen showing 18,420 items across 4 plants with a run-out-first list",
+          label: "Stock",
+          caption: "18,420 items across 4 plants, 98.7% count accuracy, and a \"runs out first\" list so nothing stops a line by surprise.",
+          section: "Supply chain",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-purchase.jpg",
+          alt: "NioERP purchase screen showing 312 open purchase orders and supplier on-time delivery",
+          label: "Purchase",
+          caption: "312 open orders worth ₹86.4 Cr, supplier on-time delivery at 91.6%, and a same-day alert when a supplier runs late.",
+          section: "Supply chain",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-production-board.jpg",
+          alt: "NioERP production orders board view with Planned, Released, Running, Quality check and Ready to send columns",
+          label: "Production orders — board",
+          caption: "64 of 1,284 orders moving through Planned → Released → Running → Quality check → Ready to send, as real job cards.",
+          section: "Run production",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-production-list.jpg",
+          alt: "NioERP production orders list grouped by due date, with a recovery recommendation for a late order",
+          label: "Production orders — list",
+          caption: "Orders grouped by due date, with a \"why it's late\" breakdown and a specific \"best way to recover\" recommendation per order.",
+          section: "Run production",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-production-timeline.jpg",
+          alt: "NioERP production orders timeline, a Gantt view with machine capacity by day",
+          label: "Production orders — timeline",
+          caption: "A Gantt view of every order against a busiest-machines-by-day heatmap, so a delay's real cause is visible, not just its symptom.",
+          section: "Run production",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-production-analyse.jpg",
+          alt: "NioERP production orders analyse view, a pivot of order value at risk by plant, product family and week",
+          label: "Production orders — analyse",
+          caption: "₹8.6 Cr of order value at risk today, broken down by cause — machine down, material short, over capacity, quality hold.",
+          section: "Run production",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-production-record.jpg",
+          alt: "NioERP production order record for a ring gear order, showing its process route, materials, cost and quality checks",
+          label: "Production order record",
+          caption: "One order's full route (turn blank → cut teeth → heat treat → grind → inspect), its materials, margin, and quality-check trend.",
+          section: "Run production",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-sales-orders.jpg",
+          alt: "NioERP sales orders screen showing 640 open orders and a can-we-deliver-on-time checklist for one order",
+          label: "Sales orders",
+          caption: "640 open orders worth ₹168 Cr, with a per-order \"can we deliver on time\" check across material, machine time, transport and credit.",
+          section: "Sell & collect",
+        },
+        {
+          src: "/images/products/nioerp/nioerp-invoices.jpg",
+          alt: "NioERP invoices screen showing amounts to collect, overdue invoices by age, and a collect-first list",
+          label: "Invoices",
+          caption: "₹96.8 Cr to collect across 218 invoices, aged so you see what's overdue, and a \"collect first\" list with a next action per customer.",
+          section: "Sell & collect",
+        },
+      ],
+      industries: [
+        "Manufacturing",
+        "MSME",
+        "Retail",
+        "Textile & garment",
+        "Construction",
+        "Hospitality",
+        "Education",
+        "Automobile",
+        "Healthcare",
+        "Banking",
+      ],
+      seo: {
+        title: "NioERP — Manufacturing ERP Software with Built-In AI Forecasting",
+        description:
+          "NioERP is a multi-plant manufacturing ERP covering stock, purchase, production, sales and invoicing in one system, with AI-driven forecasting and a real-time control tower. See the real product and what it actually tracks.",
+      },
+    },
+  },
 ];
 
 /** Shared FAQ for every MVP-Ready product page. */
@@ -550,7 +770,11 @@ export function productStatuses(product: Product): ProductStatus[] {
   return [product.status, ...(product.additionalStatuses ?? [])];
 }
 
-const statusLabels: Record<ProductStatus, string> = { "mvp-ready": "MVP-Ready", live: "Live" };
+const statusLabels: Record<ProductStatus, string> = {
+  "mvp-ready": "MVP-Ready",
+  live: "Live",
+  available: "Available",
+};
 
 /** Badge text for a product's card/detail page, e.g. "MVP-Ready" or "MVP-Ready · Live". */
 export function productStatusLabel(product: Product): string {
@@ -563,7 +787,7 @@ export function productBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
-/** Other MVP-Ready concepts to cross-link from a product's own page, excluding itself. */
+/** Other MVP-Ready concepts to cross-link from a product's own page, excluding itself and any enterprise products. */
 export function otherProducts(slug: string): Product[] {
-  return products.filter((p) => p.slug !== slug);
+  return products.filter((p) => p.slug !== slug && productGroup(p) === "mvp");
 }
