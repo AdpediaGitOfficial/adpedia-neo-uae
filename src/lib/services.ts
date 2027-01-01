@@ -55,6 +55,9 @@ export const services: Service[] = [
     label: "UI/UX Design",
     icon: "PenTool",
     description: "Intuitive, accessible interfaces and design systems.",
+    seoTitle: "UI/UX Design Agency — Product & Interface Design",
+    seoDescription:
+      "Adpedia is a UI/UX design agency building intuitive, accessible interfaces and design systems for enterprise and startup teams across the USA, UAE and the Middle East.",
     thumb: { src: "/images/services/thumb-ui-ux-design.png", alt: "UI/UX Design" },
   },
   {
@@ -62,6 +65,9 @@ export const services: Service[] = [
     label: "Web Development",
     icon: "Code2",
     description: "Fast, scalable, secure websites and web apps.",
+    seoTitle: "Web Development Company — Custom Web Apps",
+    seoDescription:
+      "Adpedia is a web development company building fast, scalable, secure websites and web apps for enterprise and startup teams across the USA, UAE and the Middle East.",
     thumb: { src: "/images/services/thumb-web-development.png", alt: "Web Development" },
   },
   {
@@ -82,6 +88,9 @@ export const services: Service[] = [
     label: "Product Development",
     icon: "Rocket",
     description: "Lean MVPs built to launch and scale fast.",
+    seoTitle: "MVP Development Agency — Product Development",
+    seoDescription:
+      "Adpedia is an MVP development agency building lean, launch-ready products for startup and enterprise teams across the USA, UAE and the Middle East — from idea to a working app fast.",
     thumb: { src: "/images/services/thumb-product-development.png", alt: "Product Development" },
   },
   {
@@ -99,6 +108,9 @@ export const services: Service[] = [
     label: "DevOps Services",
     icon: "Server",
     description: "Reliable delivery, cloud, and automation.",
+    seoTitle: "DevOps Consulting Company — Cloud & Automation",
+    seoDescription:
+      "Adpedia is a DevOps consulting company delivering reliable releases, cloud infrastructure and automation for enterprise teams across the USA, UAE and the Middle East.",
     thumb: { src: "/images/services/thumb-devops-services.png", alt: "DevOps Services" },
   },
 ];

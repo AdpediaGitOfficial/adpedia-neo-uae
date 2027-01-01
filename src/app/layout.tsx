@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   keywords: [
     "custom software development company",
     "app development company USA",
+    "app development company UAE",
+    "software development company Dubai",
+    "enterprise software development Middle East",
+    "MVP development agency",
     "app development company",
     "mobile app development",
     "AI solutions company",

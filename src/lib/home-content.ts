@@ -5,7 +5,7 @@ import { projects } from "@/lib/projects";
 export const heroContent = {
   title: ["Engineering the backbone", "of the digital age"],
   subtitle:
-    "Transforming manual processes into intelligent systems — through custom software, automation, AI, and DevOps excellence.",
+    "Transforming manual processes into intelligent systems — through custom software, automation, AI, and DevOps excellence, for enterprise teams across the USA, UAE and the Middle East.",
   cta: { label: "Explore our work", href: "/portfolio" },
 };
 
