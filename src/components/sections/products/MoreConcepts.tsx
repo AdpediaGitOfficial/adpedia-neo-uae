@@ -17,10 +17,13 @@ export function MoreConcepts({ slug }: { slug: string }) {
       />
 
       {others.length > 0 ? (
-        <Stagger className="mx-auto mt-11 grid max-w-3xl gap-5 sm:grid-cols-2">
+        <Stagger className="mt-11 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {others.map((product) => (
             <StaggerItem key={product.slug}>
-              <ProductCard product={product} />
+              <ProductCard
+                product={product}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              />
             </StaggerItem>
           ))}
         </Stagger>

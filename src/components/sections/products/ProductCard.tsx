@@ -5,8 +5,18 @@ import { Card } from "@/components/ui/Card";
 import { Title, Text, Label } from "@/components/ui/typography";
 import { productHref, productStatusLabel, type Product } from "@/lib/products";
 
-/** Grid card used on /products and in each product's "more concepts" row. */
-export function ProductCard({ product }: { product: Product }) {
+/**
+ * Grid card used on /products and in each product's "more concepts" row —
+ * two grids with different column counts, so `sizes` must match whichever
+ * one is rendering it rather than assuming a fixed width.
+ */
+export function ProductCard({
+  product,
+  sizes = "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw",
+}: {
+  product: Product;
+  sizes?: string;
+}) {
   return (
     <Card
       as={Link}
@@ -20,7 +30,7 @@ export function ProductCard({ product }: { product: Product }) {
           src={product.thumb.src}
           alt={product.thumb.alt}
           fill
-          sizes="(max-width: 1024px) 100vw, 50vw"
+          sizes={sizes}
           className="object-cover transition-transform duration-500 ease-out-expo group-hover:scale-105"
         />
       </div>

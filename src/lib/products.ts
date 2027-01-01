@@ -451,8 +451,8 @@ export const products: Product[] = [
       "A home-services marketplace built around three user roles, not one: homeowners post a job, contractors run crews and quote on leads, and independent workers pick up jobs solo — all matched by real GPS distance, with every pro compared side-by-side before anyone commits. Already built and launched, covering the full journey from \"what do you need done\" to a finished, rated job — ready to be customised to your brand and requirements.",
     tags: ["iOS & Android", "3 user roles", "GPS-based matching", "Verified pros"],
     thumb: {
-      src: "/images/products/buildora-customer-home.jpg",
-      alt: "Buildora home screen showing location, a job search bar, and service categories like Painting and Plumbing",
+      src: "/images/products/buildora-card.jpg",
+      alt: "A collage of Buildora screens — the painters comparison screen, home screen, and contractor job requests",
     },
     screenAspect: "390/844",
     screens: [
