@@ -29,6 +29,8 @@ export type EnterpriseScreen = {
   caption: string;
   /** Groups screens into sections in the gallery, e.g. "Run production". */
   section: string;
+  /** Pixel coordinates (in the screen's native 1500×1080 space) of a real button this screen's one-shot cursor animation clicks, plus the label shown beside it. Omit for screens with no animation. */
+  cursorTarget?: { x: number; y: number; label: string };
 };
 
 /** Extra content a `group: "enterprise"` product renders through its own page template instead of the MVP-app one. */
@@ -635,6 +637,7 @@ export const products: Product[] = [
           label: "Dashboard",
           caption: "Sales ₹132.4 Cr, cash in bank ₹64.2 Cr, stock value ₹214 Cr and overdue ₹21.4 Cr — the whole business on one screen.",
           section: "Run the business",
+          cursorTarget: { x: 1407, y: 79, label: "Share dashboard" },
         },
         {
           src: "/images/products/nioerp/nioerp-control-tower.jpg",
@@ -642,6 +645,7 @@ export const products: Product[] = [
           label: "Control tower",
           caption: "Output of 11,450 units today, 77.8% OEE across 4 plants, and a live \"needs a decision\" queue ranked by value at risk.",
           section: "Run the business",
+          cursorTarget: { x: 1407, y: 79, label: "Start shift review" },
         },
         {
           src: "/images/products/nioerp/nioerp-stock.jpg",
@@ -649,13 +653,7 @@ export const products: Product[] = [
           label: "Stock",
           caption: "18,420 items across 4 plants, 98.7% count accuracy, and a \"runs out first\" list so nothing stops a line by surprise.",
           section: "Supply chain",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-purchase.jpg",
-          alt: "NioERP purchase screen showing 312 open purchase orders and supplier on-time delivery",
-          label: "Purchase",
-          caption: "312 open orders worth ₹86.4 Cr, supplier on-time delivery at 91.6%, and a same-day alert when a supplier runs late.",
-          section: "Supply chain",
+          cursorTarget: { x: 1410, y: 79, label: "New stock entry" },
         },
         {
           src: "/images/products/nioerp/nioerp-production-board.jpg",
@@ -663,41 +661,7 @@ export const products: Product[] = [
           label: "Production orders — board",
           caption: "64 of 1,284 orders moving through Planned → Released → Running → Quality check → Ready to send, as real job cards.",
           section: "Run production",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-production-list.jpg",
-          alt: "NioERP production orders list grouped by due date, with a recovery recommendation for a late order",
-          label: "Production orders — list",
-          caption: "Orders grouped by due date, with a \"why it's late\" breakdown and a specific \"best way to recover\" recommendation per order.",
-          section: "Run production",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-production-timeline.jpg",
-          alt: "NioERP production orders timeline, a Gantt view with machine capacity by day",
-          label: "Production orders — timeline",
-          caption: "A Gantt view of every order against a busiest-machines-by-day heatmap, so a delay's real cause is visible, not just its symptom.",
-          section: "Run production",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-production-analyse.jpg",
-          alt: "NioERP production orders analyse view, a pivot of order value at risk by plant, product family and week",
-          label: "Production orders — analyse",
-          caption: "₹8.6 Cr of order value at risk today, broken down by cause — machine down, material short, over capacity, quality hold.",
-          section: "Run production",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-production-record.jpg",
-          alt: "NioERP production order record for a ring gear order, showing its process route, materials, cost and quality checks",
-          label: "Production order record",
-          caption: "One order's full route (turn blank → cut teeth → heat treat → grind → inspect), its materials, margin, and quality-check trend.",
-          section: "Run production",
-        },
-        {
-          src: "/images/products/nioerp/nioerp-sales-orders.jpg",
-          alt: "NioERP sales orders screen showing 640 open orders and a can-we-deliver-on-time checklist for one order",
-          label: "Sales orders",
-          caption: "640 open orders worth ₹168 Cr, with a per-order \"can we deliver on time\" check across material, machine time, transport and credit.",
-          section: "Sell & collect",
+          cursorTarget: { x: 1396, y: 78, label: "New order" },
         },
         {
           src: "/images/products/nioerp/nioerp-invoices.jpg",
@@ -705,6 +669,7 @@ export const products: Product[] = [
           label: "Invoices",
           caption: "₹96.8 Cr to collect across 218 invoices, aged so you see what's overdue, and a \"collect first\" list with a next action per customer.",
           section: "Sell & collect",
+          cursorTarget: { x: 1424, y: 79, label: "New invoice" },
         },
       ],
       industries: [
