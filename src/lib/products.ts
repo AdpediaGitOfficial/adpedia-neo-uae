@@ -29,6 +29,51 @@ export type ProductJourneyStep = { title: string; body: string };
 
 export type ProductFeature = { title: string; body: string };
 
+/**
+ * A tappable region on a prototype screen, in the same pixel space as the
+ * screen's `width`/`height` (i.e. the real Figma frame size) — positioned as
+ * a percentage at render time, so it lines up regardless of display size.
+ */
+export type PrototypeHotspot = {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  /** The screen id to show next. */
+  next: string;
+  /** Accessible label for the tap target, e.g. "Painting category". */
+  label: string;
+};
+
+export type PrototypeScreen = {
+  id: string;
+  src: string;
+  alt: string;
+  hotspots: PrototypeHotspot[];
+};
+
+/**
+ * A small, curated click-through loop reproducing real taps from the
+ * product's Figma prototype — not the full flow (that can run to 30+
+ * screens), just enough to feel like a working app. Pixel coordinates for
+ * `width`/`height` and each hotspot come straight from the Figma frame, so
+ * they stay accurate without hand-tuning.
+ */
+/** One user role's curated click-through loop, e.g. Customer, Contractor, or Worker. */
+export type PrototypeFlow = {
+  /** Tab label, e.g. "Customer". */
+  label: string;
+  startId: string;
+  screens: PrototypeScreen[];
+};
+
+export type ProductPrototype = {
+  width: number;
+  height: number;
+  /** One flow when the product has a single user type; several for a multi-sided product like Buildora. */
+  flows: PrototypeFlow[];
+};
+
 export type Product = {
   slug: string;
   /** The concept name shown everywhere — card, nav, detail page. */
@@ -49,6 +94,8 @@ export type Product = {
   /** Three screens reused in the "see it as your product" rebrand strip. */
   rebrandScreens: ProductScreen[];
   features: ProductFeature[];
+  /** Optional curated clickable walkthrough — see `ProductPrototype`. Only a few products have this today. */
+  prototype?: ProductPrototype;
 };
 
 export const products: Product[] = [
@@ -505,6 +552,11 @@ export const products: Product[] = [
         body: "Rent a tool, order materials or book a workshop from local shops, without leaving the app.",
       },
     ],
+    // No `prototype` field — Buildora's clickable walkthrough is built from
+    // real screen components (see `buildora-prototype/BuildoraPrototype.tsx`)
+    // rather than the generic screenshot-based `ProductPrototype` type below,
+    // since the Customer flow needs real scroll and back-navigation that a
+    // flat screenshot can't represent.
   },
 ];
 

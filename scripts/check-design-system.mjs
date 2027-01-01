@@ -69,6 +69,17 @@ const TEXT_TONE_DEBT = [
   { file: "src/components/ui/form.tsx", value: "text-white/70" },
 ];
 
+/**
+ * Directories that faithfully reproduce a third-party product's own UI
+ * inside a device frame (e.g. a clickable app prototype), rather than a
+ * section of this site. The sharp-corner and token-scale rules below are
+ * this site's own design language and don't apply to someone else's real
+ * app — these paths render Buildora's own rounded buttons and brand colors
+ * verbatim, so they're exempt from the corner/arbitrary-value checks (the
+ * section-labelling check above still applies).
+ */
+const THIRD_PARTY_UI_DIRS = ["src/components/sections/products/buildora-prototype/"];
+
 const LEGACY_DEBT = [
   { file: "src/components/layout/Header.tsx", value: "text-[0.9rem]" },
   { file: "src/components/layout/Header.tsx", value: "tracking-[0.1em]" },
@@ -121,6 +132,8 @@ for (const file of files) {
   }
 
   /* 2 & 3. per-line class checks ---------------------------------------- */
+  const isThirdPartyUi = THIRD_PARTY_UI_DIRS.some((dir) => rel.startsWith(dir));
+  if (isThirdPartyUi) continue;
   lines.forEach((line, i) => {
     const at = `${rel}:${i + 1}`;
 

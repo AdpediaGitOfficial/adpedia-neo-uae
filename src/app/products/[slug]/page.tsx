@@ -5,6 +5,8 @@ import { CtaBand } from "@/components/sections/CtaBand";
 import { ProductsHero } from "@/components/sections/products/ProductsHero";
 import { WhyMvpReady } from "@/components/sections/products/WhyMvpReady";
 import { ProductDeepDive } from "@/components/sections/products/ProductDeepDive";
+import { ProductPrototype } from "@/components/sections/products/ProductPrototype";
+import { BuildoraPrototype } from "@/components/sections/products/buildora-prototype/BuildoraPrototype";
 import { ProductRebrandStrip } from "@/components/sections/products/ProductRebrandStrip";
 import { ProductFeatures } from "@/components/sections/products/ProductFeatures";
 import { ProductFaq } from "@/components/sections/products/ProductFaq";
@@ -95,6 +97,8 @@ export default async function ProductPage({ params }: Params) {
       />
       <WhyMvpReady />
       <ProductDeepDive product={product} />
+      {product.slug === "buildora" ? <BuildoraPrototype /> : null}
+      {product.prototype ? <ProductPrototype prototype={product.prototype} /> : null}
       <ProductRebrandStrip product={product} />
       <ProductFeatures product={product} />
       <ProductFaq />
