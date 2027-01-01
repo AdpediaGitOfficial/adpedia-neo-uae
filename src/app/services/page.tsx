@@ -7,9 +7,15 @@ import { WhatWeDo } from "@/components/sections/services/WhatWeDo";
 import { servicesHero } from "@/lib/services-content";
 
 export const metadata: Metadata = {
-  title: "Services",
+  title: "Custom Software Development Services",
   description: servicesHero.intro,
   alternates: { canonical: "/services" },
+  openGraph: {
+    type: "website",
+    title: "Custom Software Development Services",
+    description: servicesHero.intro,
+    images: ["/opengraph-image.png"],
+  },
 };
 
 export default function ServicesPage() {

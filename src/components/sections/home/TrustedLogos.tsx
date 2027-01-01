@@ -18,7 +18,7 @@ export function TrustedLogos() {
     >
       <Container>
         <Reveal>
-          <h2 id="trusted-heading" className="text-center text-body text-white/60">
+          <h2 id="trusted-heading" className="text-center text-subtitle text-white">
             Trusted by many, and you
           </h2>
         </Reveal>
@@ -28,7 +28,7 @@ export function TrustedLogos() {
         <ul
           data-marquee
           className="animate-marquee flex w-max items-stretch gap-3 [animation-direction:reverse]"
-          style={{ ["--marquee-duration" as string]: "19s" }}
+          style={{ ["--marquee-duration" as string]: "40s" }}
         >
           {items.map((logo, i) => (
             <li
@@ -41,7 +41,7 @@ export function TrustedLogos() {
                 alt={i < trustedLogos.length ? logo.name : ""}
                 width={200}
                 height={80}
-                className="h-auto max-h-16 w-auto max-w-[84%] object-contain opacity-80 transition-opacity hover:opacity-100"
+                className="h-auto max-h-16 w-auto max-w-[84%] object-contain opacity-95 transition-opacity hover:opacity-100"
               />
             </li>
           ))}

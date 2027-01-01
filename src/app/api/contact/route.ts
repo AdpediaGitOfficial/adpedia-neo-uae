@@ -1,7 +1,15 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { siteConfig } from "@/lib/site";
-import { validateContact, type ContactValues } from "@/lib/contact-schema";
+import {
+  validateContact,
+  validateQuickContact,
+  type ContactValues,
+  type QuickContactValues,
+} from "@/lib/contact-schema";
+import { insertLead } from "@/lib/db";
+
+type Body = Partial<ContactValues> & Partial<QuickContactValues>;
 
 /** Needs the Node runtime (and per-instance state) rather than edge. */
 export const runtime = "nodejs";
@@ -53,33 +61,58 @@ export async function POST(request: Request) {
   // Must be a domain verified in Resend, otherwise sending is rejected.
   const from = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !from) {
-    // Misconfiguration is ours, not the visitor's — log loudly, stay vague publicly.
-    console.error("[contact] RESEND_API_KEY or CONTACT_FROM_EMAIL is not set");
-    return NextResponse.json({ error: "Contact form is not configured." }, { status: 503 });
-  }
-
   if (rateLimited(clientIp(request))) {
     return NextResponse.json({ error: "Too many submissions. Please try again later." }, { status: 429 });
   }
 
-  let body: Partial<ContactValues>;
+  let body: Body;
   try {
     body = await request.json();
   } catch {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const errors = validateContact(body);
+  // The quick-contact modal sends `phone` and no `company`; the full contact
+  // page sends `company` and no `phone`. Each gets its own required fields.
+  const isQuickContact = typeof body.phone === "string";
+  const errors = isQuickContact ? validateQuickContact(body) : validateContact(body);
   if (Object.keys(errors).length > 0) {
     return NextResponse.json({ error: "Validation failed.", errors }, { status: 400 });
   }
 
   const name = body.name!.trim();
   const email = body.email!.trim();
-  const company = body.company!.trim();
+  const company = body.company?.trim() ?? "";
+  const phone = body.phone?.trim() ?? "";
   const service = (body.service ?? "").trim() || "Not specified";
   const message = body.message!.trim();
+  const concept = body.concept?.trim() ?? "";
+  const source = body.source?.trim() || (isQuickContact ? "header" : "contact_page");
+  const identifier = company || phone;
+
+  // The database is now the real record of the enquiry — save it before
+  // attempting anything else, so a flaky email provider can never lose a lead.
+  try {
+    await insertLead({
+      source,
+      concept: concept || undefined,
+      name,
+      email,
+      phone: phone || undefined,
+      company: company || undefined,
+      service,
+      message,
+    });
+  } catch (cause) {
+    console.error("[contact] Failed to save lead to the database:", cause);
+    return NextResponse.json({ error: "Could not save your message." }, { status: 500 });
+  }
+
+  if (!apiKey || !from) {
+    // Email notification is optional — the lead is already saved above.
+    console.error("[contact] RESEND_API_KEY or CONTACT_FROM_EMAIL is not set; skipping email notification");
+    return NextResponse.json({ ok: true });
+  }
 
   try {
     const resend = new Resend(apiKey);
@@ -87,32 +120,33 @@ export async function POST(request: Request) {
       from,
       to: [to],
       replyTo: email,
-      subject: `New enquiry — ${name}${company ? ` (${company})` : ""}`,
+      subject: `New enquiry — ${name}${concept ? ` (${concept})` : identifier ? ` (${identifier})` : ""}`,
       text: [
         `Name: ${name}`,
         `Email: ${email}`,
-        `Company: ${company}`,
+        company ? `Company: ${company}` : `Phone: ${phone}`,
         `Service: ${service}`,
+        ...(concept ? [`Concept: ${concept}`] : []),
         "",
         message,
       ].join("\n"),
       html: `
         <h2>New enquiry from ${escapeHtml(name)}</h2>
         <p><strong>Email:</strong> ${escapeHtml(email)}<br/>
-           <strong>Company:</strong> ${escapeHtml(company)}<br/>
-           <strong>Service:</strong> ${escapeHtml(service)}</p>
+           <strong>${company ? "Company" : "Phone"}:</strong> ${escapeHtml(company || phone)}<br/>
+           <strong>Service:</strong> ${escapeHtml(service)}${
+             concept ? `<br/><strong>Concept:</strong> ${escapeHtml(concept)}` : ""
+           }</p>
         <p style="white-space:pre-wrap">${escapeHtml(message)}</p>
       `,
     });
 
-    if (error) {
-      console.error("[contact] Resend rejected the send:", error);
-      return NextResponse.json({ error: "Could not send your message." }, { status: 502 });
-    }
-
-    return NextResponse.json({ ok: true });
+    if (error) console.error("[contact] Resend rejected the send:", error);
   } catch (cause) {
-    console.error("[contact] Unexpected failure sending enquiry:", cause);
-    return NextResponse.json({ error: "Could not send your message." }, { status: 500 });
+    console.error("[contact] Unexpected failure sending the notification email:", cause);
   }
+
+  // The lead is saved either way — an email hiccup shouldn't make the visitor
+  // think their enquiry was lost, or tempt them into submitting it twice.
+  return NextResponse.json({ ok: true });
 }
