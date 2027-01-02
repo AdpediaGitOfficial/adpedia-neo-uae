@@ -10,6 +10,7 @@ import { ProductFeatures } from "@/components/sections/products/ProductFeatures"
 import { ProductFaq } from "@/components/sections/products/ProductFaq";
 import { MoreConcepts } from "@/components/sections/products/MoreConcepts";
 import { NioErpPage } from "@/components/sections/products/nioerp/NioErpPage";
+import { NioCrmPage } from "@/components/sections/products/niocrm/NioCrmPage";
 import { mvpFaq, productBySlug, productGroup, products } from "@/lib/products";
 import { siteConfig } from "@/lib/site";
 
@@ -95,7 +96,11 @@ export default async function ProductPage({ params }: Params) {
         />
       )}
       {isEnterprise ? (
-        <NioErpPage product={product} />
+        product.slug === "niocrm" ? (
+          <NioCrmPage product={product} />
+        ) : (
+          <NioErpPage product={product} />
+        )
       ) : (
         <>
           <ProductsHero

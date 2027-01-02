@@ -1,9 +1,9 @@
 import { CtaBand } from "@/components/sections/CtaBand";
 import { ProductsHero } from "@/components/sections/products/ProductsHero";
 import type { Product } from "@/lib/products";
+import { EnterpriseScreensCarousel } from "@/components/sections/products/EnterpriseScreensCarousel";
 import { NioErpHero } from "./NioErpHero";
 import { NioErpModules } from "./NioErpModules";
-import { NioErpScreens } from "./NioErpScreens";
 import { NioErpIndustries } from "./NioErpIndustries";
 
 /**
@@ -26,7 +26,7 @@ export function NioErpPage({ product }: { product: Product }) {
       />
       <NioErpHero product={product} />
       <NioErpModules product={product} />
-      <NioErpScreens product={product} />
+      <EnterpriseScreensCarousel product={product} />
       <NioErpIndustries product={product} />
       <CtaBand />
     </>

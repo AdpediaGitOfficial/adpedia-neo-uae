@@ -10,6 +10,9 @@ import { Title, Text, Label } from "@/components/ui/typography";
 import type { Product } from "@/lib/products";
 import { ScreenCursorAction } from "./ScreenCursorAction";
 
+const DEFAULT_NATIVE_WIDTH = 1500;
+const DEFAULT_NATIVE_HEIGHT = 1080;
+
 const EASE = [0.16, 1, 0.3, 1] as const;
 const SLIDE_MS = 4500;
 
@@ -30,13 +33,16 @@ const slideVariants: Variants = {
 };
 
 /**
- * NioERP's real screens, shown one at a time in a single device window that
- * auto-advances through a randomised order, sliding between screens —
- * rather than a static grid — so the section reads as "watching the product
- * in use" instead of "browsing a catalogue of screenshots". The cursor-click
- * animation replays on whichever screen is current.
+ * An enterprise product's real screens, shown one at a time in a single
+ * device window that auto-advances through a randomised order, sliding
+ * between screens — rather than a static grid — so the section reads as
+ * "watching the product in use" instead of "browsing a catalogue of
+ * screenshots". The cursor-click animation replays on whichever screen is
+ * current. Shared across every Business Software product (NioERP, NioCRM,
+ * …) — heading copy, aspect ratio and the closing note all come from the
+ * product's own data rather than being hardcoded here.
  */
-export function NioErpScreens({ product }: { product: Product }) {
+export function EnterpriseScreensCarousel({ product }: { product: Product }) {
   const enterprise = product.enterprise;
   const reduce = useReducedMotion();
   const order = useMemo(() => (enterprise ? shuffled(enterprise.screens) : []), [enterprise]);
@@ -64,13 +70,15 @@ export function NioErpScreens({ product }: { product: Product }) {
   if (!enterprise || order.length === 0) return null;
   const screen = order[index];
 
+  const headingId = `${product.slug}-screens-heading`;
+
   return (
-    <Section padded={false} innerClassName="pb-16 lg:pb-20" aria-labelledby="nioerp-screens-heading">
+    <Section padded={false} innerClassName="pb-16 lg:pb-20" aria-labelledby={headingId}>
       <SectionHeading
-        eyebrow="The real product"
-        title="A look at the real interface."
-        subtitle="A handful of real screens, running real data for a multi-plant manufacturer — enough to see the system, not a catalogue of every screen. The 22 modules above are what actually ships."
-        headingId="nioerp-screens-heading"
+        eyebrow={enterprise.screensHeading.eyebrow}
+        title={enterprise.screensHeading.title}
+        subtitle={enterprise.screensHeading.subtitle}
+        headingId={headingId}
       />
 
       {/*
@@ -92,7 +100,10 @@ export function NioErpScreens({ product }: { product: Product }) {
       </div>
 
       <div className="mt-11 flex flex-col items-center gap-6">
-        <div className="relative aspect-[1500/1080] w-full max-w-3xl overflow-hidden border border-white/10 bg-ink">
+        <div
+          className="relative w-full max-w-3xl overflow-hidden border border-white/10 bg-ink"
+          style={{ aspectRatio: enterprise.screensAspect }}
+        >
           <AnimatePresence initial={false} custom={direction}>
             <motion.div
               key={screen.label}
@@ -111,7 +122,13 @@ export function NioErpScreens({ product }: { product: Product }) {
                 className="object-cover"
                 priority
               />
-              {screen.cursorTarget ? <ScreenCursorAction target={screen.cursorTarget} /> : null}
+              {screen.cursorTarget ? (
+                <ScreenCursorAction
+                  target={screen.cursorTarget}
+                  nativeWidth={screen.nativeWidth ?? DEFAULT_NATIVE_WIDTH}
+                  nativeHeight={screen.nativeHeight ?? DEFAULT_NATIVE_HEIGHT}
+                />
+              ) : null}
             </motion.div>
           </AnimatePresence>
         </div>
@@ -156,7 +173,7 @@ export function NioErpScreens({ product }: { product: Product }) {
       </div>
 
       <Text size="body-sm" tone="muted" className="mx-auto mt-10 max-w-xl text-center">
-        These 5 cover dashboard, control tower, supply, production and collections — the other 17 modules (purchasing, BOM, quality, projects, HR, returns and more) run in the same interface.
+        {enterprise.screensHeading.closingNote}
       </Text>
     </Section>
   );

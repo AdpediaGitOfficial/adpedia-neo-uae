@@ -29,8 +29,24 @@ export type EnterpriseScreen = {
   caption: string;
   /** Groups screens into sections in the gallery, e.g. "Run production". */
   section: string;
-  /** Pixel coordinates (in the screen's native 1500×1080 space) of a real button this screen's one-shot cursor animation clicks, plus the label shown beside it. Omit for screens with no animation. */
+  /** Pixel coordinates (in this screen's own native size — see `nativeWidth`/`nativeHeight`) of a real button this screen's one-shot cursor animation clicks, plus the label shown beside it. Omit for screens with no animation. */
   cursorTarget?: { x: number; y: number; label: string };
+  /** This screen image's real pixel dimensions, for `cursorTarget` math. Omit to fall back to 1500×1080 (NioERP's convention). */
+  nativeWidth?: number;
+  nativeHeight?: number;
+};
+
+/** A capability row in the AI "what it can and cannot do" trust panel. */
+export type AiCapability = { label: string; allowed: boolean; detail: string };
+
+/** Content for an enterprise product's dedicated AI highlight section. */
+export type AiHighlight = {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  /** Shown as a static grid alongside the trust panel — not part of the rotating `screens` carousel. */
+  screens: EnterpriseScreen[];
+  capabilities: AiCapability[];
 };
 
 /** Extra content a `group: "enterprise"` product renders through its own page template instead of the MVP-app one. */
@@ -41,6 +57,12 @@ export type EnterpriseDetail = {
   deviceImages: { src: string; alt: string; label: string }[];
   moduleGroups: EnterpriseModuleGroup[];
   screens: EnterpriseScreen[];
+  /** CSS aspect-ratio value (e.g. "1500/1080") for the screens carousel's device window — matches these screens' own shape. */
+  screensAspect: string;
+  /** Heading copy and closing note for the screens carousel — product-specific since each product names its own module count. */
+  screensHeading: { eyebrow: string; title: string; subtitle: string; closingNote: string };
+  /** The product's dedicated AI features section, when it has a distinct AI layer worth its own treatment. */
+  aiHighlight?: AiHighlight;
   industries: string[];
   seo: { title: string; description: string };
 };
@@ -672,6 +694,15 @@ export const products: Product[] = [
           cursorTarget: { x: 1424, y: 79, label: "New invoice" },
         },
       ],
+      screensAspect: "1500/1080",
+      screensHeading: {
+        eyebrow: "The real product",
+        title: "A look at the real interface.",
+        subtitle:
+          "A handful of real screens, running real data for a multi-plant manufacturer — enough to see the system, not a catalogue of every screen. The 22 modules above are what actually ships.",
+        closingNote:
+          "These 5 cover dashboard, control tower, supply, production and collections — the other 17 modules (purchasing, BOM, quality, projects, HR, returns and more) run in the same interface.",
+      },
       industries: [
         "Manufacturing",
         "MSME",
@@ -688,6 +719,233 @@ export const products: Product[] = [
         title: "NioERP — Manufacturing ERP Software with Built-In AI Forecasting",
         description:
           "NioERP is a multi-plant manufacturing ERP covering stock, purchase, production, sales and invoicing in one system, with AI-driven forecasting and a real-time control tower. See the real product and what it actually tracks.",
+      },
+    },
+  },
+  {
+    slug: "niocrm",
+    name: "NioCRM",
+    category: "Enterprise CRM",
+    status: "available",
+    group: "enterprise",
+    summary:
+      "A real CRM for chemical, pharmaceutical and industrial distributors — quotes, orders, samples, pricing and safety compliance in one system, with an AI layer that forecasts, flags risk and reads inbound orders rather than just logging them. Already running in production for a multi-customer chemical distributor, ready to be configured to your business.",
+    tags: ["Enterprise CRM", "Chemical & pharma distribution", "AI forecasting", "Safety compliance", "ERP-connected"],
+    thumb: {
+      src: "/images/products/niocrm/niocrm-laptop-quote-mockup.jpg",
+      alt: "NioCRM quote screen on a laptop, showing an AI pricing suggestion and live price, stock, credit and safety-sheet checks",
+    },
+    enterprise: {
+      tagline: "Runs the sales, service and pricing desk — with an AI layer that actually does the analysis.",
+      heroImage: {
+        src: "/images/products/niocrm/niocrm-laptop-quote-mockup.jpg",
+        alt: "NioCRM quote screen on a laptop, showing an AI pricing suggestion and live price, stock, credit and safety-sheet checks",
+      },
+      deviceImages: [
+        {
+          src: "/images/products/niocrm/niocrm-tablet-calendar-mockup.jpg",
+          alt: "NioCRM calendar open on a tablet, with AI-planned visit notes for the week",
+          label: "Plan today's visits from a tablet in the car",
+        },
+        {
+          src: "/images/products/niocrm/niocrm-dual-laptop-forecast-insights-mockup.jpg",
+          alt: "NioCRM forecast and insights screens side by side on two laptops",
+          label: "Check the forecast and the risk list side by side",
+        },
+        {
+          src: "/images/products/niocrm/niocrm-wall-tv-team-report-mockup.jpg",
+          alt: "NioCRM team report shown on a wall-mounted screen in an office",
+          label: "Put the team's numbers on the office screen",
+        },
+      ],
+      moduleGroups: [
+        {
+          title: "Sales & Pipeline",
+          modules: [
+            "Lead and prospect capture",
+            "Quote builder with pack sizes, pricing and margin checks",
+            "One-click quote-to-order conversion",
+            "Customer credit limits and payment terms enforced automatically",
+            "Sample requests tracked through to the order they convert",
+          ],
+        },
+        {
+          title: "AI",
+          modules: [
+            "Assistant — ask a question in plain language, get a ranked, sourced answer",
+            "Sales, stock and team forecasting",
+            "Automatic risk and opportunity detection across customers, prices and quotes",
+            "Order reader — turns emailed purchase orders into checked draft orders",
+          ],
+        },
+        {
+          title: "Catalogue & Compliance",
+          modules: [
+            "Product and stock catalogue with live availability",
+            "Safety data sheets sent automatically with every relevant quote",
+            "Hazard classification and transport codes on every order",
+            "Certificate and test-result tracking per batch",
+          ],
+        },
+        {
+          title: "Operations",
+          modules: [
+            "Sales, team and customer reporting",
+            "Calendar and visit planning",
+            "Notifications and task queues",
+            "Customer activity history and contacts",
+          ],
+        },
+        {
+          title: "Security & Settings",
+          modules: [
+            "Role-based access control",
+            "Price-rule governance and approval thresholds",
+            "Audit trail on every price and credit override",
+            "Two-way ERP connection for stock, customers, orders and invoices",
+          ],
+        },
+      ],
+      screens: [
+        {
+          src: "/images/products/niocrm/niocrm-home.jpg",
+          alt: "NioCRM home dashboard showing booked sales, open quotes, late payments and an AI suggestion to call a customer first",
+          label: "Home",
+          caption: "38% of the month's $310,000 target booked, $41,586 in open quotes, and an AI suggestion naming the one call worth making first.",
+          section: "Run the desk",
+          cursorTarget: { x: 1292, y: 112, label: "New quote" },
+          nativeWidth: 1364,
+          nativeHeight: 1500,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-customer.jpg",
+          alt: "NioCRM customer record for Halden Coatings, showing sales, credit, an AI suggestion and products bought",
+          label: "Customer",
+          caption: "A single customer's full picture — $1,135,770 sold in 2026, credit $12,400 over limit, and an AI suggestion on exactly what to ask for on the next call.",
+          section: "Sales & Pipeline",
+        },
+        {
+          src: "/images/products/niocrm/niocrm-quote.jpg",
+          alt: "NioCRM quote Q-2051 with an AI pricing suggestion and checks for price, stock, credit and safety sheets",
+          label: "Quote",
+          caption: "Quote Q-2051 at $21,276, with an AI pricing suggestion that adds $288 in profit without needing approval, and live checks on margin, stock, credit and safety sheets.",
+          section: "Sales & Pipeline",
+          cursorTarget: { x: 1340, y: 315, label: "Use $1.05" },
+          nativeWidth: 1440,
+          nativeHeight: 1088,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-orders.jpg",
+          alt: "NioCRM orders screen showing 5 orders this month with AI checks on delivery and an order held for credit",
+          label: "Orders",
+          caption: "5 orders worth $118,000 this month, one held for credit, with AI flagging what ships on time and what needs a person.",
+          section: "Operations",
+          cursorTarget: { x: 1364, y: 112, label: "New quote" },
+          nativeWidth: 1440,
+          nativeHeight: 987,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-safety-documents.jpg",
+          alt: "NioCRM safety documents screen with CAS numbers, transport classes and an AI check on an out-of-date sheet",
+          label: "Safety documents",
+          caption: "Real hazard data — CAS numbers, transport classes and renewal dates for every product, with AI catching an out-of-date sheet before a customer does.",
+          section: "Catalogue & Compliance",
+          cursorTarget: { x: 1344, y: 112, label: "Send documents" },
+          nativeWidth: 1440,
+          nativeHeight: 1254,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-products-stock.jpg",
+          alt: "NioCRM products and stock screen showing 7 products, 3 running low, with AI predicting run-out dates",
+          label: "Products and stock",
+          caption: "7 products, 3 running low, with AI predicting exactly which day each one runs out.",
+          section: "Catalogue & Compliance",
+          cursorTarget: { x: 1364, y: 112, label: "New quote" },
+          nativeWidth: 1440,
+          nativeHeight: 973,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-reports.jpg",
+          alt: "NioCRM reports screen showing sales in 2026, quotes won, and AI explaining why quotes were lost",
+          label: "Reports",
+          caption: "$2,837,100 sold in 2026 across 5 customers, 64% of quotes won, and AI explaining why the other 36% were lost.",
+          section: "Operations",
+          nativeWidth: 1440,
+          nativeHeight: 1405,
+        },
+        {
+          src: "/images/products/niocrm/niocrm-settings-erp-connection.jpg",
+          alt: "NioCRM settings screen showing a live ERP connection and an AI suggestion catching a duplicate customer record",
+          label: "Settings",
+          caption: "A live, two-way link to the ERP — 1,284 records updated since midnight, with AI catching a duplicate customer record before it causes a pricing mistake.",
+          section: "Security & Settings",
+          nativeWidth: 1440,
+          nativeHeight: 976,
+        },
+      ],
+      screensAspect: "1440/1150",
+      screensHeading: {
+        eyebrow: "The real product",
+        title: "A look at the real interface.",
+        subtitle: "A handful of real screens, running real data for a chemical distributor — enough to see the system, not a catalogue of every screen. The 22 modules above are what actually ships.",
+        closingNote: "These 8 cover the sales desk, orders, catalogue, compliance and reporting — the AI layer behind all of them gets its own look just below.",
+      },
+      aiHighlight: {
+        eyebrow: "The AI layer",
+        title: "An AI that actually runs the desk, not a chatbot bolted on the side.",
+        subtitle: "Every screen above already has it working quietly in the background — these four are where it does its clearest work.",
+        screens: [
+          {
+            src: "/images/products/niocrm/niocrm-ai-assistant.jpg",
+            alt: "NioCRM AI Assistant answering \"who should I call today\" with 3 ranked customers and a what-it-can-and-cannot-do panel",
+            label: "Assistant",
+            caption: "Ask \"who should I call today, and why\" — the Assistant answers with 3 ranked customers worth $67,600 this month, each with its reason and a one-click action.",
+            section: "AI",
+          },
+          {
+            src: "/images/products/niocrm/niocrm-ai-forecast.jpg",
+            alt: "NioCRM AI sales forecast showing expected sales and the specific quotes and orders that close the gap to target",
+            label: "Forecast",
+            caption: "Expects $750,000 in the next 3 months, 22% more than last year, and lists the exact quotes and orders that close the gap to target.",
+            section: "AI",
+          },
+          {
+            src: "/images/products/niocrm/niocrm-ai-insights.jpg",
+            alt: "NioCRM AI insights screen flagging at-risk sales, under-market prices and quote win probability",
+            label: "Insights",
+            caption: "Flags $412,600 in yearly sales at high risk from one customer, 3 prices running below market, and the real reason behind each — checked again every morning.",
+            section: "AI",
+          },
+          {
+            src: "/images/products/niocrm/niocrm-ai-order-reader.jpg",
+            alt: "NioCRM AI order reader turning an emailed purchase order into a draft order, flagging a price mismatch",
+            label: "Order reader",
+            caption: "Turns an emailed purchase order into a checked draft order in seconds — and catches when a customer's $0.29/lb doesn't match their agreed $0.30/lb, before anything ships.",
+            section: "AI",
+          },
+        ],
+        capabilities: [
+          { label: "Read your data", allowed: true, detail: "Only the customers you can already see." },
+          { label: "Draft emails and quotes", allowed: true, detail: "You read them before they go out." },
+          { label: "Send, order or change prices", allowed: false, detail: "A person always does this." },
+        ],
+      },
+      industries: [
+        "Chemical distribution",
+        "Pharmaceutical & life-sciences distribution",
+        "Industrial & specialty chemicals",
+        "Agrochemicals",
+        "Paints, coatings & resins",
+        "Building materials",
+        "Food & beverage ingredients",
+        "Manufacturing",
+        "Wholesale distribution",
+        "Field service & equipment dealers",
+      ],
+      seo: {
+        title: "NioCRM — Enterprise CRM for Chemical & Pharma Distribution",
+        description:
+          "NioCRM is an enterprise CRM for chemical, pharmaceutical and industrial distributors — quotes, orders, samples, safety compliance and pricing in one system, with an AI layer that forecasts, flags risk and reads inbound orders. See the real product.",
       },
     },
   },

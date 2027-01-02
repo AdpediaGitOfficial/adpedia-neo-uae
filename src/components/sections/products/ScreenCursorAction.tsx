@@ -4,9 +4,6 @@ import { motion, useReducedMotion, type Variants } from "framer-motion";
 import type { EnterpriseScreen } from "@/lib/products";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
-/** The screens are saved at this native size; cursorTarget coordinates are in this space. */
-const NATIVE_WIDTH = 1500;
-const NATIVE_HEIGHT = 1080;
 
 const cursorVariants: Variants = {
   hidden: { opacity: 0, x: -26, y: -20 },
@@ -43,12 +40,21 @@ const labelVariants: Variants = {
  * flat images. Plays once when scrolled into view; skipped entirely under
  * reduced motion, since it's decorative rather than informational.
  */
-export function ScreenCursorAction({ target }: { target: NonNullable<EnterpriseScreen["cursorTarget"]> }) {
+export function ScreenCursorAction({
+  target,
+  nativeWidth,
+  nativeHeight,
+}: {
+  target: NonNullable<EnterpriseScreen["cursorTarget"]>;
+  /** The screen image's own native pixel size — cursorTarget coordinates are in this space. */
+  nativeWidth: number;
+  nativeHeight: number;
+}) {
   const reduce = useReducedMotion();
   if (reduce) return null;
 
-  const leftPct = (target.x / NATIVE_WIDTH) * 100;
-  const topPct = (target.y / NATIVE_HEIGHT) * 100;
+  const leftPct = (target.x / nativeWidth) * 100;
+  const topPct = (target.y / nativeHeight) * 100;
 
   return (
     <motion.div
